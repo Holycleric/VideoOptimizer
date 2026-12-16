@@ -1,0 +1,195 @@
+# VideoOptimizer: regole e decisioni di progetto
+
+Questo documento spiega **come ragiona il programma**: formato di destinazione, controllo della qualità, regole di analisi, modello di stima, sicurezza degli originali e scelte di progetto. Le istruzioni d'uso sono nel [README](../README.it.md).
+
+---
+
+## 1. Obiettivo
+
+Portare un archivio video eterogeneo (film, serie, anime accumulati negli anni, in formati misti) a un **formato unico**:
+- HEVC Main 10 in contenitore MKV;
+- **senza perdita di qualità visibile**, misurata con VMAF;
+- con il minimo peso possibile;
+- sfruttando GPU NVIDIA (NVENC/NVDEC) e, se c'è, la GPU integrata Intel (Quick Sync).
+
+Ogni file finale deve essere riproducibile in **riproduzione diretta** da una TV, perché il NAS che lo serve non è in grado di transcodificare.
+
+### Vincoli fissi
+- **Gli originali non si toccano** finché l'utente non preme "Sostituisci originali", e solo dopo una verifica senza errori. Fino a quel momento si lavora da A (origine, solo lettura) a B (destinazione).
+- **Tutti i file in uscita sono MKV.**
+- Si ricodifica solo se il risparmio è **almeno il 10% e almeno 30 MB** (soglia modificabile).
+- Gli originali sostituiti vanno nel **Cestino**, non vengono eliminati definitivamente.
+
+---
+
+## 2. Dispositivo di riferimento
+
+Le regole di compatibilità seguono il profilo predefinito di una **TV Samsung del 2016** (gruppo 16TV_PREMIUM, fonte: Samsung Developers, "2016 TV Video Specifications") servita da un **NAS con CPU ARM senza transcodifica**. Si possono adattare in `analyze.py`.
+
+- **Niente AV1**: Samsung lo supporta dai modelli 2020. Per questo il formato di destinazione è HEVC e non AV1.
+- HEVC Main e Main 10 fino al 4K livello 5.1, solo in MKV, MP4 o TS. HDR10 sì; Dolby Vision no.
+- H.264 solo a 8 bit: **Hi10P (H.264 10 bit) va ricodificato**.
+- VP9 solo in WebM. MPEG-2, MPEG-4 Part 2 (DivX/Xvid), VC-1 e WMV supportati.
+- Audio: AAC, AC3, E-AC-3, MP3, DTS core e PCM. **TrueHD no**; FLAC e Opus non garantiti.
+- Sottotitoli: SRT sì; PGS e VobSub non vengono letti, ASS perde gli stili.
+
+---
+
+## 3. Formato di destinazione e parametri di codifica
+
+- **Video:** HEVC Main 10 (`p010le`) in MKV, con i metadati di colore originali.
+- **NVENC** (encoder principale):
+  ```
+  -c:v hevc_nvenc -preset p5 -tune hq -rc vbr -cq <q> -b:v 0 -multipass fullres
+  -spatial-aq 1 -temporal-aq 1 -rc-lookahead 32 -bf 4 -b_ref_mode middle -profile:v main10
+  ```
+  Il preset si cambia con `"nvenc_preset"` in `config.json`. p5 è stato preferito a p7: 2–2,5 volte più veloce con bitrate e VMAF entro l'1%.
+- **Quick Sync** (coda aggiuntiva):
+  ```
+  -c:v hevc_qsv -preset veryslow -global_quality <q> -profile:v main10 -pix_fmt p010le
+  ```
+  A parità di VMAF produce file dal 10 al 25% più piccoli di NVENC.
+- **x265** (`medium`, `-tune animation` per gli anime) è supportato dal motore ma non usato: circa la metà più lento.
+- **Intervalli di ricerca della qualità:** NVENC 18–36, QSV 12–30, x265 12–30.
+- **Pipeline su GPU:** decodifica `-hwaccel cuda -hwaccel_output_format cuda`, conversione con `scale_cuda=format=p010le`, deinterlacciamento `bwdif_cuda`. Per H.264 10 bit, DivX `msmpeg4`, 4:2:2 o in caso di errore il file viene rifatto con la decodifica sulla CPU.
+- **Deinterlacciamento:** `bwdif` quando `field_order` è tt, bb, tb o bt.
+- **Timestamp:** AVI, MPG, VOB, TS e M2TS ricevono `-fflags +genpts`.
+- **Audio:** si copiano AAC, AC3, E-AC-3, MP3, MP2, DTS e Vorbis; gli altri diventano E-AC-3 640k (più di 2 canali) o AAC 256k.
+- **Sottotitoli:** `mov_text` diventa SRT, gli altri si copiano; allegati, capitoli e metadati restano.
+- **Etichetta:** ogni MKV prodotto porta il tag `VIDEOOPTIMIZER=<encoder q / remux> <data>`. Alla rilettura il file risulta "già ottimizzato" e non viene più rielaborato.
+- **Scrittura sicura:** il file si scrive come `.part.mkv` e si rinomina a fine lavoro; poi si controlla che sia leggibile e che la durata coincida con l'originale (scarto massimo 2 s o 1%).
+
+---
+
+## 4. Controllo della qualità (VMAF)
+
+- **Obiettivo:** VMAF medio ≥ **95** e nessuno spezzone sotto **93**.
+- **Spezzoni:** 3 da 30 secondi al 20%, 50% e 80% della durata, estratti senza perdita (FFV1).
+- **Ricerca:** binaria sul parametro di qualità; vince il valore più compresso che rispetta l'obiettivo.
+- **Allineamento:** in VMAF entrambe le tracce passano per `settb=AVTB,setpts=N/25/TB`. Senza, i timestamp al millisecondo dei MKV disallineano libvmaf e il punteggio crolla.
+- **Verifica facoltativa** sul file intero, su 1 fotogramma ogni 5.
+
+### Quando la codifica di prova viene scartata
+Un solo valore di qualità vale per tutto il file. Se uno spezzone contiene una scena molto difficile (buio con grana o pioggia, molto movimento), per tenerlo a VMAF 95 serve una qualità alta anche nelle scene facili, e il file può risultare **più grande dell'originale**. In quel caso la codifica viene scartata e si fa solo il remux: la colonna Note riporta "codifica di prova −22% (più grande dell'originale): scartata". Nessun file più grande dell'originale viene mai tenuto.
+
+---
+
+## 5. Regole di analisi (`analyze.py`)
+
+### Classi di risoluzione
+| Classe | Condizione |
+|---|---|
+| 4K | larghezza ≥ 3200 o altezza ≥ 1800 |
+| 1440p | larghezza ≥ 2200 o altezza ≥ 1300 |
+| 1080p | larghezza ≥ 1700 o altezza ≥ 900 |
+| 720p | larghezza ≥ 1100 o altezza ≥ 650 |
+| SD | il resto |
+
+### Compatibilità
+- **Bloccanti:** AV1; H.264 a 10 bit, 4:2:2 o 4:4:4; HEVC fuori da MKV/MP4/M4V/TS/M2TS/MTS; HEVC Rext o 12 bit; codec non supportati; Dolby Vision profilo 5.
+- **Avvisi:** H.264 oltre il livello 5.1; VP9 fuori da WebM; codec datati oltre il 720p a più di 30 fps; Dolby Vision con base HDR10; HLG; contenitori datati; DTS-HD, FLAC, Opus, ALAC o audio assente; sottotitoli a immagine o ASS.
+- **Audio predefinito TrueHD:** problema risolto convertendo l'audio.
+
+### Stima del risparmio
+Modello calibrato su 30 file reali (NVENC HEVC 10 bit, VMAF ≥ 95).
+
+1. **Bitrate obiettivo** (kbps) = bpp × larghezza × altezza × fps effettivi / 1000. Oltre 30 fps: 30 × (fps/30)^0,6. HDR: +15%.
+
+   | bpp | 4K | 1440p | 1080p | 720p | SD |
+   |---|---|---|---|---|---|
+   | Animazione | 0,020 | 0,024 | 0,027 | 0,027 | 0,054 |
+   | Live action | 0,024 | 0,032 | 0,038 | 0,045 | 0,080 |
+
+2. **Rapporto minimo nuovo/vecchio per codec di origine:** MPEG-1/2 0,25 · MPEG-4/DivX/WMV3/VC-1/VP9 0,60 · WMV2/H.263/FLV1 0,55 · RV40 0,65 · VP8 0,70 · H.264 0,78 · **HEVC/AV1 1,0** (nessun risparmio con NVENC) · altri 0,65.
+3. **Sorgenti già leggere** (sotto 1,6 volte l'obiettivo): rapporto non inferiore a 0,72.
+4. **Nuovo bitrate** = il minore tra obiettivo e bitrate × rapporto, mai sotto il minore tra 300 kbps e il bitrate originale.
+5. **Risparmio** = (vecchio − nuovo) × durata, al massimo il 95% del file; audio invariato.
+6. **Validazione:** sul campione stimati 10,2 GB risparmiati contro 10,1 GB reali, errore medio del 7% per file.
+
+### Azione consigliata (prima condizione vera)
+1. Tag `VIDEOOPTIMIZER` → **Lasciare, già ottimizzato**.
+2. Problema bloccante → **Ricodificare, incompatibile**.
+3. Dolby Vision → **Lasciare** (da gestire a parte).
+4. Risparmio ≥ 25% e ≥ 150 MB → **Ricodificare, forte risparmio**.
+5. Risparmio ≥ 10% e ≥ 30 MB → **Ricodificare, risparmio medio**.
+6. Altri problemi (audio, contenitore) → **Remux**.
+7. Altrimenti → **Lasciare, già efficiente**.
+
+### Tipo di contenuto
+Nell'archivio lo decide la libreria. Nella conversione, in automatico, un file è animazione se il percorso contiene `cartoni`, `anime`, `animazione`, `cartoon` o `manga`.
+
+---
+
+## 6. Conversione (`convert.py`, `core.py`)
+
+- File già presenti in B: saltati (un lavoro interrotto riprende da dove era rimasto).
+- File "Lasciare" già in MKV: nessuna uscita.
+- File da ricodificare: spezzoni, ricerca della qualità con l'encoder della coda, codifica completa, verifica. Sotto soglia → scartata (vedi §4).
+- Altri: remux in MKV (oppure copia o salta, a scelta).
+- Accessori (`.srt .ass .ssa .sub .idx .sup .nfo .jpg .png .txt`) copiati in B se l'opzione è attiva.
+- **Code in parallelo:** predefinite 4 NVENC + 1 Quick Sync, avviate a 2 secondi l'una dall'altra. Con un solo file NVENC lavora a circa il 50%; con 4 codifiche e decodifica su GPU la CPU scende dal 90–99% al 15–25%.
+- La conversione gira in un **processo separato**: chiudere la finestra non la ferma.
+
+### Prestazioni misurate (4 code p5, pipeline su GPU, GeForce serie 50)
+| 720p | 1080p | 4K |
+|---|---|---|
+| ~1.300 fps | ~660 fps | ~175 fps |
+
+---
+
+## 7. Sostituzione degli originali (`ciclo.py`)
+
+Attiva solo dopo una verifica senza errori, senza lavori in corso e con le stesse cartelle verificate. Per ogni file:
+- se l'originale non c'è più o la sua dimensione è cambiata, si salta;
+- se esiste già un altro file con il nome di destinazione, si salta;
+- il nuovo file viene copiato accanto all'originale come `<nome>.vo-tmp` e controllato;
+- l'originale va nel **Cestino** (`SHFileOperationW` con `FOF_ALLOWUNDO`; su un NAS QNAP nel cestino di rete `@Recycle`, se attivo);
+- il file temporaneo prende il nome definitivo e la copia in B viene eliminata.
+
+Dopo la sostituzione l'origine viene riletta: i file risultano "già ottimizzati". Se la cartella fa parte dell'archivio, scansione e report si aggiornano da soli.
+
+---
+
+## 8. Archivio, report e registro
+
+- **`scan_library.py`** è incrementale (rilegge solo i file nuovi o cambiati) e salva l'output di ffprobe in `data/inventory.db`. Una cartella non raggiungibile conserva i suoi dati.
+- **`build_report.py`** genera `report.html` e `data/inventario.csv`.
+- **`make_sd_list.py`** genera `data/lista_SD.xlsx` con i video sotto il 720p da sostituire con versioni migliori.
+- **`registro_conversioni.csv`** (separatore `;`, virgola decimale, si apre in Excel) riceve una riga per ogni file convertito, rimuxato, copiato, in errore o sostituito.
+
+---
+
+## 9. Interfaccia (`VideoOptimizer.pyw`, Tkinter)
+
+- **Converti:** i quattro passaggi del ciclo in alto, ciascuno con il suo stato (un clic lo avvia); cartelle e opzioni essenziali, con le opzioni avanzate richiudibili; **un solo pulsante principale**, che propone il passaggio successivo; "Sostituisci originali…" separato, in rosso, con conferma; riquadri di riepilogo; una colonna per coda di codifica; tabella con filtri ed esito scritto con simbolo e testo, non solo con il colore.
+- **Analisi:** l'ultima analisi, con categoria, risparmio stimato, esito della verifica e risparmio reale.
+- **Registro:** totali e storico delle conversioni.
+- **Archivio:** percorsi (aggiungi, modifica, rimuovi), scansione, report, lista SD.
+- **Barra delle risorse:** CPU, RAM, GPU, NVENC, NVDEC, VRAM, temperatura e consumo, ogni 2 secondi.
+
+---
+
+## 10. Decisioni scartate
+
+| Opzione | Motivo |
+|---|---|
+| AV1 come formato finale | La TV di riferimento non lo decodifica e il NAS non transcodifica |
+| Tdarr, Unmanic, HandBrake con cartelle sorvegliate | Serviva controllo su qualità (VMAF), sicurezza degli originali e regole della TV |
+| Preset NVENC p7 | Qualità uguale a p5 entro l'1% ma 2–2,5 volte più lento |
+| NVDEC con una sola codifica | Nessun guadagno: il limite era NVENC. Utile solo con le code in parallelo |
+| Upscaling del live action SD | La TV lo fa già bene; i file crescerebbero del 60–120% (vedi [upscaling.md](upscaling.md)) |
+| Eliminazione definitiva degli originali | Si usa il Cestino |
+
+---
+
+## 11. Idee per le versioni successive
+
+1. **Sorgenti HEVC:** NVENC non guadagna, Quick Sync e x265 arrivano a circa −40%. Si potrebbero instradare alla coda Quick Sync con una regola dedicata.
+2. **Quick Sync come encoder principale** dove conta la dimensione: file più piccoli del 10–25%.
+3. **Margine VMAF:** gli spezzoni sovrastimano il file intero di 0,2 punti in media (fino a 1,1); un obiettivo di 95,5 garantirebbe 95 sul file intero.
+4. **Interruzione anticipata:** se sugli spezzoni il bitrate scelto si avvicina a quello della sorgente, saltare la codifica completa.
+5. **Riconoscimento degli anime** nelle cartelle senza parole chiave nel percorso.
+6. **Upscaling degli anime SD** con Real-CUGAN o Real-ESRGAN animevideov3.
+7. **Nomi in conflitto** (`X.avi` e `X.mp4` nella stessa cartella): aggiungere un suffisso.
+8. **Analisi, verifica e sostituzione in un processo separato**, come la conversione.
+9. **Interfaccia in inglese.**

@@ -1,0 +1,14 @@
+{
+  "ffprobe": "",
+  "nvenc_preset": "p5",
+  "workers": 12,
+  "libraries": [],
+  "video_extensions": [
+    ".mkv", ".mp4", ".m4v", ".avi", ".mov", ".wmv", ".mpg", ".mpeg", ".ts", ".m2ts", ".mts",
+    ".vob", ".flv", ".webm", ".divx", ".xvid", ".ogm", ".rmvb", ".rm", ".3gp", ".asf"
+  ],
+  "skip_dirs": [
+    "@Recycle", "@Recently-Snapshot", ".@__thumb", "@__thumb", ".@__qini", "@eaDir",
+    "#recycle", "$RECYCLE.BIN", "System Volume Information", ".streams"
+  ]
+}

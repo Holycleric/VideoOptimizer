@@ -1,0 +1,31 @@
+﻿id;motivo;library;content;vfamily;vcodec;res;width;height;bitdepth;fps;hdr;video_kbps;duration_min;size_mb;saving_mb_stimato;audio;subs;path
+T01;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.976;;903;24.7;205;48;aac 2ch und;;Anime e cartoni/T01.mp4
+T02;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.973;;1117;24.6;219;59;aac 2ch und;;Anime e cartoni/T02.mp4
+T03;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.976;;1245;23.6;254;63;aac 2ch und;;Anime e cartoni/T03.mp4
+T04;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.977;;1321;23.7;247;67;aac 2ch und;;Anime e cartoni/T04.mp4
+T05;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.977;;1407;23.7;262;71;aac 2ch und;;Anime e cartoni/T05.mp4
+T06;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.977;;1503;23.8;280;77;aac 2ch und;;Anime e cartoni/T06.mp4
+T07;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.977;;1608;23.9;298;82;aac 2ch und;;Anime e cartoni/T07.mp4
+T08;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.977;;1706;23.7;314;87;aac 2ch jpn;;Anime e cartoni/T08.mp4
+T09;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.977;;1834;23.8;335;108;aac 2ch und;;Anime e cartoni/T09.mp4
+T10;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.977;;1990;23.7;360;135;aac 2ch und;;Anime e cartoni/T10.mp4
+T11;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.977;;2169;24.0;396;166;aac 2ch und;;Anime e cartoni/T11.mp4
+T12;proporzionale;Anime e cartoni;animation;H.264;h264;720p;1280;720;8;23.977;;2574;24.0;465;236;aac 2ch und;;Anime e cartoni/T12.mp4
+T13;proporzionale;Anime e cartoni;animation;H.264;h264;SD;704;396;8;23.976;;734;25.2;162;40;aac 2ch und;;Anime e cartoni/T13.mp4
+T14;proporzionale;Anime e cartoni;animation;H.264;h264;SD;640;480;8;25.0;;895;23.8;181;50;aac 2ch ita;;Anime e cartoni/T14.mp4
+T15;proporzionale;Anime e cartoni;animation;H.264;h264;SD;640;480;8;25.0;;1143;18.4;172;72;aac 2ch und;;Anime e cartoni/T15.mp4
+T16;proporzionale;Anime e cartoni;animation;MPEG-4 (DivX/Xvid);mpeg4;SD;640;480;8;29.97;;911;24.9;196;55;mp3 2ch und;;Anime e cartoni/T16.avi
+T17;proporzionale;Anime e cartoni;animation;MPEG-4 (DivX/Xvid);mpeg4;SD;640;480;8;23.976;;1383;19.5;212;109;mp3 2ch und;;Anime e cartoni/T17.avi
+T18;proporzionale;Serie TV;live;MPEG-4 (DivX/Xvid);mpeg4;SD;624;352;8;25.0;;1002;41.6;350;89;mp3 2ch und;;Serie TV/T18.avi
+T19;proporzionale;Serie TV;live;MPEG-4 (DivX/Xvid);mpeg4;SD;700;568;8;25.0;;1120;41.4;351;99;mp3 2ch und;;Serie TV/T19.avi
+T20;proporzionale;Anime e cartoni;animation;H.264;h264;1080p;1920;1080;8;23.976;;2502;24.1;454;130;aac 2ch und;;Anime e cartoni/T20.mp4
+T21;proporzionale;Serie TV;live;H.264;h264;SD;720;404;8;25.0;;793;20.7;142;35;aac 2ch und;;Serie TV/T21.mp4
+T22;proporzionale;Serie TV;live;H.264;h264;720p;1280;720;8;25.0;;3283;20.7;576;160;mp3 2ch ita, ac3 2ch eng;subrip und;Serie TV/T22.mkv
+T23;proporzionale;Serie TV;live;H.264;h264;1080p;1920;1080;8;25.0;HDR10;2650;43.6;879;248;aac 2ch ita;;Serie TV/T23.mp4
+T24;proporzionale;Da ordinare;live;MPEG-4 (DivX/Xvid);mpeg4;SD;704;396;8;23.98;;1443;25.0;294;79;mp3 2ch und;;Da ordinare/T24.avi
+T25;proporzionale;Da ordinare;live;H.264;h264;720p;1280;720;8;23.977;;1683;24.8;322;89;aac 2ch und;;Da ordinare/T25.mp4
+T26;caso speciale: H.264 10 bit (Hi10P), incompatibile con la TV;Da ordinare;live;H.264;h264;720p;1280;720;10;23.976;;2116;24.0;403;109;aac 2ch und;;Da ordinare/T26.mp4
+T27;caso speciale: 4K;Film;live;VP9;vp9;4K;3840;2160;8;25.0;;9962;84.3;6097;300;opus 2ch und;;Film/T27.mp4
+T28;caso speciale: VC-1 / WMV;Serie TV;live;VC-1 / WMV;wmv3;SD;768;576;8;25.0;;1463;44.6;507;140;wmav2 2ch eng;;Serie TV/T28.avi
+T29;caso speciale: MPEG-2;Film;live;MPEG-2;mpeg2video;SD;720;576;8;25.0;;5907;90.1;4351;2970;ac3 6ch eng, ac3 6ch ita;dvd_subtitle ita;Film/T29.mkv
+T30;caso speciale: Audio lossless;Film;live;HEVC;hevc;1080p;1920;1080;8;24.0;HDR10;8869;153.5;15003;4056;ac3 6ch ita, DTS-HD MA + DTS:X 8ch eng, ac3 6ch eng;mov_text ita, mov_text ita, mov_text eng;Film/T30.mp4

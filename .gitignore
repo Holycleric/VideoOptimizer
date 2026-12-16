@@ -1,0 +1,56 @@
+# VideoOptimizer: nel repository va il codice e la documentazione,
+# non i video, i dati personali dell'archivio o i file che il programma rigenera.
+
+# --- Python
+__pycache__/
+*.py[cod]
+
+# --- Video (uscite delle conversioni, file temporanei, cartelle di prova)
+compressi/
+prova*/
+*.part.mkv
+*.vo-tmp
+*.mkv
+*.mp4
+*.m4v
+*.avi
+*.mov
+*.wmv
+*.mpg
+*.mpeg
+*.ts
+*.m2ts
+*.mts
+*.vob
+*.flv
+*.webm
+
+# --- Stato temporaneo della finestra e dei lavori (si ricrea da solo)
+stato/
+
+# --- Dati dell'archivio e file generati: rigenerabili con "Aggiorna scansione e report",
+#     e contengono i nomi dei file del NAS
+data/inventory.db
+data/inventario.csv
+report.html
+
+# --- Dati personali di lavoro
+data/lista_SD.xlsx
+registro_conversioni.csv
+
+# --- Collegamento con percorsi assoluti di questo PC
+*.lnk
+
+# --- Sistema e editor
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# --- Configurazione e note personali (restano solo su questo PC)
+config.json
+config.tmp
+docs/CONTESTO.md
+
+# --- Dati demo generati per gli screenshot
+demo/

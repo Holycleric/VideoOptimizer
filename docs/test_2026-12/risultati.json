@@ -1,0 +1,6486 @@
+{
+ "T21": {
+  "id": "T21",
+  "path": "Serie TV/T21.mp4",
+  "library": "Serie TV",
+  "content": "live",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "16": {
+      "q": 16,
+      "bytes": 24869687,
+      "kbps": 2211,
+      "vmaf_mean": 98.41,
+      "vmaf_clip_min": 97.94,
+      "vmaf_p1": 96.68,
+      "enc_secs": 3.5,
+      "fps": 643.0
+     },
+     "26": {
+      "q": 26,
+      "bytes": 7507875,
+      "kbps": 667,
+      "vmaf_mean": 95.62,
+      "vmaf_clip_min": 94.91,
+      "vmaf_p1": 92.38,
+      "enc_secs": 3.5,
+      "fps": 638.4
+     },
+     "31": {
+      "q": 31,
+      "bytes": 4023891,
+      "kbps": 358,
+      "vmaf_mean": 91.87,
+      "vmaf_clip_min": 91.09,
+      "vmaf_p1": 86.85,
+      "enc_secs": 3.5,
+      "fps": 639.8
+     },
+     "28": {
+      "q": 28,
+      "bytes": 5863800,
+      "kbps": 521,
+      "vmaf_mean": 94.43,
+      "vmaf_clip_min": 93.68,
+      "vmaf_p1": 90.74,
+      "enc_secs": 3.5,
+      "fps": 646.6
+     },
+     "27": {
+      "q": 27,
+      "bytes": 6616685,
+      "kbps": 588,
+      "vmaf_mean": 95.04,
+      "vmaf_clip_min": 94.34,
+      "vmaf_p1": 91.58,
+      "enc_secs": 3.6,
+      "fps": 626.0
+     }
+    },
+    "best_q": 27,
+    "reached": true,
+    "best": {
+     "q": 27,
+     "bytes": 6616685,
+     "kbps": 588,
+     "vmaf_mean": 95.04,
+     "vmaf_clip_min": 94.34,
+     "vmaf_p1": 91.58,
+     "enc_secs": 3.6,
+     "fps": 626.0
+    }
+   },
+   "qsv": {
+    "tries": {
+     "16": {
+      "q": 16,
+      "bytes": 13471924,
+      "kbps": 1198,
+      "vmaf_mean": 97.53,
+      "vmaf_clip_min": 96.97,
+      "vmaf_p1": 94.63,
+      "enc_secs": 6.2,
+      "fps": 363.8
+     },
+     "26": {
+      "q": 26,
+      "bytes": 3433937,
+      "kbps": 305,
+      "vmaf_mean": 90.39,
+      "vmaf_clip_min": 89.05,
+      "vmaf_p1": 85.44,
+      "enc_secs": 6.2,
+      "fps": 363.9
+     },
+     "21": {
+      "q": 21,
+      "bytes": 6847001,
+      "kbps": 609,
+      "vmaf_mean": 95.26,
+      "vmaf_clip_min": 94.44,
+      "vmaf_p1": 91.38,
+      "enc_secs": 6.0,
+      "fps": 374.9
+     },
+     "23": {
+      "q": 23,
+      "bytes": 5167127,
+      "kbps": 459,
+      "vmaf_mean": 93.67,
+      "vmaf_clip_min": 92.67,
+      "vmaf_p1": 89.33,
+      "enc_secs": 6.1,
+      "fps": 368.2
+     },
+     "22": {
+      "q": 22,
+      "bytes": 5945076,
+      "kbps": 528,
+      "vmaf_mean": 94.54,
+      "vmaf_clip_min": 93.64,
+      "vmaf_p1": 90.46,
+      "enc_secs": 6.1,
+      "fps": 367.0
+     }
+    },
+    "best_q": 21,
+    "reached": true,
+    "best": {
+     "q": 21,
+     "bytes": 6847001,
+     "kbps": 609,
+     "vmaf_mean": 95.26,
+     "vmaf_clip_min": 94.44,
+     "vmaf_p1": 91.38,
+     "enc_secs": 6.0,
+     "fps": 374.9
+    }
+   },
+   "x265": {
+    "tries": {
+     "14": {
+      "q": 14,
+      "bytes": 17415615,
+      "kbps": 1548,
+      "vmaf_mean": 98.14,
+      "vmaf_clip_min": 97.55,
+      "vmaf_p1": 96.35,
+      "enc_secs": 16.9,
+      "fps": 133.0
+     },
+     "23": {
+      "q": 23,
+      "bytes": 5998081,
+      "kbps": 533,
+      "vmaf_mean": 94.38,
+      "vmaf_clip_min": 93.32,
+      "vmaf_p1": 90.9,
+      "enc_secs": 11.5,
+      "fps": 196.3
+     },
+     "18": {
+      "q": 18,
+      "bytes": 11068390,
+      "kbps": 984,
+      "vmaf_mean": 97.06,
+      "vmaf_clip_min": 96.3,
+      "vmaf_p1": 94.92,
+      "enc_secs": 14.3,
+      "fps": 157.8
+     },
+     "20": {
+      "q": 20,
+      "bytes": 8709133,
+      "kbps": 774,
+      "vmaf_mean": 96.2,
+      "vmaf_clip_min": 95.33,
+      "vmaf_p1": 93.54,
+      "enc_secs": 12.9,
+      "fps": 174.7
+     },
+     "21": {
+      "q": 21,
+      "bytes": 7712235,
+      "kbps": 686,
+      "vmaf_mean": 95.68,
+      "vmaf_clip_min": 94.74,
+      "vmaf_p1": 92.73,
+      "enc_secs": 12.8,
+      "fps": 175.6
+     },
+     "22": {
+      "q": 22,
+      "bytes": 6804636,
+      "kbps": 605,
+      "vmaf_mean": 95.08,
+      "vmaf_clip_min": 94.08,
+      "vmaf_p1": 91.76,
+      "enc_secs": 12.3,
+      "fps": 183.5
+     }
+    },
+    "best_q": 22,
+    "reached": true,
+    "best": {
+     "q": 22,
+     "bytes": 6804636,
+     "kbps": 605,
+     "vmaf_mean": 95.08,
+     "vmaf_clip_min": 94.08,
+     "vmaf_p1": 91.76,
+     "enc_secs": 12.3,
+     "fps": 183.5
+    }
+   }
+  },
+  "size": 148776058,
+  "duration": 1239.921995,
+  "deinterlaced": false,
+  "src": "h264 720x404",
+  "full": {
+   "out": "lavoro/codificati/T21.mkv",
+   "out_size": 118102503,
+   "enc_secs": 35.0,
+   "fps": 885.1,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.29,
+    "min": 85.72,
+    "p1": 90.58,
+    "secs": 8.7
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T01": {
+  "id": "T01",
+  "path": "Anime e cartoni/T01.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "16": {
+      "q": 16,
+      "bytes": 23842924,
+      "kbps": 2119,
+      "vmaf_mean": 97.32,
+      "vmaf_clip_min": 97.11,
+      "vmaf_p1": 95.64,
+      "enc_secs": 8.0,
+      "fps": 269.1
+     },
+     "26": {
+      "q": 26,
+      "bytes": 6932884,
+      "kbps": 616,
+      "vmaf_mean": 95.77,
+      "vmaf_clip_min": 95.46,
+      "vmaf_p1": 91.55,
+      "enc_secs": 8.0,
+      "fps": 270.8
+     },
+     "31": {
+      "q": 31,
+      "bytes": 3618282,
+      "kbps": 322,
+      "vmaf_mean": 93.68,
+      "vmaf_clip_min": 93.06,
+      "vmaf_p1": 86.95,
+      "enc_secs": 7.9,
+      "fps": 272.8
+     },
+     "28": {
+      "q": 28,
+      "bytes": 5299241,
+      "kbps": 471,
+      "vmaf_mean": 95.06,
+      "vmaf_clip_min": 94.67,
+      "vmaf_p1": 89.52,
+      "enc_secs": 8.0,
+      "fps": 271.4
+     },
+     "29": {
+      "q": 29,
+      "bytes": 4712670,
+      "kbps": 419,
+      "vmaf_mean": 94.7,
+      "vmaf_clip_min": 94.21,
+      "vmaf_p1": 88.54,
+      "enc_secs": 7.9,
+      "fps": 271.8
+     }
+    },
+    "best_q": 28,
+    "reached": true,
+    "best": {
+     "q": 28,
+     "bytes": 5299241,
+     "kbps": 471,
+     "vmaf_mean": 95.06,
+     "vmaf_clip_min": 94.67,
+     "vmaf_p1": 89.52,
+     "enc_secs": 8.0,
+     "fps": 271.4
+    }
+   },
+   "qsv": {
+    "tries": {
+     "16": {
+      "q": 16,
+      "bytes": 7326443,
+      "kbps": 651,
+      "vmaf_mean": 96.19,
+      "vmaf_clip_min": 95.93,
+      "vmaf_p1": 93.38,
+      "enc_secs": 7.7,
+      "fps": 280.3
+     },
+     "26": {
+      "q": 26,
+      "bytes": 1833465,
+      "kbps": 163,
+      "vmaf_mean": 90.71,
+      "vmaf_clip_min": 89.23,
+      "vmaf_p1": 81.66,
+      "enc_secs": 6.8,
+      "fps": 315.5
+     },
+     "21": {
+      "q": 21,
+      "bytes": 3442424,
+      "kbps": 306,
+      "vmaf_mean": 94.36,
+      "vmaf_clip_min": 93.7,
+      "vmaf_p1": 89.02,
+      "enc_secs": 7.3,
+      "fps": 296.8
+     },
+     "18": {
+      "q": 18,
+      "bytes": 5358531,
+      "kbps": 476,
+      "vmaf_mean": 95.62,
+      "vmaf_clip_min": 95.25,
+      "vmaf_p1": 92.13,
+      "enc_secs": 7.6,
+      "fps": 284.1
+     },
+     "19": {
+      "q": 19,
+      "bytes": 4591728,
+      "kbps": 408,
+      "vmaf_mean": 95.24,
+      "vmaf_clip_min": 94.78,
+      "vmaf_p1": 90.84,
+      "enc_secs": 6.8,
+      "fps": 316.0
+     },
+     "20": {
+      "q": 20,
+      "bytes": 3967882,
+      "kbps": 353,
+      "vmaf_mean": 94.83,
+      "vmaf_clip_min": 94.26,
+      "vmaf_p1": 90.01,
+      "enc_secs": 6.8,
+      "fps": 316.4
+     }
+    },
+    "best_q": 19,
+    "reached": true,
+    "best": {
+     "q": 19,
+     "bytes": 4591728,
+     "kbps": 408,
+     "vmaf_mean": 95.24,
+     "vmaf_clip_min": 94.78,
+     "vmaf_p1": 90.84,
+     "enc_secs": 6.8,
+     "fps": 316.0
+    }
+   },
+   "x265": {
+    "tries": {
+     "14": {
+      "q": 14,
+      "bytes": 10040472,
+      "kbps": 892,
+      "vmaf_mean": 96.74,
+      "vmaf_clip_min": 96.53,
+      "vmaf_p1": 93.61,
+      "enc_secs": 16.5,
+      "fps": 130.4
+     },
+     "23": {
+      "q": 23,
+      "bytes": 3205355,
+      "kbps": 285,
+      "vmaf_mean": 94.1,
+      "vmaf_clip_min": 93.24,
+      "vmaf_p1": 87.06,
+      "enc_secs": 13.2,
+      "fps": 163.7
+     },
+     "18": {
+      "q": 18,
+      "bytes": 6037368,
+      "kbps": 537,
+      "vmaf_mean": 95.95,
+      "vmaf_clip_min": 95.54,
+      "vmaf_p1": 91.34,
+      "enc_secs": 15.0,
+      "fps": 143.8
+     },
+     "20": {
+      "q": 20,
+      "bytes": 4662960,
+      "kbps": 414,
+      "vmaf_mean": 95.36,
+      "vmaf_clip_min": 94.8,
+      "vmaf_p1": 90.0,
+      "enc_secs": 13.0,
+      "fps": 166.5
+     },
+     "21": {
+      "q": 21,
+      "bytes": 4107021,
+      "kbps": 365,
+      "vmaf_mean": 94.99,
+      "vmaf_clip_min": 94.32,
+      "vmaf_p1": 89.04,
+      "enc_secs": 11.8,
+      "fps": 182.4
+     }
+    },
+    "best_q": 20,
+    "reached": true,
+    "best": {
+     "q": 20,
+     "bytes": 4662960,
+     "kbps": 414,
+     "vmaf_mean": 95.36,
+     "vmaf_clip_min": 94.8,
+     "vmaf_p1": 90.0,
+     "enc_secs": 13.0,
+     "fps": 166.5
+    }
+   }
+  },
+  "size": 215331354,
+  "duration": 1480.106667,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T01.mkv",
+   "out_size": 164810187,
+   "enc_secs": 112.1,
+   "fps": 316.5,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.18,
+    "min": 85.32,
+    "p1": 90.11,
+    "secs": 36.9
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T02": {
+  "id": "T02",
+  "path": "Anime e cartoni/T02.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "16": {
+      "q": 16,
+      "bytes": 29480925,
+      "kbps": 2621,
+      "vmaf_mean": 97.7,
+      "vmaf_clip_min": 97.39,
+      "vmaf_p1": 96.45,
+      "enc_secs": 8.1,
+      "fps": 267.1
+     },
+     "26": {
+      "q": 26,
+      "bytes": 9949513,
+      "kbps": 884,
+      "vmaf_mean": 96.62,
+      "vmaf_clip_min": 96.34,
+      "vmaf_p1": 93.8,
+      "enc_secs": 8.1,
+      "fps": 268.0
+     },
+     "31": {
+      "q": 31,
+      "bytes": 5245136,
+      "kbps": 466,
+      "vmaf_mean": 94.95,
+      "vmaf_clip_min": 94.59,
+      "vmaf_p1": 89.34,
+      "enc_secs": 8.0,
+      "fps": 269.1
+     },
+     "28": {
+      "q": 28,
+      "bytes": 7640338,
+      "kbps": 679,
+      "vmaf_mean": 96.06,
+      "vmaf_clip_min": 95.78,
+      "vmaf_p1": 92.63,
+      "enc_secs": 8.1,
+      "fps": 266.7
+     },
+     "29": {
+      "q": 29,
+      "bytes": 6806484,
+      "kbps": 605,
+      "vmaf_mean": 95.8,
+      "vmaf_clip_min": 95.51,
+      "vmaf_p1": 91.87,
+      "enc_secs": 8.1,
+      "fps": 266.5
+     },
+     "30": {
+      "q": 30,
+      "bytes": 5989294,
+      "kbps": 532,
+      "vmaf_mean": 95.44,
+      "vmaf_clip_min": 95.13,
+      "vmaf_p1": 90.85,
+      "enc_secs": 8.1,
+      "fps": 266.7
+     }
+    },
+    "best_q": 30,
+    "reached": true,
+    "best": {
+     "q": 30,
+     "bytes": 5989294,
+     "kbps": 532,
+     "vmaf_mean": 95.44,
+     "vmaf_clip_min": 95.13,
+     "vmaf_p1": 90.85,
+     "enc_secs": 8.1,
+     "fps": 266.7
+    }
+   },
+   "qsv": {
+    "tries": {
+     "16": {
+      "q": 16,
+      "bytes": 15185968,
+      "kbps": 1350,
+      "vmaf_mean": 97.27,
+      "vmaf_clip_min": 96.96,
+      "vmaf_p1": 94.93,
+      "enc_secs": 7.2,
+      "fps": 298.3
+     },
+     "26": {
+      "q": 26,
+      "bytes": 4356800,
+      "kbps": 387,
+      "vmaf_mean": 94.14,
+      "vmaf_clip_min": 93.71,
+      "vmaf_p1": 87.1,
+      "enc_secs": 6.8,
+      "fps": 318.7
+     },
+     "21": {
+      "q": 21,
+      "bytes": 8059432,
+      "kbps": 716,
+      "vmaf_mean": 96.32,
+      "vmaf_clip_min": 96.04,
+      "vmaf_p1": 92.85,
+      "enc_secs": 6.8,
+      "fps": 318.2
+     },
+     "23": {
+      "q": 23,
+      "bytes": 6242166,
+      "kbps": 555,
+      "vmaf_mean": 95.67,
+      "vmaf_clip_min": 95.34,
+      "vmaf_p1": 91.27,
+      "enc_secs": 6.8,
+      "fps": 319.4
+     },
+     "24": {
+      "q": 24,
+      "bytes": 5527738,
+      "kbps": 491,
+      "vmaf_mean": 95.24,
+      "vmaf_clip_min": 94.86,
+      "vmaf_p1": 90.07,
+      "enc_secs": 6.8,
+      "fps": 319.5
+     },
+     "25": {
+      "q": 25,
+      "bytes": 4897464,
+      "kbps": 435,
+      "vmaf_mean": 94.74,
+      "vmaf_clip_min": 94.33,
+      "vmaf_p1": 88.73,
+      "enc_secs": 6.8,
+      "fps": 319.6
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 5527738,
+     "kbps": 491,
+     "vmaf_mean": 95.24,
+     "vmaf_clip_min": 94.86,
+     "vmaf_p1": 90.07,
+     "enc_secs": 6.8,
+     "fps": 319.5
+    }
+   },
+   "x265": {
+    "tries": {
+     "14": {
+      "q": 14,
+      "bytes": 18170189,
+      "kbps": 1615,
+      "vmaf_mean": 97.44,
+      "vmaf_clip_min": 97.21,
+      "vmaf_p1": 95.43,
+      "enc_secs": 15.6,
+      "fps": 138.3
+     },
+     "23": {
+      "q": 23,
+      "bytes": 6426773,
+      "kbps": 571,
+      "vmaf_mean": 95.65,
+      "vmaf_clip_min": 95.44,
+      "vmaf_p1": 89.95,
+      "enc_secs": 12.8,
+      "fps": 168.2
+     },
+     "28": {
+      "q": 28,
+      "bytes": 3811057,
+      "kbps": 339,
+      "vmaf_mean": 92.83,
+      "vmaf_clip_min": 92.29,
+      "vmaf_p1": 81.54,
+      "enc_secs": 12.1,
+      "fps": 178.2
+     },
+     "25": {
+      "q": 25,
+      "bytes": 5177509,
+      "kbps": 460,
+      "vmaf_mean": 94.77,
+      "vmaf_clip_min": 94.53,
+      "vmaf_p1": 87.32,
+      "enc_secs": 13.9,
+      "fps": 155.4
+     },
+     "24": {
+      "q": 24,
+      "bytes": 5749818,
+      "kbps": 511,
+      "vmaf_mean": 95.24,
+      "vmaf_clip_min": 95.02,
+      "vmaf_p1": 88.66,
+      "enc_secs": 14.8,
+      "fps": 145.3
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 5749818,
+     "kbps": 511,
+     "vmaf_mean": 95.24,
+     "vmaf_clip_min": 95.02,
+     "vmaf_p1": 88.66,
+     "enc_secs": 14.8,
+     "fps": 145.3
+    }
+   }
+  },
+  "size": 229666627,
+  "duration": 1478.641,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T02.mkv",
+   "out_size": 122186768,
+   "enc_secs": 114.6,
+   "fps": 309.4,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.55,
+    "min": 86.02,
+    "p1": 89.86,
+    "secs": 34.3
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T03": {
+  "id": "T03",
+  "path": "Anime e cartoni/T03.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "16": {
+      "q": 16,
+      "bytes": 23903308,
+      "kbps": 2125,
+      "vmaf_mean": 97.68,
+      "vmaf_clip_min": 96.94,
+      "vmaf_p1": 95.49,
+      "enc_secs": 7.9,
+      "fps": 271.8
+     },
+     "26": {
+      "q": 26,
+      "bytes": 4992161,
+      "kbps": 444,
+      "vmaf_mean": 95.9,
+      "vmaf_clip_min": 94.11,
+      "vmaf_p1": 90.53,
+      "enc_secs": 7.9,
+      "fps": 273.2
+     },
+     "31": {
+      "q": 31,
+      "bytes": 2454117,
+      "kbps": 218,
+      "vmaf_mean": 93.67,
+      "vmaf_clip_min": 90.84,
+      "vmaf_p1": 84.74,
+      "enc_secs": 7.9,
+      "fps": 273.3
+     },
+     "28": {
+      "q": 28,
+      "bytes": 3641162,
+      "kbps": 324,
+      "vmaf_mean": 95.13,
+      "vmaf_clip_min": 93.04,
+      "vmaf_p1": 88.54,
+      "enc_secs": 7.9,
+      "fps": 272.6
+     },
+     "29": {
+      "q": 29,
+      "bytes": 3176830,
+      "kbps": 282,
+      "vmaf_mean": 94.72,
+      "vmaf_clip_min": 92.4,
+      "vmaf_p1": 87.59,
+      "enc_secs": 7.9,
+      "fps": 273.8
+     }
+    },
+    "best_q": 28,
+    "reached": true,
+    "best": {
+     "q": 28,
+     "bytes": 3641162,
+     "kbps": 324,
+     "vmaf_mean": 95.13,
+     "vmaf_clip_min": 93.04,
+     "vmaf_p1": 88.54,
+     "enc_secs": 7.9,
+     "fps": 272.6
+    }
+   },
+   "qsv": {
+    "tries": {
+     "16": {
+      "q": 16,
+      "bytes": 5543112,
+      "kbps": 493,
+      "vmaf_mean": 96.4,
+      "vmaf_clip_min": 94.72,
+      "vmaf_p1": 91.86,
+      "enc_secs": 8.1,
+      "fps": 266.2
+     },
+     "26": {
+      "q": 26,
+      "bytes": 1454329,
+      "kbps": 129,
+      "vmaf_mean": 90.99,
+      "vmaf_clip_min": 86.19,
+      "vmaf_p1": 76.59,
+      "enc_secs": 10.3,
+      "fps": 208.7
+     },
+     "21": {
+      "q": 21,
+      "bytes": 2501497,
+      "kbps": 222,
+      "vmaf_mean": 94.51,
+      "vmaf_clip_min": 91.78,
+      "vmaf_p1": 86.77,
+      "enc_secs": 10.9,
+      "fps": 197.4
+     },
+     "18": {
+      "q": 18,
+      "bytes": 3868366,
+      "kbps": 344,
+      "vmaf_mean": 95.78,
+      "vmaf_clip_min": 93.73,
+      "vmaf_p1": 89.95,
+      "enc_secs": 10.3,
+      "fps": 210.2
+     },
+     "19": {
+      "q": 19,
+      "bytes": 3291250,
+      "kbps": 293,
+      "vmaf_mean": 95.42,
+      "vmaf_clip_min": 93.18,
+      "vmaf_p1": 89.02,
+      "enc_secs": 8.7,
+      "fps": 249.4
+     },
+     "20": {
+      "q": 20,
+      "bytes": 2850120,
+      "kbps": 253,
+      "vmaf_mean": 94.97,
+      "vmaf_clip_min": 92.47,
+      "vmaf_p1": 87.68,
+      "enc_secs": 8.6,
+      "fps": 250.5
+     }
+    },
+    "best_q": 19,
+    "reached": true,
+    "best": {
+     "q": 19,
+     "bytes": 3291250,
+     "kbps": 293,
+     "vmaf_mean": 95.42,
+     "vmaf_clip_min": 93.18,
+     "vmaf_p1": 89.02,
+     "enc_secs": 8.7,
+     "fps": 249.4
+    }
+   },
+   "x265": {
+    "tries": {
+     "14": {
+      "q": 14,
+      "bytes": 7876032,
+      "kbps": 700,
+      "vmaf_mean": 97.04,
+      "vmaf_clip_min": 95.63,
+      "vmaf_p1": 93.3,
+      "enc_secs": 18.3,
+      "fps": 117.9
+     },
+     "23": {
+      "q": 23,
+      "bytes": 2225508,
+      "kbps": 198,
+      "vmaf_mean": 94.19,
+      "vmaf_clip_min": 91.26,
+      "vmaf_p1": 86.09,
+      "enc_secs": 22.1,
+      "fps": 97.7
+     },
+     "18": {
+      "q": 18,
+      "bytes": 4243596,
+      "kbps": 377,
+      "vmaf_mean": 96.19,
+      "vmaf_clip_min": 94.25,
+      "vmaf_p1": 90.84,
+      "enc_secs": 23.4,
+      "fps": 92.3
+     },
+     "20": {
+      "q": 20,
+      "bytes": 3199802,
+      "kbps": 284,
+      "vmaf_mean": 95.55,
+      "vmaf_clip_min": 93.23,
+      "vmaf_p1": 89.41,
+      "enc_secs": 24.4,
+      "fps": 88.5
+     },
+     "21": {
+      "q": 21,
+      "bytes": 2814286,
+      "kbps": 250,
+      "vmaf_mean": 95.16,
+      "vmaf_clip_min": 92.66,
+      "vmaf_p1": 88.34,
+      "enc_secs": 13.2,
+      "fps": 163.2
+     }
+    },
+    "best_q": 20,
+    "reached": true,
+    "best": {
+     "q": 20,
+     "bytes": 3199802,
+     "kbps": 284,
+     "vmaf_mean": 95.55,
+     "vmaf_clip_min": 93.23,
+     "vmaf_p1": 89.41,
+     "enc_secs": 24.4,
+     "fps": 88.5
+    }
+   }
+  },
+  "size": 266478583,
+  "duration": 1417.251678,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T03.mkv",
+   "out_size": 158684158,
+   "enc_secs": 117.1,
+   "fps": 290.1,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.53,
+    "min": 84.47,
+    "p1": 89.96,
+    "secs": 33.5
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T04": {
+  "id": "T04",
+  "path": "Anime e cartoni/T04.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 5015529,
+      "kbps": 446,
+      "vmaf_mean": 95.95,
+      "vmaf_clip_min": 95.7,
+      "vmaf_p1": 92.5,
+      "enc_secs": 8.0,
+      "fps": 270.5
+     },
+     "32": {
+      "q": 32,
+      "bytes": 2568222,
+      "kbps": 228,
+      "vmaf_mean": 94.04,
+      "vmaf_clip_min": 93.46,
+      "vmaf_p1": 87.57,
+      "enc_secs": 8.0,
+      "fps": 270.9
+     },
+     "29": {
+      "q": 29,
+      "bytes": 3871725,
+      "kbps": 344,
+      "vmaf_mean": 95.41,
+      "vmaf_clip_min": 95.08,
+      "vmaf_p1": 90.95,
+      "enc_secs": 7.9,
+      "fps": 272.4
+     },
+     "30": {
+      "q": 30,
+      "bytes": 3368873,
+      "kbps": 299,
+      "vmaf_mean": 95.05,
+      "vmaf_clip_min": 94.67,
+      "vmaf_p1": 90.15,
+      "enc_secs": 7.9,
+      "fps": 272.0
+     },
+     "31": {
+      "q": 31,
+      "bytes": 2909386,
+      "kbps": 259,
+      "vmaf_mean": 94.54,
+      "vmaf_clip_min": 94.01,
+      "vmaf_p1": 88.55,
+      "enc_secs": 8.0,
+      "fps": 269.7
+     }
+    },
+    "best_q": 30,
+    "reached": true,
+    "best": {
+     "q": 30,
+     "bytes": 3368873,
+     "kbps": 299,
+     "vmaf_mean": 95.05,
+     "vmaf_clip_min": 94.67,
+     "vmaf_p1": 90.15,
+     "enc_secs": 7.9,
+     "fps": 272.0
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 3153705,
+      "kbps": 280,
+      "vmaf_mean": 95.51,
+      "vmaf_clip_min": 95.12,
+      "vmaf_p1": 89.68,
+      "enc_secs": 8.0,
+      "fps": 269.6
+     },
+     "26": {
+      "q": 26,
+      "bytes": 1750215,
+      "kbps": 156,
+      "vmaf_mean": 92.87,
+      "vmaf_clip_min": 91.97,
+      "vmaf_p1": 84.8,
+      "enc_secs": 7.7,
+      "fps": 279.4
+     },
+     "23": {
+      "q": 23,
+      "bytes": 2452803,
+      "kbps": 218,
+      "vmaf_mean": 94.7,
+      "vmaf_clip_min": 94.16,
+      "vmaf_p1": 87.67,
+      "enc_secs": 7.2,
+      "fps": 299.6
+     },
+     "22": {
+      "q": 22,
+      "bytes": 2763793,
+      "kbps": 246,
+      "vmaf_mean": 95.1,
+      "vmaf_clip_min": 94.65,
+      "vmaf_p1": 88.99,
+      "enc_secs": 6.8,
+      "fps": 316.6
+     }
+    },
+    "best_q": 22,
+    "reached": true,
+    "best": {
+     "q": 22,
+     "bytes": 2763793,
+     "kbps": 246,
+     "vmaf_mean": 95.1,
+     "vmaf_clip_min": 94.65,
+     "vmaf_p1": 88.99,
+     "enc_secs": 6.8,
+     "fps": 316.6
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 3714703,
+      "kbps": 330,
+      "vmaf_mean": 95.69,
+      "vmaf_clip_min": 95.17,
+      "vmaf_p1": 88.65,
+      "enc_secs": 13.9,
+      "fps": 155.6
+     },
+     "26": {
+      "q": 26,
+      "bytes": 2071316,
+      "kbps": 184,
+      "vmaf_mean": 93.35,
+      "vmaf_clip_min": 92.28,
+      "vmaf_p1": 85.56,
+      "enc_secs": 12.8,
+      "fps": 168.1
+     },
+     "23": {
+      "q": 23,
+      "bytes": 2899251,
+      "kbps": 258,
+      "vmaf_mean": 94.95,
+      "vmaf_clip_min": 94.24,
+      "vmaf_p1": 87.54,
+      "enc_secs": 13.0,
+      "fps": 165.7
+     },
+     "22": {
+      "q": 22,
+      "bytes": 3272995,
+      "kbps": 291,
+      "vmaf_mean": 95.35,
+      "vmaf_clip_min": 94.76,
+      "vmaf_p1": 88.14,
+      "enc_secs": 13.6,
+      "fps": 159.0
+     }
+    },
+    "best_q": 22,
+    "reached": true,
+    "best": {
+     "q": 22,
+     "bytes": 3272995,
+     "kbps": 291,
+     "vmaf_mean": 95.35,
+     "vmaf_clip_min": 94.76,
+     "vmaf_p1": 88.14,
+     "enc_secs": 13.6,
+     "fps": 159.0
+    }
+   }
+  },
+  "size": 259241585,
+  "duration": 1422.059002,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T04.mkv",
+   "out_size": 99614924,
+   "enc_secs": 109.0,
+   "fps": 312.9,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 94.93,
+    "min": 78.66,
+    "p1": 85.46,
+    "secs": 33.2
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T05": {
+  "id": "T05",
+  "path": "Anime e cartoni/T05.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 5556892,
+      "kbps": 494,
+      "vmaf_mean": 96.21,
+      "vmaf_clip_min": 95.77,
+      "vmaf_p1": 93.15,
+      "enc_secs": 7.9,
+      "fps": 274.3
+     },
+     "32": {
+      "q": 32,
+      "bytes": 3118922,
+      "kbps": 277,
+      "vmaf_mean": 94.54,
+      "vmaf_clip_min": 93.6,
+      "vmaf_p1": 88.75,
+      "enc_secs": 7.9,
+      "fps": 273.4
+     },
+     "29": {
+      "q": 29,
+      "bytes": 4425134,
+      "kbps": 393,
+      "vmaf_mean": 95.73,
+      "vmaf_clip_min": 95.17,
+      "vmaf_p1": 91.81,
+      "enc_secs": 7.9,
+      "fps": 273.7
+     },
+     "30": {
+      "q": 30,
+      "bytes": 3932771,
+      "kbps": 350,
+      "vmaf_mean": 95.4,
+      "vmaf_clip_min": 94.76,
+      "vmaf_p1": 90.87,
+      "enc_secs": 7.9,
+      "fps": 273.3
+     },
+     "31": {
+      "q": 31,
+      "bytes": 3431478,
+      "kbps": 305,
+      "vmaf_mean": 94.93,
+      "vmaf_clip_min": 94.22,
+      "vmaf_p1": 89.86,
+      "enc_secs": 7.9,
+      "fps": 273.5
+     }
+    },
+    "best_q": 30,
+    "reached": true,
+    "best": {
+     "q": 30,
+     "bytes": 3932771,
+     "kbps": 350,
+     "vmaf_mean": 95.4,
+     "vmaf_clip_min": 94.76,
+     "vmaf_p1": 90.87,
+     "enc_secs": 7.9,
+     "fps": 273.3
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 4739711,
+      "kbps": 421,
+      "vmaf_mean": 96.26,
+      "vmaf_clip_min": 96.08,
+      "vmaf_p1": 93.71,
+      "enc_secs": 7.6,
+      "fps": 283.3
+     },
+     "26": {
+      "q": 26,
+      "bytes": 2705580,
+      "kbps": 240,
+      "vmaf_mean": 94.29,
+      "vmaf_clip_min": 93.9,
+      "vmaf_p1": 90.14,
+      "enc_secs": 7.7,
+      "fps": 279.4
+     },
+     "23": {
+      "q": 23,
+      "bytes": 3720793,
+      "kbps": 331,
+      "vmaf_mean": 95.66,
+      "vmaf_clip_min": 95.4,
+      "vmaf_p1": 92.62,
+      "enc_secs": 7.3,
+      "fps": 297.5
+     },
+     "24": {
+      "q": 24,
+      "bytes": 3345021,
+      "kbps": 297,
+      "vmaf_mean": 95.29,
+      "vmaf_clip_min": 95.0,
+      "vmaf_p1": 91.94,
+      "enc_secs": 8.1,
+      "fps": 267.9
+     },
+     "25": {
+      "q": 25,
+      "bytes": 3010103,
+      "kbps": 268,
+      "vmaf_mean": 94.86,
+      "vmaf_clip_min": 94.54,
+      "vmaf_p1": 91.1,
+      "enc_secs": 7.4,
+      "fps": 292.2
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 3345021,
+     "kbps": 297,
+     "vmaf_mean": 95.29,
+     "vmaf_clip_min": 95.0,
+     "vmaf_p1": 91.94,
+     "enc_secs": 8.1,
+     "fps": 267.9
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 5497116,
+      "kbps": 489,
+      "vmaf_mean": 96.37,
+      "vmaf_clip_min": 96.2,
+      "vmaf_p1": 93.22,
+      "enc_secs": 13.2,
+      "fps": 163.8
+     },
+     "26": {
+      "q": 26,
+      "bytes": 3125728,
+      "kbps": 278,
+      "vmaf_mean": 94.62,
+      "vmaf_clip_min": 94.19,
+      "vmaf_p1": 89.42,
+      "enc_secs": 12.5,
+      "fps": 173.3
+     },
+     "23": {
+      "q": 23,
+      "bytes": 4327411,
+      "kbps": 385,
+      "vmaf_mean": 95.82,
+      "vmaf_clip_min": 95.57,
+      "vmaf_p1": 91.95,
+      "enc_secs": 12.9,
+      "fps": 167.5
+     },
+     "24": {
+      "q": 24,
+      "bytes": 3866350,
+      "kbps": 344,
+      "vmaf_mean": 95.49,
+      "vmaf_clip_min": 95.18,
+      "vmaf_p1": 91.18,
+      "enc_secs": 12.8,
+      "fps": 168.6
+     },
+     "25": {
+      "q": 25,
+      "bytes": 3470303,
+      "kbps": 308,
+      "vmaf_mean": 95.08,
+      "vmaf_clip_min": 94.72,
+      "vmaf_p1": 90.53,
+      "enc_secs": 12.8,
+      "fps": 168.9
+     }
+    },
+    "best_q": 25,
+    "reached": true,
+    "best": {
+     "q": 25,
+     "bytes": 3470303,
+     "kbps": 308,
+     "vmaf_mean": 95.08,
+     "vmaf_clip_min": 94.72,
+     "vmaf_p1": 90.53,
+     "enc_secs": 12.8,
+     "fps": 168.9
+    }
+   }
+  },
+  "size": 274236986,
+  "duration": 1419.992993,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T05.mkv",
+   "out_size": 114343129,
+   "enc_secs": 108.1,
+   "fps": 315.0,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.42,
+    "min": 82.46,
+    "p1": 90.7,
+    "secs": 34.0
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T06": {
+  "id": "T06",
+  "path": "Anime e cartoni/T06.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 6440121,
+      "kbps": 572,
+      "vmaf_mean": 95.98,
+      "vmaf_clip_min": 95.89,
+      "vmaf_p1": 92.55,
+      "enc_secs": 7.9,
+      "fps": 272.1
+     },
+     "32": {
+      "q": 32,
+      "bytes": 3575615,
+      "kbps": 318,
+      "vmaf_mean": 94.13,
+      "vmaf_clip_min": 94.0,
+      "vmaf_p1": 86.65,
+      "enc_secs": 7.9,
+      "fps": 271.6
+     },
+     "29": {
+      "q": 29,
+      "bytes": 5084618,
+      "kbps": 452,
+      "vmaf_mean": 95.44,
+      "vmaf_clip_min": 95.36,
+      "vmaf_p1": 90.78,
+      "enc_secs": 8.0,
+      "fps": 268.6
+     },
+     "30": {
+      "q": 30,
+      "bytes": 4500041,
+      "kbps": 400,
+      "vmaf_mean": 95.09,
+      "vmaf_clip_min": 95.01,
+      "vmaf_p1": 89.82,
+      "enc_secs": 8.0,
+      "fps": 270.7
+     },
+     "31": {
+      "q": 31,
+      "bytes": 3963749,
+      "kbps": 352,
+      "vmaf_mean": 94.58,
+      "vmaf_clip_min": 94.5,
+      "vmaf_p1": 88.28,
+      "enc_secs": 8.0,
+      "fps": 270.7
+     }
+    },
+    "best_q": 30,
+    "reached": true,
+    "best": {
+     "q": 30,
+     "bytes": 4500041,
+     "kbps": 400,
+     "vmaf_mean": 95.09,
+     "vmaf_clip_min": 95.01,
+     "vmaf_p1": 89.82,
+     "enc_secs": 8.0,
+     "fps": 270.7
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 6559479,
+      "kbps": 583,
+      "vmaf_mean": 96.24,
+      "vmaf_clip_min": 96.03,
+      "vmaf_p1": 94.47,
+      "enc_secs": 7.2,
+      "fps": 300.5
+     },
+     "26": {
+      "q": 26,
+      "bytes": 3643691,
+      "kbps": 324,
+      "vmaf_mean": 94.38,
+      "vmaf_clip_min": 94.16,
+      "vmaf_p1": 91.09,
+      "enc_secs": 6.8,
+      "fps": 318.6
+     },
+     "23": {
+      "q": 23,
+      "bytes": 5097405,
+      "kbps": 453,
+      "vmaf_mean": 95.66,
+      "vmaf_clip_min": 95.45,
+      "vmaf_p1": 93.33,
+      "enc_secs": 7.6,
+      "fps": 285.5
+     },
+     "24": {
+      "q": 24,
+      "bytes": 4540022,
+      "kbps": 404,
+      "vmaf_mean": 95.31,
+      "vmaf_clip_min": 95.09,
+      "vmaf_p1": 92.78,
+      "enc_secs": 6.8,
+      "fps": 318.3
+     },
+     "25": {
+      "q": 25,
+      "bytes": 4070197,
+      "kbps": 362,
+      "vmaf_mean": 94.88,
+      "vmaf_clip_min": 94.71,
+      "vmaf_p1": 91.98,
+      "enc_secs": 6.8,
+      "fps": 318.8
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 4540022,
+     "kbps": 404,
+     "vmaf_mean": 95.31,
+     "vmaf_clip_min": 95.09,
+     "vmaf_p1": 92.78,
+     "enc_secs": 6.8,
+     "fps": 318.3
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 7731412,
+      "kbps": 687,
+      "vmaf_mean": 96.31,
+      "vmaf_clip_min": 96.16,
+      "vmaf_p1": 93.14,
+      "enc_secs": 11.8,
+      "fps": 183.5
+     },
+     "26": {
+      "q": 26,
+      "bytes": 4303641,
+      "kbps": 383,
+      "vmaf_mean": 94.63,
+      "vmaf_clip_min": 94.61,
+      "vmaf_p1": 88.5,
+      "enc_secs": 11.2,
+      "fps": 193.0
+     },
+     "23": {
+      "q": 23,
+      "bytes": 6063854,
+      "kbps": 539,
+      "vmaf_mean": 95.75,
+      "vmaf_clip_min": 95.65,
+      "vmaf_p1": 91.67,
+      "enc_secs": 11.4,
+      "fps": 188.6
+     },
+     "24": {
+      "q": 24,
+      "bytes": 5386829,
+      "kbps": 479,
+      "vmaf_mean": 95.47,
+      "vmaf_clip_min": 95.4,
+      "vmaf_p1": 90.78,
+      "enc_secs": 11.7,
+      "fps": 184.4
+     },
+     "25": {
+      "q": 25,
+      "bytes": 4801293,
+      "kbps": 427,
+      "vmaf_mean": 95.05,
+      "vmaf_clip_min": 95.01,
+      "vmaf_p1": 89.75,
+      "enc_secs": 11.7,
+      "fps": 183.7
+     }
+    },
+    "best_q": 25,
+    "reached": true,
+    "best": {
+     "q": 25,
+     "bytes": 4801293,
+     "kbps": 427,
+     "vmaf_mean": 95.05,
+     "vmaf_clip_min": 95.01,
+     "vmaf_p1": 89.75,
+     "enc_secs": 11.7,
+     "fps": 183.7
+    }
+   }
+  },
+  "size": 293192789,
+  "duration": 1430.047007,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T06.mkv",
+   "out_size": 107417899,
+   "enc_secs": 109.3,
+   "fps": 313.8,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.0,
+    "min": 69.05,
+    "p1": 88.3,
+    "secs": 36.3
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T07": {
+  "id": "T07",
+  "path": "Anime e cartoni/T07.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 9516280,
+      "kbps": 846,
+      "vmaf_mean": 95.51,
+      "vmaf_clip_min": 95.32,
+      "vmaf_p1": 91.97,
+      "enc_secs": 7.9,
+      "fps": 273.6
+     },
+     "32": {
+      "q": 32,
+      "bytes": 5007850,
+      "kbps": 445,
+      "vmaf_mean": 93.11,
+      "vmaf_clip_min": 92.64,
+      "vmaf_p1": 84.95,
+      "enc_secs": 7.9,
+      "fps": 274.7
+     },
+     "29": {
+      "q": 29,
+      "bytes": 7407092,
+      "kbps": 658,
+      "vmaf_mean": 94.78,
+      "vmaf_clip_min": 94.63,
+      "vmaf_p1": 89.44,
+      "enc_secs": 7.9,
+      "fps": 273.2
+     },
+     "28": {
+      "q": 28,
+      "bytes": 8332000,
+      "kbps": 741,
+      "vmaf_mean": 95.14,
+      "vmaf_clip_min": 95.01,
+      "vmaf_p1": 90.72,
+      "enc_secs": 7.9,
+      "fps": 273.1
+     }
+    },
+    "best_q": 28,
+    "reached": true,
+    "best": {
+     "q": 28,
+     "bytes": 8332000,
+     "kbps": 741,
+     "vmaf_mean": 95.14,
+     "vmaf_clip_min": 95.01,
+     "vmaf_p1": 90.72,
+     "enc_secs": 7.9,
+     "fps": 273.1
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 6967764,
+      "kbps": 619,
+      "vmaf_mean": 95.24,
+      "vmaf_clip_min": 94.58,
+      "vmaf_p1": 90.09,
+      "enc_secs": 8.3,
+      "fps": 260.6
+     },
+     "26": {
+      "q": 26,
+      "bytes": 3698212,
+      "kbps": 329,
+      "vmaf_mean": 92.26,
+      "vmaf_clip_min": 91.66,
+      "vmaf_p1": 84.3,
+      "enc_secs": 8.1,
+      "fps": 265.6
+     },
+     "23": {
+      "q": 23,
+      "bytes": 5321838,
+      "kbps": 473,
+      "vmaf_mean": 94.28,
+      "vmaf_clip_min": 93.66,
+      "vmaf_p1": 88.33,
+      "enc_secs": 8.4,
+      "fps": 258.4
+     },
+     "22": {
+      "q": 22,
+      "bytes": 6067263,
+      "kbps": 539,
+      "vmaf_mean": 94.79,
+      "vmaf_clip_min": 94.15,
+      "vmaf_p1": 89.19,
+      "enc_secs": 8.2,
+      "fps": 262.0
+     }
+    },
+    "best_q": 21,
+    "reached": true,
+    "best": {
+     "q": 21,
+     "bytes": 6967764,
+     "kbps": 619,
+     "vmaf_mean": 95.24,
+     "vmaf_clip_min": 94.58,
+     "vmaf_p1": 90.09,
+     "enc_secs": 8.3,
+     "fps": 260.6
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 6758629,
+      "kbps": 601,
+      "vmaf_mean": 95.34,
+      "vmaf_clip_min": 95.05,
+      "vmaf_p1": 90.13,
+      "enc_secs": 16.7,
+      "fps": 129.0
+     },
+     "26": {
+      "q": 26,
+      "bytes": 3757026,
+      "kbps": 334,
+      "vmaf_mean": 92.61,
+      "vmaf_clip_min": 91.78,
+      "vmaf_p1": 83.17,
+      "enc_secs": 15.0,
+      "fps": 143.4
+     },
+     "23": {
+      "q": 23,
+      "bytes": 5295460,
+      "kbps": 471,
+      "vmaf_mean": 94.46,
+      "vmaf_clip_min": 93.99,
+      "vmaf_p1": 87.91,
+      "enc_secs": 16.4,
+      "fps": 131.3
+     },
+     "22": {
+      "q": 22,
+      "bytes": 5973344,
+      "kbps": 531,
+      "vmaf_mean": 94.93,
+      "vmaf_clip_min": 94.56,
+      "vmaf_p1": 89.11,
+      "enc_secs": 16.6,
+      "fps": 129.7
+     }
+    },
+    "best_q": 21,
+    "reached": true,
+    "best": {
+     "q": 21,
+     "bytes": 6758629,
+     "kbps": 601,
+     "vmaf_mean": 95.34,
+     "vmaf_clip_min": 95.05,
+     "vmaf_p1": 90.13,
+     "enc_secs": 16.7,
+     "fps": 129.0
+    }
+   }
+  },
+  "size": 312748167,
+  "duration": 1433.941,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T07.mkv",
+   "out_size": 161307705,
+   "enc_secs": 110.1,
+   "fps": 312.3,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.24,
+    "min": 73.58,
+    "p1": 89.88,
+    "secs": 34.5
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T08": {
+  "id": "T08",
+  "path": "Anime e cartoni/T08.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 6477616,
+      "kbps": 576,
+      "vmaf_mean": 96.24,
+      "vmaf_clip_min": 95.91,
+      "vmaf_p1": 92.56,
+      "enc_secs": 7.9,
+      "fps": 272.4
+     },
+     "32": {
+      "q": 32,
+      "bytes": 3410106,
+      "kbps": 303,
+      "vmaf_mean": 94.61,
+      "vmaf_clip_min": 94.1,
+      "vmaf_p1": 85.18,
+      "enc_secs": 7.9,
+      "fps": 273.7
+     },
+     "29": {
+      "q": 29,
+      "bytes": 5001842,
+      "kbps": 445,
+      "vmaf_mean": 95.75,
+      "vmaf_clip_min": 95.47,
+      "vmaf_p1": 90.68,
+      "enc_secs": 7.9,
+      "fps": 272.7
+     },
+     "30": {
+      "q": 30,
+      "bytes": 4388971,
+      "kbps": 390,
+      "vmaf_mean": 95.43,
+      "vmaf_clip_min": 95.19,
+      "vmaf_p1": 89.65,
+      "enc_secs": 7.9,
+      "fps": 273.5
+     },
+     "31": {
+      "q": 31,
+      "bytes": 3815310,
+      "kbps": 339,
+      "vmaf_mean": 94.99,
+      "vmaf_clip_min": 94.65,
+      "vmaf_p1": 87.74,
+      "enc_secs": 7.9,
+      "fps": 272.8
+     }
+    },
+    "best_q": 30,
+    "reached": true,
+    "best": {
+     "q": 30,
+     "bytes": 4388971,
+     "kbps": 390,
+     "vmaf_mean": 95.43,
+     "vmaf_clip_min": 95.19,
+     "vmaf_p1": 89.65,
+     "enc_secs": 7.9,
+     "fps": 273.5
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 4530073,
+      "kbps": 403,
+      "vmaf_mean": 95.91,
+      "vmaf_clip_min": 95.64,
+      "vmaf_p1": 90.65,
+      "enc_secs": 7.2,
+      "fps": 300.4
+     },
+     "26": {
+      "q": 26,
+      "bytes": 2580684,
+      "kbps": 229,
+      "vmaf_mean": 93.45,
+      "vmaf_clip_min": 92.99,
+      "vmaf_p1": 77.63,
+      "enc_secs": 6.8,
+      "fps": 316.5
+     },
+     "23": {
+      "q": 23,
+      "bytes": 3555010,
+      "kbps": 316,
+      "vmaf_mean": 95.17,
+      "vmaf_clip_min": 94.98,
+      "vmaf_p1": 87.21,
+      "enc_secs": 6.8,
+      "fps": 318.5
+     },
+     "24": {
+      "q": 24,
+      "bytes": 3184702,
+      "kbps": 283,
+      "vmaf_mean": 94.7,
+      "vmaf_clip_min": 94.48,
+      "vmaf_p1": 84.56,
+      "enc_secs": 7.2,
+      "fps": 301.4
+     }
+    },
+    "best_q": 23,
+    "reached": true,
+    "best": {
+     "q": 23,
+     "bytes": 3555010,
+     "kbps": 316,
+     "vmaf_mean": 95.17,
+     "vmaf_clip_min": 94.98,
+     "vmaf_p1": 87.21,
+     "enc_secs": 6.8,
+     "fps": 318.5
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 4813466,
+      "kbps": 428,
+      "vmaf_mean": 96.23,
+      "vmaf_clip_min": 95.99,
+      "vmaf_p1": 89.06,
+      "enc_secs": 14.2,
+      "fps": 151.9
+     },
+     "26": {
+      "q": 26,
+      "bytes": 2808232,
+      "kbps": 250,
+      "vmaf_mean": 94.33,
+      "vmaf_clip_min": 93.75,
+      "vmaf_p1": 77.69,
+      "enc_secs": 13.1,
+      "fps": 164.8
+     },
+     "23": {
+      "q": 23,
+      "bytes": 3814913,
+      "kbps": 339,
+      "vmaf_mean": 95.61,
+      "vmaf_clip_min": 95.38,
+      "vmaf_p1": 84.86,
+      "enc_secs": 13.9,
+      "fps": 155.2
+     },
+     "24": {
+      "q": 24,
+      "bytes": 3432595,
+      "kbps": 305,
+      "vmaf_mean": 95.23,
+      "vmaf_clip_min": 94.94,
+      "vmaf_p1": 82.94,
+      "enc_secs": 13.8,
+      "fps": 156.9
+     },
+     "25": {
+      "q": 25,
+      "bytes": 3097692,
+      "kbps": 275,
+      "vmaf_mean": 94.81,
+      "vmaf_clip_min": 94.38,
+      "vmaf_p1": 79.8,
+      "enc_secs": 13.8,
+      "fps": 156.8
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 3432595,
+     "kbps": 305,
+     "vmaf_mean": 95.23,
+     "vmaf_clip_min": 94.94,
+     "vmaf_p1": 82.94,
+     "enc_secs": 13.8,
+     "fps": 156.9
+    }
+   }
+  },
+  "size": 329667843,
+  "duration": 1422.152562,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T08.mkv",
+   "out_size": 124583879,
+   "enc_secs": 108.3,
+   "fps": 315.0,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 94.91,
+    "min": 69.98,
+    "p1": 89.56,
+    "secs": 35.9
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T09": {
+  "id": "T09",
+  "path": "Anime e cartoni/T09.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 5408263,
+      "kbps": 481,
+      "vmaf_mean": 96.4,
+      "vmaf_clip_min": 96.09,
+      "vmaf_p1": 93.96,
+      "enc_secs": 7.9,
+      "fps": 271.6
+     },
+     "32": {
+      "q": 32,
+      "bytes": 2903776,
+      "kbps": 258,
+      "vmaf_mean": 94.78,
+      "vmaf_clip_min": 94.62,
+      "vmaf_p1": 90.43,
+      "enc_secs": 7.9,
+      "fps": 272.0
+     },
+     "29": {
+      "q": 29,
+      "bytes": 4241404,
+      "kbps": 377,
+      "vmaf_mean": 95.95,
+      "vmaf_clip_min": 95.73,
+      "vmaf_p1": 92.97,
+      "enc_secs": 7.9,
+      "fps": 273.4
+     },
+     "30": {
+      "q": 30,
+      "bytes": 3731873,
+      "kbps": 332,
+      "vmaf_mean": 95.64,
+      "vmaf_clip_min": 95.46,
+      "vmaf_p1": 92.23,
+      "enc_secs": 7.9,
+      "fps": 272.2
+     },
+     "31": {
+      "q": 31,
+      "bytes": 3245079,
+      "kbps": 288,
+      "vmaf_mean": 95.2,
+      "vmaf_clip_min": 95.03,
+      "vmaf_p1": 91.39,
+      "enc_secs": 7.9,
+      "fps": 273.2
+     }
+    },
+    "best_q": 31,
+    "reached": true,
+    "best": {
+     "q": 31,
+     "bytes": 3245079,
+     "kbps": 288,
+     "vmaf_mean": 95.2,
+     "vmaf_clip_min": 95.03,
+     "vmaf_p1": 91.39,
+     "enc_secs": 7.9,
+     "fps": 273.2
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 3861789,
+      "kbps": 343,
+      "vmaf_mean": 96.24,
+      "vmaf_clip_min": 96.01,
+      "vmaf_p1": 94.05,
+      "enc_secs": 6.8,
+      "fps": 319.1
+     },
+     "26": {
+      "q": 26,
+      "bytes": 2252997,
+      "kbps": 200,
+      "vmaf_mean": 94.22,
+      "vmaf_clip_min": 94.18,
+      "vmaf_p1": 89.85,
+      "enc_secs": 6.7,
+      "fps": 319.7
+     },
+     "23": {
+      "q": 23,
+      "bytes": 3061683,
+      "kbps": 272,
+      "vmaf_mean": 95.63,
+      "vmaf_clip_min": 95.48,
+      "vmaf_p1": 92.83,
+      "enc_secs": 6.8,
+      "fps": 318.4
+     },
+     "24": {
+      "q": 24,
+      "bytes": 2768481,
+      "kbps": 246,
+      "vmaf_mean": 95.23,
+      "vmaf_clip_min": 95.14,
+      "vmaf_p1": 91.8,
+      "enc_secs": 6.7,
+      "fps": 320.4
+     },
+     "25": {
+      "q": 25,
+      "bytes": 2503282,
+      "kbps": 223,
+      "vmaf_mean": 94.77,
+      "vmaf_clip_min": 94.76,
+      "vmaf_p1": 90.87,
+      "enc_secs": 7.2,
+      "fps": 299.2
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 2768481,
+     "kbps": 246,
+     "vmaf_mean": 95.23,
+     "vmaf_clip_min": 95.14,
+     "vmaf_p1": 91.8,
+     "enc_secs": 6.7,
+     "fps": 320.4
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 4629401,
+      "kbps": 412,
+      "vmaf_mean": 96.5,
+      "vmaf_clip_min": 96.21,
+      "vmaf_p1": 93.37,
+      "enc_secs": 12.6,
+      "fps": 171.9
+     },
+     "26": {
+      "q": 26,
+      "bytes": 2608799,
+      "kbps": 232,
+      "vmaf_mean": 94.77,
+      "vmaf_clip_min": 94.57,
+      "vmaf_p1": 89.13,
+      "enc_secs": 11.8,
+      "fps": 182.2
+     },
+     "23": {
+      "q": 23,
+      "bytes": 3636412,
+      "kbps": 323,
+      "vmaf_mean": 95.96,
+      "vmaf_clip_min": 95.73,
+      "vmaf_p1": 91.85,
+      "enc_secs": 12.1,
+      "fps": 178.7
+     },
+     "24": {
+      "q": 24,
+      "bytes": 3244432,
+      "kbps": 288,
+      "vmaf_mean": 95.62,
+      "vmaf_clip_min": 95.36,
+      "vmaf_p1": 91.15,
+      "enc_secs": 12.0,
+      "fps": 179.3
+     },
+     "25": {
+      "q": 25,
+      "bytes": 2905860,
+      "kbps": 258,
+      "vmaf_mean": 95.25,
+      "vmaf_clip_min": 95.03,
+      "vmaf_p1": 90.21,
+      "enc_secs": 12.2,
+      "fps": 176.5
+     }
+    },
+    "best_q": 25,
+    "reached": true,
+    "best": {
+     "q": 25,
+     "bytes": 2905860,
+     "kbps": 258,
+     "vmaf_mean": 95.25,
+     "vmaf_clip_min": 95.03,
+     "vmaf_p1": 90.21,
+     "enc_secs": 12.2,
+     "fps": 176.5
+    }
+   }
+  },
+  "size": 351287917,
+  "duration": 1425.13,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T09.mkv",
+   "out_size": 104516128,
+   "enc_secs": 107.5,
+   "fps": 317.7,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 94.15,
+    "min": 59.03,
+    "p1": 76.5,
+    "secs": 34.0
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T10": {
+  "id": "T10",
+  "path": "Anime e cartoni/T10.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 11843896,
+      "kbps": 1053,
+      "vmaf_mean": 96.89,
+      "vmaf_clip_min": 96.06,
+      "vmaf_p1": 91.57,
+      "enc_secs": 8.3,
+      "fps": 260.8
+     },
+     "32": {
+      "q": 32,
+      "bytes": 6627260,
+      "kbps": 589,
+      "vmaf_mean": 95.05,
+      "vmaf_clip_min": 94.36,
+      "vmaf_p1": 85.86,
+      "enc_secs": 8.3,
+      "fps": 259.8
+     },
+     "34": {
+      "q": 34,
+      "bytes": 5340660,
+      "kbps": 475,
+      "vmaf_mean": 93.65,
+      "vmaf_clip_min": 93.1,
+      "vmaf_p1": 81.35,
+      "enc_secs": 8.2,
+      "fps": 262.8
+     },
+     "33": {
+      "q": 33,
+      "bytes": 5924557,
+      "kbps": 527,
+      "vmaf_mean": 94.38,
+      "vmaf_clip_min": 93.81,
+      "vmaf_p1": 83.38,
+      "enc_secs": 8.2,
+      "fps": 262.1
+     }
+    },
+    "best_q": 32,
+    "reached": true,
+    "best": {
+     "q": 32,
+     "bytes": 6627260,
+     "kbps": 589,
+     "vmaf_mean": 95.05,
+     "vmaf_clip_min": 94.36,
+     "vmaf_p1": 85.86,
+     "enc_secs": 8.3,
+     "fps": 259.8
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 11430326,
+      "kbps": 1016,
+      "vmaf_mean": 96.82,
+      "vmaf_clip_min": 95.96,
+      "vmaf_p1": 92.58,
+      "enc_secs": 8.0,
+      "fps": 269.4
+     },
+     "26": {
+      "q": 26,
+      "bytes": 6249677,
+      "kbps": 556,
+      "vmaf_mean": 94.77,
+      "vmaf_clip_min": 93.7,
+      "vmaf_p1": 87.94,
+      "enc_secs": 8.0,
+      "fps": 268.7
+     },
+     "23": {
+      "q": 23,
+      "bytes": 8869511,
+      "kbps": 788,
+      "vmaf_mean": 96.21,
+      "vmaf_clip_min": 95.34,
+      "vmaf_p1": 91.02,
+      "enc_secs": 8.0,
+      "fps": 268.2
+     },
+     "24": {
+      "q": 24,
+      "bytes": 7853041,
+      "kbps": 698,
+      "vmaf_mean": 95.8,
+      "vmaf_clip_min": 94.89,
+      "vmaf_p1": 90.01,
+      "enc_secs": 7.7,
+      "fps": 282.1
+     },
+     "25": {
+      "q": 25,
+      "bytes": 7025553,
+      "kbps": 624,
+      "vmaf_mean": 95.37,
+      "vmaf_clip_min": 94.43,
+      "vmaf_p1": 89.05,
+      "enc_secs": 7.2,
+      "fps": 298.9
+     }
+    },
+    "best_q": 25,
+    "reached": true,
+    "best": {
+     "q": 25,
+     "bytes": 7025553,
+     "kbps": 624,
+     "vmaf_mean": 95.37,
+     "vmaf_clip_min": 94.43,
+     "vmaf_p1": 89.05,
+     "enc_secs": 7.2,
+     "fps": 298.9
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 10272332,
+      "kbps": 913,
+      "vmaf_mean": 96.88,
+      "vmaf_clip_min": 95.99,
+      "vmaf_p1": 92.43,
+      "enc_secs": 18.9,
+      "fps": 114.4
+     },
+     "26": {
+      "q": 26,
+      "bytes": 5904411,
+      "kbps": 525,
+      "vmaf_mean": 94.98,
+      "vmaf_clip_min": 93.88,
+      "vmaf_p1": 87.91,
+      "enc_secs": 17.1,
+      "fps": 125.9
+     },
+     "23": {
+      "q": 23,
+      "bytes": 8152619,
+      "kbps": 725,
+      "vmaf_mean": 96.31,
+      "vmaf_clip_min": 95.41,
+      "vmaf_p1": 90.65,
+      "enc_secs": 17.9,
+      "fps": 120.7
+     },
+     "24": {
+      "q": 24,
+      "bytes": 7287788,
+      "kbps": 648,
+      "vmaf_mean": 95.92,
+      "vmaf_clip_min": 94.98,
+      "vmaf_p1": 89.75,
+      "enc_secs": 17.6,
+      "fps": 122.4
+     },
+     "25": {
+      "q": 25,
+      "bytes": 6546338,
+      "kbps": 582,
+      "vmaf_mean": 95.48,
+      "vmaf_clip_min": 94.44,
+      "vmaf_p1": 88.77,
+      "enc_secs": 17.5,
+      "fps": 123.0
+     }
+    },
+    "best_q": 25,
+    "reached": true,
+    "best": {
+     "q": 25,
+     "bytes": 6546338,
+     "kbps": 582,
+     "vmaf_mean": 95.48,
+     "vmaf_clip_min": 94.44,
+     "vmaf_p1": 88.77,
+     "enc_secs": 17.5,
+     "fps": 123.0
+    }
+   }
+  },
+  "size": 377500738,
+  "duration": 1420.086009,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T10.mkv",
+   "out_size": 122179332,
+   "enc_secs": 111.0,
+   "fps": 306.7,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 94.03,
+    "min": 69.47,
+    "p1": 84.69,
+    "secs": 33.2
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T11": {
+  "id": "T11",
+  "path": "Anime e cartoni/T11.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 8563407,
+      "kbps": 761,
+      "vmaf_mean": 95.95,
+      "vmaf_clip_min": 95.42,
+      "vmaf_p1": 91.69,
+      "enc_secs": 8.1,
+      "fps": 265.9
+     },
+     "32": {
+      "q": 32,
+      "bytes": 4743952,
+      "kbps": 422,
+      "vmaf_mean": 93.81,
+      "vmaf_clip_min": 93.02,
+      "vmaf_p1": 85.9,
+      "enc_secs": 8.0,
+      "fps": 269.3
+     },
+     "29": {
+      "q": 29,
+      "bytes": 6732724,
+      "kbps": 598,
+      "vmaf_mean": 95.28,
+      "vmaf_clip_min": 94.7,
+      "vmaf_p1": 89.62,
+      "enc_secs": 8.0,
+      "fps": 269.5
+     },
+     "30": {
+      "q": 30,
+      "bytes": 5967439,
+      "kbps": 530,
+      "vmaf_mean": 94.86,
+      "vmaf_clip_min": 94.26,
+      "vmaf_p1": 88.46,
+      "enc_secs": 8.0,
+      "fps": 269.2
+     }
+    },
+    "best_q": 29,
+    "reached": true,
+    "best": {
+     "q": 29,
+     "bytes": 6732724,
+     "kbps": 598,
+     "vmaf_mean": 95.28,
+     "vmaf_clip_min": 94.7,
+     "vmaf_p1": 89.62,
+     "enc_secs": 8.0,
+     "fps": 269.5
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 8504100,
+      "kbps": 756,
+      "vmaf_mean": 96.13,
+      "vmaf_clip_min": 95.33,
+      "vmaf_p1": 92.82,
+      "enc_secs": 8.1,
+      "fps": 265.1
+     },
+     "26": {
+      "q": 26,
+      "bytes": 4538179,
+      "kbps": 403,
+      "vmaf_mean": 93.85,
+      "vmaf_clip_min": 92.59,
+      "vmaf_p1": 87.3,
+      "enc_secs": 7.7,
+      "fps": 280.8
+     },
+     "23": {
+      "q": 23,
+      "bytes": 6488675,
+      "kbps": 577,
+      "vmaf_mean": 95.45,
+      "vmaf_clip_min": 94.56,
+      "vmaf_p1": 91.16,
+      "enc_secs": 7.6,
+      "fps": 282.4
+     },
+     "24": {
+      "q": 24,
+      "bytes": 5764813,
+      "kbps": 512,
+      "vmaf_mean": 95.0,
+      "vmaf_clip_min": 94.0,
+      "vmaf_p1": 90.0,
+      "enc_secs": 7.3,
+      "fps": 297.1
+     },
+     "25": {
+      "q": 25,
+      "bytes": 5129401,
+      "kbps": 456,
+      "vmaf_mean": 94.51,
+      "vmaf_clip_min": 93.38,
+      "vmaf_p1": 88.83,
+      "enc_secs": 7.3,
+      "fps": 296.4
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 5764813,
+     "kbps": 512,
+     "vmaf_mean": 95.0,
+     "vmaf_clip_min": 94.0,
+     "vmaf_p1": 90.0,
+     "enc_secs": 7.3,
+     "fps": 297.1
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 9471250,
+      "kbps": 842,
+      "vmaf_mean": 96.29,
+      "vmaf_clip_min": 95.5,
+      "vmaf_p1": 92.08,
+      "enc_secs": 15.4,
+      "fps": 140.2
+     },
+     "26": {
+      "q": 26,
+      "bytes": 4952009,
+      "kbps": 440,
+      "vmaf_mean": 94.34,
+      "vmaf_clip_min": 93.24,
+      "vmaf_p1": 87.09,
+      "enc_secs": 13.9,
+      "fps": 155.2
+     },
+     "23": {
+      "q": 23,
+      "bytes": 7227404,
+      "kbps": 642,
+      "vmaf_mean": 95.66,
+      "vmaf_clip_min": 94.75,
+      "vmaf_p1": 90.43,
+      "enc_secs": 14.6,
+      "fps": 148.2
+     },
+     "24": {
+      "q": 24,
+      "bytes": 6341548,
+      "kbps": 564,
+      "vmaf_mean": 95.27,
+      "vmaf_clip_min": 94.32,
+      "vmaf_p1": 89.25,
+      "enc_secs": 14.4,
+      "fps": 149.6
+     },
+     "25": {
+      "q": 25,
+      "bytes": 5587541,
+      "kbps": 497,
+      "vmaf_mean": 94.83,
+      "vmaf_clip_min": 93.81,
+      "vmaf_p1": 88.26,
+      "enc_secs": 14.2,
+      "fps": 151.7
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 6341548,
+     "kbps": 564,
+     "vmaf_mean": 95.27,
+     "vmaf_clip_min": 94.32,
+     "vmaf_p1": 89.25,
+     "enc_secs": 14.4,
+     "fps": 149.6
+    }
+   }
+  },
+  "size": 415202634,
+  "duration": 1439.891995,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T11.mkv",
+   "out_size": 160422534,
+   "enc_secs": 111.0,
+   "fps": 311.1,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.34,
+    "min": 74.6,
+    "p1": 85.76,
+    "secs": 34.3
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T12": {
+  "id": "T12",
+  "path": "Anime e cartoni/T12.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 8725103,
+      "kbps": 776,
+      "vmaf_mean": 94.82,
+      "vmaf_clip_min": 94.2,
+      "vmaf_p1": 88.22,
+      "enc_secs": 8.0,
+      "fps": 270.0
+     },
+     "22": {
+      "q": 22,
+      "bytes": 20227938,
+      "kbps": 1798,
+      "vmaf_mean": 96.29,
+      "vmaf_clip_min": 95.98,
+      "vmaf_p1": 92.35,
+      "enc_secs": 8.0,
+      "fps": 271.0
+     },
+     "24": {
+      "q": 24,
+      "bytes": 14706933,
+      "kbps": 1307,
+      "vmaf_mean": 95.81,
+      "vmaf_clip_min": 95.41,
+      "vmaf_p1": 90.82,
+      "enc_secs": 8.0,
+      "fps": 270.6
+     },
+     "25": {
+      "q": 25,
+      "bytes": 12435626,
+      "kbps": 1105,
+      "vmaf_mean": 95.51,
+      "vmaf_clip_min": 95.02,
+      "vmaf_p1": 89.88,
+      "enc_secs": 7.9,
+      "fps": 271.4
+     },
+     "26": {
+      "q": 26,
+      "bytes": 10555117,
+      "kbps": 938,
+      "vmaf_mean": 95.21,
+      "vmaf_clip_min": 94.67,
+      "vmaf_p1": 89.45,
+      "enc_secs": 8.0,
+      "fps": 270.5
+     }
+    },
+    "best_q": 26,
+    "reached": true,
+    "best": {
+     "q": 26,
+     "bytes": 10555117,
+     "kbps": 938,
+     "vmaf_mean": 95.21,
+     "vmaf_clip_min": 94.67,
+     "vmaf_p1": 89.45,
+     "enc_secs": 8.0,
+     "fps": 270.5
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 5795225,
+      "kbps": 515,
+      "vmaf_mean": 94.32,
+      "vmaf_clip_min": 92.8,
+      "vmaf_p1": 84.64,
+      "enc_secs": 7.3,
+      "fps": 295.2
+     },
+     "16": {
+      "q": 16,
+      "bytes": 13109658,
+      "kbps": 1165,
+      "vmaf_mean": 96.04,
+      "vmaf_clip_min": 95.11,
+      "vmaf_p1": 90.47,
+      "enc_secs": 6.9,
+      "fps": 313.5
+     },
+     "18": {
+      "q": 18,
+      "bytes": 9308214,
+      "kbps": 827,
+      "vmaf_mean": 95.48,
+      "vmaf_clip_min": 94.34,
+      "vmaf_p1": 88.93,
+      "enc_secs": 6.9,
+      "fps": 314.8
+     },
+     "19": {
+      "q": 19,
+      "bytes": 7918851,
+      "kbps": 704,
+      "vmaf_mean": 95.17,
+      "vmaf_clip_min": 93.95,
+      "vmaf_p1": 87.96,
+      "enc_secs": 6.8,
+      "fps": 316.4
+     },
+     "20": {
+      "q": 20,
+      "bytes": 6738914,
+      "kbps": 599,
+      "vmaf_mean": 94.77,
+      "vmaf_clip_min": 93.43,
+      "vmaf_p1": 86.56,
+      "enc_secs": 8.0,
+      "fps": 270.4
+     }
+    },
+    "best_q": 19,
+    "reached": true,
+    "best": {
+     "q": 19,
+     "bytes": 7918851,
+     "kbps": 704,
+     "vmaf_mean": 95.17,
+     "vmaf_clip_min": 93.95,
+     "vmaf_p1": 87.96,
+     "enc_secs": 6.8,
+     "fps": 316.4
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 7576404,
+      "kbps": 673,
+      "vmaf_mean": 94.92,
+      "vmaf_clip_min": 94.01,
+      "vmaf_p1": 89.09,
+      "enc_secs": 15.0,
+      "fps": 143.7
+     },
+     "16": {
+      "q": 16,
+      "bytes": 17702306,
+      "kbps": 1574,
+      "vmaf_mean": 96.28,
+      "vmaf_clip_min": 95.71,
+      "vmaf_p1": 91.17,
+      "enc_secs": 18.8,
+      "fps": 114.8
+     },
+     "18": {
+      "q": 18,
+      "bytes": 12793555,
+      "kbps": 1137,
+      "vmaf_mean": 95.86,
+      "vmaf_clip_min": 95.15,
+      "vmaf_p1": 90.45,
+      "enc_secs": 17.1,
+      "fps": 126.2
+     },
+     "19": {
+      "q": 19,
+      "bytes": 10748344,
+      "kbps": 955,
+      "vmaf_mean": 95.58,
+      "vmaf_clip_min": 94.8,
+      "vmaf_p1": 90.3,
+      "enc_secs": 16.5,
+      "fps": 130.4
+     },
+     "20": {
+      "q": 20,
+      "bytes": 9023455,
+      "kbps": 802,
+      "vmaf_mean": 95.28,
+      "vmaf_clip_min": 94.43,
+      "vmaf_p1": 89.97,
+      "enc_secs": 16.2,
+      "fps": 132.9
+     }
+    },
+    "best_q": 20,
+    "reached": true,
+    "best": {
+     "q": 20,
+     "bytes": 9023455,
+     "kbps": 802,
+     "vmaf_mean": 95.28,
+     "vmaf_clip_min": 94.43,
+     "vmaf_p1": 89.97,
+     "enc_secs": 16.2,
+     "fps": 132.9
+    }
+   }
+  },
+  "size": 487909798,
+  "duration": 1440.064,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T12.mkv",
+   "out_size": 248647933,
+   "enc_secs": 110.5,
+   "fps": 312.5,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.27,
+    "min": 60.13,
+    "p1": 83.67,
+    "secs": 35.3
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T13": {
+  "id": "T13",
+  "path": "Anime e cartoni/T13.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 4581154,
+      "kbps": 407,
+      "vmaf_mean": 96.38,
+      "vmaf_clip_min": 95.83,
+      "vmaf_p1": 88.15,
+      "enc_secs": 3.2,
+      "fps": 675.2
+     },
+     "32": {
+      "q": 32,
+      "bytes": 2522618,
+      "kbps": 224,
+      "vmaf_mean": 93.43,
+      "vmaf_clip_min": 92.67,
+      "vmaf_p1": 78.49,
+      "enc_secs": 3.2,
+      "fps": 667.7
+     },
+     "29": {
+      "q": 29,
+      "bytes": 3607895,
+      "kbps": 321,
+      "vmaf_mean": 95.52,
+      "vmaf_clip_min": 95.09,
+      "vmaf_p1": 85.15,
+      "enc_secs": 3.2,
+      "fps": 677.9
+     },
+     "30": {
+      "q": 30,
+      "bytes": 3194734,
+      "kbps": 284,
+      "vmaf_mean": 94.95,
+      "vmaf_clip_min": 94.4,
+      "vmaf_p1": 82.83,
+      "enc_secs": 3.2,
+      "fps": 678.8
+     }
+    },
+    "best_q": 29,
+    "reached": true,
+    "best": {
+     "q": 29,
+     "bytes": 3607895,
+     "kbps": 321,
+     "vmaf_mean": 95.52,
+     "vmaf_clip_min": 95.09,
+     "vmaf_p1": 85.15,
+     "enc_secs": 3.2,
+     "fps": 677.9
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 4913715,
+      "kbps": 437,
+      "vmaf_mean": 96.56,
+      "vmaf_clip_min": 95.57,
+      "vmaf_p1": 88.41,
+      "enc_secs": 4.8,
+      "fps": 447.7
+     },
+     "26": {
+      "q": 26,
+      "bytes": 2487882,
+      "kbps": 221,
+      "vmaf_mean": 93.73,
+      "vmaf_clip_min": 92.81,
+      "vmaf_p1": 78.05,
+      "enc_secs": 5.0,
+      "fps": 430.1
+     },
+     "23": {
+      "q": 23,
+      "bytes": 3692703,
+      "kbps": 328,
+      "vmaf_mean": 95.69,
+      "vmaf_clip_min": 94.69,
+      "vmaf_p1": 85.05,
+      "enc_secs": 5.0,
+      "fps": 431.0
+     },
+     "24": {
+      "q": 24,
+      "bytes": 3217132,
+      "kbps": 286,
+      "vmaf_mean": 95.12,
+      "vmaf_clip_min": 94.14,
+      "vmaf_p1": 82.65,
+      "enc_secs": 5.2,
+      "fps": 417.9
+     },
+     "25": {
+      "q": 25,
+      "bytes": 2827741,
+      "kbps": 251,
+      "vmaf_mean": 94.52,
+      "vmaf_clip_min": 93.61,
+      "vmaf_p1": 80.58,
+      "enc_secs": 5.3,
+      "fps": 405.8
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 3217132,
+     "kbps": 286,
+     "vmaf_mean": 95.12,
+     "vmaf_clip_min": 94.14,
+     "vmaf_p1": 82.65,
+     "enc_secs": 5.2,
+     "fps": 417.9
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 4642571,
+      "kbps": 413,
+      "vmaf_mean": 96.43,
+      "vmaf_clip_min": 95.83,
+      "vmaf_p1": 88.66,
+      "enc_secs": 9.0,
+      "fps": 240.2
+     },
+     "26": {
+      "q": 26,
+      "bytes": 2521670,
+      "kbps": 224,
+      "vmaf_mean": 93.73,
+      "vmaf_clip_min": 92.92,
+      "vmaf_p1": 79.99,
+      "enc_secs": 7.4,
+      "fps": 290.4
+     },
+     "23": {
+      "q": 23,
+      "bytes": 3607495,
+      "kbps": 321,
+      "vmaf_mean": 95.58,
+      "vmaf_clip_min": 95.03,
+      "vmaf_p1": 85.73,
+      "enc_secs": 7.4,
+      "fps": 290.3
+     },
+     "24": {
+      "q": 24,
+      "bytes": 3195759,
+      "kbps": 284,
+      "vmaf_mean": 95.04,
+      "vmaf_clip_min": 94.41,
+      "vmaf_p1": 83.66,
+      "enc_secs": 7.2,
+      "fps": 299.7
+     },
+     "25": {
+      "q": 25,
+      "bytes": 2834989,
+      "kbps": 252,
+      "vmaf_mean": 94.44,
+      "vmaf_clip_min": 93.73,
+      "vmaf_p1": 82.14,
+      "enc_secs": 7.0,
+      "fps": 307.5
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 3195759,
+     "kbps": 284,
+     "vmaf_mean": 95.04,
+     "vmaf_clip_min": 94.41,
+     "vmaf_p1": 83.66,
+     "enc_secs": 7.2,
+     "fps": 299.7
+    }
+   }
+  },
+  "size": 170081112,
+  "duration": 1509.925067,
+  "deinterlaced": false,
+  "src": "h264 704x396",
+  "full": {
+   "out": "lavoro/codificati/T13.mkv",
+   "out_size": 95981701,
+   "enc_secs": 39.5,
+   "fps": 916.8,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 94.79,
+    "min": 67.28,
+    "p1": 86.71,
+    "secs": 9.4
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T14": {
+  "id": "T14",
+  "path": "Anime e cartoni/T14.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 4856386,
+      "kbps": 432,
+      "vmaf_mean": 95.32,
+      "vmaf_clip_min": 93.52,
+      "vmaf_p1": 83.82,
+      "enc_secs": 3.5,
+      "fps": 640.3
+     },
+     "32": {
+      "q": 32,
+      "bytes": 2479536,
+      "kbps": 220,
+      "vmaf_mean": 91.66,
+      "vmaf_clip_min": 88.83,
+      "vmaf_p1": 76.96,
+      "enc_secs": 3.5,
+      "fps": 638.3
+     },
+     "29": {
+      "q": 29,
+      "bytes": 3715981,
+      "kbps": 330,
+      "vmaf_mean": 94.17,
+      "vmaf_clip_min": 92.04,
+      "vmaf_p1": 81.2,
+      "enc_secs": 3.5,
+      "fps": 651.4
+     },
+     "28": {
+      "q": 28,
+      "bytes": 4241020,
+      "kbps": 377,
+      "vmaf_mean": 94.78,
+      "vmaf_clip_min": 92.89,
+      "vmaf_p1": 82.91,
+      "enc_secs": 3.4,
+      "fps": 655.6
+     }
+    },
+    "best_q": 27,
+    "reached": true,
+    "best": {
+     "q": 27,
+     "bytes": 4856386,
+     "kbps": 432,
+     "vmaf_mean": 95.32,
+     "vmaf_clip_min": 93.52,
+     "vmaf_p1": 83.82,
+     "enc_secs": 3.5,
+     "fps": 640.3
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 4354458,
+      "kbps": 387,
+      "vmaf_mean": 95.28,
+      "vmaf_clip_min": 93.96,
+      "vmaf_p1": 77.06,
+      "enc_secs": 5.1,
+      "fps": 444.2
+     },
+     "26": {
+      "q": 26,
+      "bytes": 2051366,
+      "kbps": 182,
+      "vmaf_mean": 91.1,
+      "vmaf_clip_min": 89.32,
+      "vmaf_p1": 68.83,
+      "enc_secs": 5.0,
+      "fps": 447.5
+     },
+     "23": {
+      "q": 23,
+      "bytes": 3163284,
+      "kbps": 281,
+      "vmaf_mean": 93.91,
+      "vmaf_clip_min": 92.45,
+      "vmaf_p1": 72.46,
+      "enc_secs": 5.1,
+      "fps": 444.3
+     },
+     "22": {
+      "q": 22,
+      "bytes": 3702468,
+      "kbps": 329,
+      "vmaf_mean": 94.64,
+      "vmaf_clip_min": 93.26,
+      "vmaf_p1": 74.67,
+      "enc_secs": 5.0,
+      "fps": 451.4
+     }
+    },
+    "best_q": 21,
+    "reached": true,
+    "best": {
+     "q": 21,
+     "bytes": 4354458,
+     "kbps": 387,
+     "vmaf_mean": 95.28,
+     "vmaf_clip_min": 93.96,
+     "vmaf_p1": 77.06,
+     "enc_secs": 5.1,
+     "fps": 444.2
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 4775638,
+      "kbps": 425,
+      "vmaf_mean": 95.71,
+      "vmaf_clip_min": 93.85,
+      "vmaf_p1": 78.37,
+      "enc_secs": 11.2,
+      "fps": 200.7
+     },
+     "26": {
+      "q": 26,
+      "bytes": 2286095,
+      "kbps": 203,
+      "vmaf_mean": 92.22,
+      "vmaf_clip_min": 89.37,
+      "vmaf_p1": 69.16,
+      "enc_secs": 9.6,
+      "fps": 234.9
+     },
+     "23": {
+      "q": 23,
+      "bytes": 3547083,
+      "kbps": 315,
+      "vmaf_mean": 94.58,
+      "vmaf_clip_min": 92.39,
+      "vmaf_p1": 74.96,
+      "enc_secs": 10.5,
+      "fps": 213.7
+     },
+     "22": {
+      "q": 22,
+      "bytes": 4107921,
+      "kbps": 365,
+      "vmaf_mean": 95.17,
+      "vmaf_clip_min": 93.15,
+      "vmaf_p1": 76.35,
+      "enc_secs": 11.3,
+      "fps": 199.2
+     }
+    },
+    "best_q": 22,
+    "reached": true,
+    "best": {
+     "q": 22,
+     "bytes": 4107921,
+     "kbps": 365,
+     "vmaf_mean": 95.17,
+     "vmaf_clip_min": 93.15,
+     "vmaf_p1": 76.35,
+     "enc_secs": 11.3,
+     "fps": 199.2
+    }
+   }
+  },
+  "size": 189275293,
+  "duration": 1429.8,
+  "deinterlaced": false,
+  "src": "h264 640x480",
+  "full": {
+   "out": "lavoro/codificati/T14.mkv",
+   "out_size": 118854379,
+   "enc_secs": 41.5,
+   "fps": 862.3,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.1,
+    "min": 69.0,
+    "p1": 85.86,
+    "secs": 11.6
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T15": {
+  "id": "T15",
+  "path": "Anime e cartoni/T15.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 8539486,
+      "kbps": 759,
+      "vmaf_mean": 93.61,
+      "vmaf_clip_min": 93.14,
+      "vmaf_p1": 83.03,
+      "enc_secs": 3.5,
+      "fps": 646.0
+     },
+     "22": {
+      "q": 22,
+      "bytes": 15569543,
+      "kbps": 1384,
+      "vmaf_mean": 96.51,
+      "vmaf_clip_min": 96.38,
+      "vmaf_p1": 89.89,
+      "enc_secs": 3.4,
+      "fps": 661.2
+     },
+     "24": {
+      "q": 24,
+      "bytes": 12303086,
+      "kbps": 1094,
+      "vmaf_mean": 95.59,
+      "vmaf_clip_min": 95.36,
+      "vmaf_p1": 87.19,
+      "enc_secs": 3.4,
+      "fps": 657.6
+     },
+     "25": {
+      "q": 25,
+      "bytes": 10908976,
+      "kbps": 970,
+      "vmaf_mean": 95.01,
+      "vmaf_clip_min": 94.72,
+      "vmaf_p1": 85.97,
+      "enc_secs": 3.4,
+      "fps": 657.3
+     },
+     "26": {
+      "q": 26,
+      "bytes": 9693907,
+      "kbps": 862,
+      "vmaf_mean": 94.39,
+      "vmaf_clip_min": 94.06,
+      "vmaf_p1": 84.77,
+      "enc_secs": 3.4,
+      "fps": 659.8
+     }
+    },
+    "best_q": 25,
+    "reached": true,
+    "best": {
+     "q": 25,
+     "bytes": 10908976,
+     "kbps": 970,
+     "vmaf_mean": 95.01,
+     "vmaf_clip_min": 94.72,
+     "vmaf_p1": 85.97,
+     "enc_secs": 3.4,
+     "fps": 657.3
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 13041907,
+      "kbps": 1159,
+      "vmaf_mean": 96.01,
+      "vmaf_clip_min": 95.33,
+      "vmaf_p1": 90.76,
+      "enc_secs": 4.9,
+      "fps": 461.8
+     },
+     "26": {
+      "q": 26,
+      "bytes": 6313857,
+      "kbps": 561,
+      "vmaf_mean": 91.85,
+      "vmaf_clip_min": 91.36,
+      "vmaf_p1": 82.21,
+      "enc_secs": 4.9,
+      "fps": 459.1
+     },
+     "23": {
+      "q": 23,
+      "bytes": 9854733,
+      "kbps": 876,
+      "vmaf_mean": 94.72,
+      "vmaf_clip_min": 94.06,
+      "vmaf_p1": 87.71,
+      "enc_secs": 4.9,
+      "fps": 455.1
+     },
+     "22": {
+      "q": 22,
+      "bytes": 11352324,
+      "kbps": 1009,
+      "vmaf_mean": 95.42,
+      "vmaf_clip_min": 94.71,
+      "vmaf_p1": 89.18,
+      "enc_secs": 4.9,
+      "fps": 458.7
+     }
+    },
+    "best_q": 22,
+    "reached": true,
+    "best": {
+     "q": 22,
+     "bytes": 11352324,
+     "kbps": 1009,
+     "vmaf_mean": 95.42,
+     "vmaf_clip_min": 94.71,
+     "vmaf_p1": 89.18,
+     "enc_secs": 4.9,
+     "fps": 458.7
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 11730547,
+      "kbps": 1043,
+      "vmaf_mean": 95.28,
+      "vmaf_clip_min": 95.06,
+      "vmaf_p1": 89.43,
+      "enc_secs": 10.9,
+      "fps": 206.2
+     },
+     "26": {
+      "q": 26,
+      "bytes": 6035375,
+      "kbps": 536,
+      "vmaf_mean": 91.1,
+      "vmaf_clip_min": 90.38,
+      "vmaf_p1": 80.35,
+      "enc_secs": 9.1,
+      "fps": 247.7
+     },
+     "23": {
+      "q": 23,
+      "bytes": 9079323,
+      "kbps": 807,
+      "vmaf_mean": 93.91,
+      "vmaf_clip_min": 93.57,
+      "vmaf_p1": 86.16,
+      "enc_secs": 10.0,
+      "fps": 225.2
+     },
+     "22": {
+      "q": 22,
+      "bytes": 10328536,
+      "kbps": 918,
+      "vmaf_mean": 94.64,
+      "vmaf_clip_min": 94.44,
+      "vmaf_p1": 87.75,
+      "enc_secs": 11.4,
+      "fps": 197.6
+     }
+    },
+    "best_q": 21,
+    "reached": true,
+    "best": {
+     "q": 21,
+     "bytes": 11730547,
+     "kbps": 1043,
+     "vmaf_mean": 95.28,
+     "vmaf_clip_min": 95.06,
+     "vmaf_p1": 89.43,
+     "enc_secs": 10.9,
+     "fps": 206.2
+    }
+   }
+  },
+  "size": 180637580,
+  "duration": 1105.322667,
+  "deinterlaced": false,
+  "src": "h264 640x480",
+  "full": {
+   "out": "lavoro/codificati/T15.mkv",
+   "out_size": 141484902,
+   "enc_secs": 32.0,
+   "fps": 863.9,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.27,
+    "min": 77.33,
+    "p1": 88.12,
+    "secs": 8.7
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T16": {
+  "id": "T16",
+  "path": "Anime e cartoni/T16.avi",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 5262767,
+      "kbps": 468,
+      "vmaf_mean": 94.97,
+      "vmaf_clip_min": 94.06,
+      "vmaf_p1": 89.01,
+      "enc_secs": 4.0,
+      "fps": 670.9
+     },
+     "22": {
+      "q": 22,
+      "bytes": 10071720,
+      "kbps": 895,
+      "vmaf_mean": 96.62,
+      "vmaf_clip_min": 96.54,
+      "vmaf_p1": 92.79,
+      "enc_secs": 4.0,
+      "fps": 678.8
+     },
+     "24": {
+      "q": 24,
+      "bytes": 7834843,
+      "kbps": 696,
+      "vmaf_mean": 96.09,
+      "vmaf_clip_min": 95.74,
+      "vmaf_p1": 91.45,
+      "enc_secs": 3.9,
+      "fps": 683.5
+     },
+     "25": {
+      "q": 25,
+      "bytes": 6890603,
+      "kbps": 612,
+      "vmaf_mean": 95.77,
+      "vmaf_clip_min": 95.27,
+      "vmaf_p1": 90.78,
+      "enc_secs": 3.9,
+      "fps": 689.8
+     },
+     "26": {
+      "q": 26,
+      "bytes": 6052136,
+      "kbps": 538,
+      "vmaf_mean": 95.4,
+      "vmaf_clip_min": 94.66,
+      "vmaf_p1": 90.09,
+      "enc_secs": 3.9,
+      "fps": 690.4
+     }
+    },
+    "best_q": 26,
+    "reached": true,
+    "best": {
+     "q": 26,
+     "bytes": 6052136,
+     "kbps": 538,
+     "vmaf_mean": 95.4,
+     "vmaf_clip_min": 94.66,
+     "vmaf_p1": 90.09,
+     "enc_secs": 3.9,
+     "fps": 690.4
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 5091249,
+      "kbps": 453,
+      "vmaf_mean": 94.88,
+      "vmaf_clip_min": 94.25,
+      "vmaf_p1": 90.51,
+      "enc_secs": 5.3,
+      "fps": 504.7
+     },
+     "16": {
+      "q": 16,
+      "bytes": 10579165,
+      "kbps": 940,
+      "vmaf_mean": 96.84,
+      "vmaf_clip_min": 96.27,
+      "vmaf_p1": 94.39,
+      "enc_secs": 6.4,
+      "fps": 418.8
+     },
+     "18": {
+      "q": 18,
+      "bytes": 8052522,
+      "kbps": 716,
+      "vmaf_mean": 96.29,
+      "vmaf_clip_min": 95.76,
+      "vmaf_p1": 93.01,
+      "enc_secs": 6.0,
+      "fps": 447.8
+     },
+     "19": {
+      "q": 19,
+      "bytes": 6931139,
+      "kbps": 616,
+      "vmaf_mean": 95.89,
+      "vmaf_clip_min": 95.31,
+      "vmaf_p1": 92.43,
+      "enc_secs": 5.3,
+      "fps": 510.6
+     },
+     "20": {
+      "q": 20,
+      "bytes": 5923725,
+      "kbps": 527,
+      "vmaf_mean": 95.41,
+      "vmaf_clip_min": 94.78,
+      "vmaf_p1": 91.45,
+      "enc_secs": 5.4,
+      "fps": 500.6
+     }
+    },
+    "best_q": 20,
+    "reached": true,
+    "best": {
+     "q": 20,
+     "bytes": 5923725,
+     "kbps": 527,
+     "vmaf_mean": 95.41,
+     "vmaf_clip_min": 94.78,
+     "vmaf_p1": 91.45,
+     "enc_secs": 5.4,
+     "fps": 500.6
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 4345158,
+      "kbps": 386,
+      "vmaf_mean": 94.63,
+      "vmaf_clip_min": 93.68,
+      "vmaf_p1": 88.2,
+      "enc_secs": 10.9,
+      "fps": 248.0
+     },
+     "16": {
+      "q": 16,
+      "bytes": 8601717,
+      "kbps": 765,
+      "vmaf_mean": 96.49,
+      "vmaf_clip_min": 96.34,
+      "vmaf_p1": 92.87,
+      "enc_secs": 12.8,
+      "fps": 210.2
+     },
+     "18": {
+      "q": 18,
+      "bytes": 6668418,
+      "kbps": 593,
+      "vmaf_mean": 95.9,
+      "vmaf_clip_min": 95.57,
+      "vmaf_p1": 91.23,
+      "enc_secs": 12.2,
+      "fps": 222.0
+     },
+     "19": {
+      "q": 19,
+      "bytes": 5802385,
+      "kbps": 516,
+      "vmaf_mean": 95.53,
+      "vmaf_clip_min": 95.01,
+      "vmaf_p1": 90.25,
+      "enc_secs": 13.1,
+      "fps": 205.9
+     },
+     "20": {
+      "q": 20,
+      "bytes": 5040490,
+      "kbps": 448,
+      "vmaf_mean": 95.11,
+      "vmaf_clip_min": 94.39,
+      "vmaf_p1": 89.31,
+      "enc_secs": 11.3,
+      "fps": 238.7
+     }
+    },
+    "best_q": 20,
+    "reached": true,
+    "best": {
+     "q": 20,
+     "bytes": 5040490,
+     "kbps": 448,
+     "vmaf_mean": 95.11,
+     "vmaf_clip_min": 94.39,
+     "vmaf_p1": 89.31,
+     "enc_secs": 11.3,
+     "fps": 238.7
+    }
+   }
+  },
+  "size": 205656064,
+  "duration": 1494.744,
+  "deinterlaced": false,
+  "src": "mpeg4 640x480",
+  "full": {
+   "out": "lavoro/codificati/T16.mkv",
+   "out_size": 130934924,
+   "enc_secs": 50.9,
+   "fps": 879.4,
+   "audio": [
+    "mp3 copiato"
+   ],
+   "vmaf": {
+    "mean": 94.71,
+    "min": 84.74,
+    "p1": 89.55,
+    "secs": 13.1
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T17": {
+  "id": "T17",
+  "path": "Anime e cartoni/T17.avi",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 3779166,
+      "kbps": 336,
+      "vmaf_mean": 96.05,
+      "vmaf_clip_min": 95.65,
+      "vmaf_p1": 88.54,
+      "enc_secs": 3.4,
+      "fps": 634.4
+     },
+     "32": {
+      "q": 32,
+      "bytes": 1708920,
+      "kbps": 152,
+      "vmaf_mean": 93.99,
+      "vmaf_clip_min": 93.42,
+      "vmaf_p1": 84.46,
+      "enc_secs": 3.3,
+      "fps": 645.7
+     },
+     "29": {
+      "q": 29,
+      "bytes": 2728068,
+      "kbps": 242,
+      "vmaf_mean": 95.38,
+      "vmaf_clip_min": 94.96,
+      "vmaf_p1": 86.99,
+      "enc_secs": 3.3,
+      "fps": 657.3
+     },
+     "30": {
+      "q": 30,
+      "bytes": 2340712,
+      "kbps": 208,
+      "vmaf_mean": 94.99,
+      "vmaf_clip_min": 94.52,
+      "vmaf_p1": 86.23,
+      "enc_secs": 3.3,
+      "fps": 647.8
+     }
+    },
+    "best_q": 29,
+    "reached": true,
+    "best": {
+     "q": 29,
+     "bytes": 2728068,
+     "kbps": 242,
+     "vmaf_mean": 95.38,
+     "vmaf_clip_min": 94.96,
+     "vmaf_p1": 86.99,
+     "enc_secs": 3.3,
+     "fps": 657.3
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 2905046,
+      "kbps": 258,
+      "vmaf_mean": 95.53,
+      "vmaf_clip_min": 94.92,
+      "vmaf_p1": 87.76,
+      "enc_secs": 5.0,
+      "fps": 433.9
+     },
+     "26": {
+      "q": 26,
+      "bytes": 1240508,
+      "kbps": 110,
+      "vmaf_mean": 92.83,
+      "vmaf_clip_min": 92.01,
+      "vmaf_p1": 83.19,
+      "enc_secs": 4.9,
+      "fps": 439.5
+     },
+     "23": {
+      "q": 23,
+      "bytes": 1951162,
+      "kbps": 173,
+      "vmaf_mean": 94.6,
+      "vmaf_clip_min": 93.96,
+      "vmaf_p1": 86.15,
+      "enc_secs": 4.9,
+      "fps": 439.0
+     },
+     "22": {
+      "q": 22,
+      "bytes": 2342790,
+      "kbps": 208,
+      "vmaf_mean": 95.07,
+      "vmaf_clip_min": 94.46,
+      "vmaf_p1": 86.99,
+      "enc_secs": 5.3,
+      "fps": 409.1
+     }
+    },
+    "best_q": 22,
+    "reached": true,
+    "best": {
+     "q": 22,
+     "bytes": 2342790,
+     "kbps": 208,
+     "vmaf_mean": 95.07,
+     "vmaf_clip_min": 94.46,
+     "vmaf_p1": 86.99,
+     "enc_secs": 5.3,
+     "fps": 409.1
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 3826374,
+      "kbps": 340,
+      "vmaf_mean": 95.99,
+      "vmaf_clip_min": 95.49,
+      "vmaf_p1": 86.75,
+      "enc_secs": 8.4,
+      "fps": 258.4
+     },
+     "26": {
+      "q": 26,
+      "bytes": 1620973,
+      "kbps": 144,
+      "vmaf_mean": 93.61,
+      "vmaf_clip_min": 92.86,
+      "vmaf_p1": 82.75,
+      "enc_secs": 5.8,
+      "fps": 374.8
+     },
+     "23": {
+      "q": 23,
+      "bytes": 2670123,
+      "kbps": 237,
+      "vmaf_mean": 95.21,
+      "vmaf_clip_min": 94.63,
+      "vmaf_p1": 84.77,
+      "enc_secs": 6.3,
+      "fps": 344.0
+     },
+     "24": {
+      "q": 24,
+      "bytes": 2242462,
+      "kbps": 199,
+      "vmaf_mean": 94.72,
+      "vmaf_clip_min": 94.1,
+      "vmaf_p1": 84.44,
+      "enc_secs": 6.1,
+      "fps": 353.9
+     }
+    },
+    "best_q": 23,
+    "reached": true,
+    "best": {
+     "q": 23,
+     "bytes": 2670123,
+     "kbps": 237,
+     "vmaf_mean": 95.21,
+     "vmaf_clip_min": 94.63,
+     "vmaf_p1": 84.77,
+     "enc_secs": 6.3,
+     "fps": 344.0
+    }
+   }
+  },
+  "size": 222298112,
+  "duration": 1169.962328,
+  "deinterlaced": false,
+  "src": "mpeg4 640x480",
+  "full": {
+   "out": "lavoro/codificati/T17.mkv",
+   "out_size": 61764629,
+   "enc_secs": 31.8,
+   "fps": 880.7,
+   "audio": [
+    "mp3 copiato"
+   ],
+   "vmaf": {
+    "mean": 94.53,
+    "min": 78.89,
+    "p1": 87.78,
+    "secs": 8.1
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T18": {
+  "id": "T18",
+  "path": "Serie TV/T18.avi",
+  "library": "Serie TV",
+  "content": "live",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 5694266,
+      "kbps": 506,
+      "vmaf_mean": 94.44,
+      "vmaf_clip_min": 93.17,
+      "vmaf_p1": 85.3,
+      "enc_secs": 2.8,
+      "fps": 805.1
+     },
+     "22": {
+      "q": 22,
+      "bytes": 11363334,
+      "kbps": 1010,
+      "vmaf_mean": 97.55,
+      "vmaf_clip_min": 96.88,
+      "vmaf_p1": 93.41,
+      "enc_secs": 2.8,
+      "fps": 808.3
+     },
+     "24": {
+      "q": 24,
+      "bytes": 8640086,
+      "kbps": 768,
+      "vmaf_mean": 96.56,
+      "vmaf_clip_min": 95.68,
+      "vmaf_p1": 90.75,
+      "enc_secs": 2.8,
+      "fps": 814.3
+     },
+     "25": {
+      "q": 25,
+      "bytes": 7534172,
+      "kbps": 670,
+      "vmaf_mean": 95.95,
+      "vmaf_clip_min": 94.94,
+      "vmaf_p1": 89.08,
+      "enc_secs": 2.7,
+      "fps": 821.2
+     },
+     "26": {
+      "q": 26,
+      "bytes": 6588939,
+      "kbps": 586,
+      "vmaf_mean": 95.27,
+      "vmaf_clip_min": 94.13,
+      "vmaf_p1": 87.41,
+      "enc_secs": 2.7,
+      "fps": 826.2
+     }
+    },
+    "best_q": 26,
+    "reached": true,
+    "best": {
+     "q": 26,
+     "bytes": 6588939,
+     "kbps": 586,
+     "vmaf_mean": 95.27,
+     "vmaf_clip_min": 94.13,
+     "vmaf_p1": 87.41,
+     "enc_secs": 2.7,
+     "fps": 826.2
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 6544129,
+      "kbps": 582,
+      "vmaf_mean": 95.68,
+      "vmaf_clip_min": 95.14,
+      "vmaf_p1": 90.38,
+      "enc_secs": 4.6,
+      "fps": 489.9
+     },
+     "26": {
+      "q": 26,
+      "bytes": 3105214,
+      "kbps": 276,
+      "vmaf_mean": 90.35,
+      "vmaf_clip_min": 89.33,
+      "vmaf_p1": 83.33,
+      "enc_secs": 4.6,
+      "fps": 493.4
+     },
+     "23": {
+      "q": 23,
+      "bytes": 4838062,
+      "kbps": 430,
+      "vmaf_mean": 93.94,
+      "vmaf_clip_min": 93.24,
+      "vmaf_p1": 88.27,
+      "enc_secs": 4.6,
+      "fps": 486.2
+     },
+     "22": {
+      "q": 22,
+      "bytes": 5630197,
+      "kbps": 500,
+      "vmaf_mean": 94.87,
+      "vmaf_clip_min": 94.26,
+      "vmaf_p1": 89.42,
+      "enc_secs": 4.6,
+      "fps": 486.1
+     }
+    },
+    "best_q": 21,
+    "reached": true,
+    "best": {
+     "q": 21,
+     "bytes": 6544129,
+     "kbps": 582,
+     "vmaf_mean": 95.68,
+     "vmaf_clip_min": 95.14,
+     "vmaf_p1": 90.38,
+     "enc_secs": 4.6,
+     "fps": 489.9
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 8088400,
+      "kbps": 719,
+      "vmaf_mean": 96.34,
+      "vmaf_clip_min": 95.73,
+      "vmaf_p1": 91.35,
+      "enc_secs": 10.7,
+      "fps": 210.9
+     },
+     "26": {
+      "q": 26,
+      "bytes": 4040496,
+      "kbps": 359,
+      "vmaf_mean": 91.97,
+      "vmaf_clip_min": 90.77,
+      "vmaf_p1": 84.43,
+      "enc_secs": 8.9,
+      "fps": 253.2
+     },
+     "23": {
+      "q": 23,
+      "bytes": 6165961,
+      "kbps": 548,
+      "vmaf_mean": 94.92,
+      "vmaf_clip_min": 94.11,
+      "vmaf_p1": 89.65,
+      "enc_secs": 9.9,
+      "fps": 227.3
+     },
+     "22": {
+      "q": 22,
+      "bytes": 7071098,
+      "kbps": 629,
+      "vmaf_mean": 95.68,
+      "vmaf_clip_min": 94.98,
+      "vmaf_p1": 90.82,
+      "enc_secs": 10.2,
+      "fps": 221.0
+     }
+    },
+    "best_q": 22,
+    "reached": true,
+    "best": {
+     "q": 22,
+     "bytes": 7071098,
+     "kbps": 629,
+     "vmaf_mean": 95.68,
+     "vmaf_clip_min": 94.98,
+     "vmaf_p1": 90.82,
+     "enc_secs": 10.2,
+     "fps": 221.0
+    }
+   }
+  },
+  "size": 366923776,
+  "duration": 2493.048,
+  "deinterlaced": false,
+  "src": "mpeg4 624x352",
+  "full": {
+   "out": "lavoro/codificati/T18.mkv",
+   "out_size": 208498341,
+   "enc_secs": 54.7,
+   "fps": 1139.8,
+   "audio": [
+    "mp3 copiato"
+   ],
+   "vmaf": {
+    "mean": 95.33,
+    "min": 76.25,
+    "p1": 89.2,
+    "secs": 15.7
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T19": {
+  "id": "T19",
+  "path": "Serie TV/T19.avi",
+  "library": "Serie TV",
+  "content": "live",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 9044979,
+      "kbps": 804,
+      "vmaf_mean": 96.43,
+      "vmaf_clip_min": 96.03,
+      "vmaf_p1": 91.13,
+      "enc_secs": 4.3,
+      "fps": 522.6
+     },
+     "32": {
+      "q": 32,
+      "bytes": 4384085,
+      "kbps": 390,
+      "vmaf_mean": 92.83,
+      "vmaf_clip_min": 92.53,
+      "vmaf_p1": 84.01,
+      "enc_secs": 4.2,
+      "fps": 530.3
+     },
+     "29": {
+      "q": 29,
+      "bytes": 6763967,
+      "kbps": 601,
+      "vmaf_mean": 95.3,
+      "vmaf_clip_min": 95.22,
+      "vmaf_p1": 89.05,
+      "enc_secs": 4.2,
+      "fps": 532.9
+     },
+     "30": {
+      "q": 30,
+      "bytes": 5856213,
+      "kbps": 521,
+      "vmaf_mean": 94.6,
+      "vmaf_clip_min": 94.41,
+      "vmaf_p1": 87.67,
+      "enc_secs": 4.2,
+      "fps": 534.5
+     }
+    },
+    "best_q": 29,
+    "reached": true,
+    "best": {
+     "q": 29,
+     "bytes": 6763967,
+     "kbps": 601,
+     "vmaf_mean": 95.3,
+     "vmaf_clip_min": 95.22,
+     "vmaf_p1": 89.05,
+     "enc_secs": 4.2,
+     "fps": 532.9
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 8888507,
+      "kbps": 790,
+      "vmaf_mean": 96.92,
+      "vmaf_clip_min": 95.97,
+      "vmaf_p1": 92.81,
+      "enc_secs": 5.3,
+      "fps": 425.0
+     },
+     "26": {
+      "q": 26,
+      "bytes": 3886738,
+      "kbps": 345,
+      "vmaf_mean": 92.99,
+      "vmaf_clip_min": 92.4,
+      "vmaf_p1": 87.61,
+      "enc_secs": 5.8,
+      "fps": 388.3
+     },
+     "23": {
+      "q": 23,
+      "bytes": 6329623,
+      "kbps": 563,
+      "vmaf_mean": 95.66,
+      "vmaf_clip_min": 94.81,
+      "vmaf_p1": 91.0,
+      "enc_secs": 5.4,
+      "fps": 416.7
+     },
+     "24": {
+      "q": 24,
+      "bytes": 5344342,
+      "kbps": 475,
+      "vmaf_mean": 94.89,
+      "vmaf_clip_min": 94.13,
+      "vmaf_p1": 89.73,
+      "enc_secs": 6.0,
+      "fps": 374.3
+     }
+    },
+    "best_q": 23,
+    "reached": true,
+    "best": {
+     "q": 23,
+     "bytes": 6329623,
+     "kbps": 563,
+     "vmaf_mean": 95.66,
+     "vmaf_clip_min": 94.81,
+     "vmaf_p1": 91.0,
+     "enc_secs": 5.4,
+     "fps": 416.7
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 10819127,
+      "kbps": 962,
+      "vmaf_mean": 97.24,
+      "vmaf_clip_min": 96.28,
+      "vmaf_p1": 93.27,
+      "enc_secs": 18.7,
+      "fps": 120.3
+     },
+     "26": {
+      "q": 26,
+      "bytes": 5429517,
+      "kbps": 483,
+      "vmaf_mean": 94.16,
+      "vmaf_clip_min": 93.48,
+      "vmaf_p1": 88.29,
+      "enc_secs": 15.2,
+      "fps": 147.8
+     },
+     "23": {
+      "q": 23,
+      "bytes": 8281708,
+      "kbps": 736,
+      "vmaf_mean": 96.29,
+      "vmaf_clip_min": 95.41,
+      "vmaf_p1": 91.74,
+      "enc_secs": 17.2,
+      "fps": 131.2
+     },
+     "24": {
+      "q": 24,
+      "bytes": 7225795,
+      "kbps": 642,
+      "vmaf_mean": 95.67,
+      "vmaf_clip_min": 94.83,
+      "vmaf_p1": 90.57,
+      "enc_secs": 16.5,
+      "fps": 136.5
+     },
+     "25": {
+      "q": 25,
+      "bytes": 6269291,
+      "kbps": 557,
+      "vmaf_mean": 94.97,
+      "vmaf_clip_min": 94.21,
+      "vmaf_p1": 89.6,
+      "enc_secs": 15.7,
+      "fps": 143.3
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 7225795,
+     "kbps": 642,
+     "vmaf_mean": 95.67,
+     "vmaf_clip_min": 94.83,
+     "vmaf_p1": 90.57,
+     "enc_secs": 16.5,
+     "fps": 136.5
+    }
+   }
+  },
+  "size": 367969468,
+  "duration": 2483.44,
+  "deinterlaced": false,
+  "src": "mpeg4 700x568",
+  "full": {
+   "out": "lavoro/codificati/T19.mkv",
+   "out_size": 215236312,
+   "enc_secs": 90.2,
+   "fps": 688.0,
+   "audio": [
+    "mp3 copiato"
+   ],
+   "vmaf": {
+    "mean": 95.12,
+    "min": 70.98,
+    "p1": 89.45,
+    "secs": 23.4
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T20": {
+  "id": "T20",
+  "path": "Anime e cartoni/T20.mp4",
+  "library": "Anime e cartoni",
+  "content": "animation",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 17041181,
+      "kbps": 1515,
+      "vmaf_mean": 97.01,
+      "vmaf_clip_min": 96.23,
+      "vmaf_p1": 92.18,
+      "enc_secs": 16.4,
+      "fps": 131.9
+     },
+     "32": {
+      "q": 32,
+      "bytes": 8992178,
+      "kbps": 799,
+      "vmaf_mean": 95.13,
+      "vmaf_clip_min": 94.39,
+      "vmaf_p1": 86.48,
+      "enc_secs": 16.3,
+      "fps": 132.7
+     },
+     "34": {
+      "q": 34,
+      "bytes": 7033120,
+      "kbps": 625,
+      "vmaf_mean": 93.92,
+      "vmaf_clip_min": 93.3,
+      "vmaf_p1": 82.96,
+      "enc_secs": 16.2,
+      "fps": 132.8
+     },
+     "33": {
+      "q": 33,
+      "bytes": 7882738,
+      "kbps": 701,
+      "vmaf_mean": 94.57,
+      "vmaf_clip_min": 93.92,
+      "vmaf_p1": 84.84,
+      "enc_secs": 16.2,
+      "fps": 132.9
+     }
+    },
+    "best_q": 32,
+    "reached": true,
+    "best": {
+     "q": 32,
+     "bytes": 8992178,
+     "kbps": 799,
+     "vmaf_mean": 95.13,
+     "vmaf_clip_min": 94.39,
+     "vmaf_p1": 86.48,
+     "enc_secs": 16.3,
+     "fps": 132.7
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 11736496,
+      "kbps": 1043,
+      "vmaf_mean": 96.41,
+      "vmaf_clip_min": 95.53,
+      "vmaf_p1": 91.38,
+      "enc_secs": 11.9,
+      "fps": 181.3
+     },
+     "26": {
+      "q": 26,
+      "bytes": 6174714,
+      "kbps": 549,
+      "vmaf_mean": 93.63,
+      "vmaf_clip_min": 92.8,
+      "vmaf_p1": 84.44,
+      "enc_secs": 11.1,
+      "fps": 194.8
+     },
+     "23": {
+      "q": 23,
+      "bytes": 8923458,
+      "kbps": 793,
+      "vmaf_mean": 95.53,
+      "vmaf_clip_min": 94.63,
+      "vmaf_p1": 89.08,
+      "enc_secs": 11.5,
+      "fps": 187.2
+     },
+     "24": {
+      "q": 24,
+      "bytes": 7877848,
+      "kbps": 700,
+      "vmaf_mean": 94.98,
+      "vmaf_clip_min": 94.1,
+      "vmaf_p1": 87.95,
+      "enc_secs": 10.8,
+      "fps": 199.8
+     }
+    },
+    "best_q": 23,
+    "reached": true,
+    "best": {
+     "q": 23,
+     "bytes": 8923458,
+     "kbps": 793,
+     "vmaf_mean": 95.53,
+     "vmaf_clip_min": 94.63,
+     "vmaf_p1": 89.08,
+     "enc_secs": 11.5,
+     "fps": 187.2
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 13994418,
+      "kbps": 1244,
+      "vmaf_mean": 96.86,
+      "vmaf_clip_min": 96.23,
+      "vmaf_p1": 91.43,
+      "enc_secs": 28.1,
+      "fps": 76.8
+     },
+     "26": {
+      "q": 26,
+      "bytes": 7602192,
+      "kbps": 676,
+      "vmaf_mean": 94.73,
+      "vmaf_clip_min": 94.2,
+      "vmaf_p1": 86.16,
+      "enc_secs": 26.7,
+      "fps": 80.9
+     },
+     "23": {
+      "q": 23,
+      "bytes": 10945586,
+      "kbps": 973,
+      "vmaf_mean": 96.2,
+      "vmaf_clip_min": 95.57,
+      "vmaf_p1": 90.05,
+      "enc_secs": 27.3,
+      "fps": 78.9
+     },
+     "24": {
+      "q": 24,
+      "bytes": 9684093,
+      "kbps": 861,
+      "vmaf_mean": 95.79,
+      "vmaf_clip_min": 95.19,
+      "vmaf_p1": 88.89,
+      "enc_secs": 26.9,
+      "fps": 80.4
+     },
+     "25": {
+      "q": 25,
+      "bytes": 8565785,
+      "kbps": 761,
+      "vmaf_mean": 95.29,
+      "vmaf_clip_min": 94.71,
+      "vmaf_p1": 87.37,
+      "enc_secs": 27.3,
+      "fps": 79.0
+     }
+    },
+    "best_q": 25,
+    "reached": true,
+    "best": {
+     "q": 25,
+     "bytes": 8565785,
+     "kbps": 761,
+     "vmaf_mean": 95.29,
+     "vmaf_clip_min": 94.71,
+     "vmaf_p1": 87.37,
+     "enc_secs": 27.3,
+     "fps": 79.0
+    }
+   }
+  },
+  "size": 476568319,
+  "duration": 1448.905792,
+  "deinterlaced": false,
+  "src": "h264 1920x1080",
+  "full": {
+   "out": "lavoro/codificati/T20.mkv",
+   "out_size": 265340531,
+   "enc_secs": 247.9,
+   "fps": 140.1,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 94.22,
+    "min": 69.6,
+    "p1": 81.54,
+    "secs": 82.7
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T22": {
+  "id": "T22",
+  "path": "Serie TV/T22.mkv",
+  "library": "Serie TV",
+  "content": "live",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 15593674,
+      "kbps": 1386,
+      "vmaf_mean": 96.06,
+      "vmaf_clip_min": 95.05,
+      "vmaf_p1": 93.23,
+      "enc_secs": 8.3,
+      "fps": 271.4
+     },
+     "32": {
+      "q": 32,
+      "bytes": 7788713,
+      "kbps": 692,
+      "vmaf_mean": 93.18,
+      "vmaf_clip_min": 92.32,
+      "vmaf_p1": 88.97,
+      "enc_secs": 8.2,
+      "fps": 273.1
+     },
+     "29": {
+      "q": 29,
+      "bytes": 11781235,
+      "kbps": 1047,
+      "vmaf_mean": 95.16,
+      "vmaf_clip_min": 94.2,
+      "vmaf_p1": 91.95,
+      "enc_secs": 8.2,
+      "fps": 275.1
+     },
+     "30": {
+      "q": 30,
+      "bytes": 10257374,
+      "kbps": 912,
+      "vmaf_mean": 94.61,
+      "vmaf_clip_min": 93.68,
+      "vmaf_p1": 91.09,
+      "enc_secs": 8.2,
+      "fps": 274.6
+     }
+    },
+    "best_q": 29,
+    "reached": true,
+    "best": {
+     "q": 29,
+     "bytes": 11781235,
+     "kbps": 1047,
+     "vmaf_mean": 95.16,
+     "vmaf_clip_min": 94.2,
+     "vmaf_p1": 91.95,
+     "enc_secs": 8.2,
+     "fps": 275.1
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 12803487,
+      "kbps": 1138,
+      "vmaf_mean": 95.83,
+      "vmaf_clip_min": 94.76,
+      "vmaf_p1": 92.93,
+      "enc_secs": 7.9,
+      "fps": 285.4
+     },
+     "26": {
+      "q": 26,
+      "bytes": 6100739,
+      "kbps": 542,
+      "vmaf_mean": 92.24,
+      "vmaf_clip_min": 91.12,
+      "vmaf_p1": 88.14,
+      "enc_secs": 7.4,
+      "fps": 304.0
+     },
+     "23": {
+      "q": 23,
+      "bytes": 9372813,
+      "kbps": 833,
+      "vmaf_mean": 94.68,
+      "vmaf_clip_min": 93.62,
+      "vmaf_p1": 91.48,
+      "enc_secs": 7.1,
+      "fps": 317.3
+     },
+     "22": {
+      "q": 22,
+      "bytes": 10897039,
+      "kbps": 969,
+      "vmaf_mean": 95.29,
+      "vmaf_clip_min": 94.22,
+      "vmaf_p1": 92.27,
+      "enc_secs": 7.4,
+      "fps": 302.1
+     }
+    },
+    "best_q": 22,
+    "reached": true,
+    "best": {
+     "q": 22,
+     "bytes": 10897039,
+     "kbps": 969,
+     "vmaf_mean": 95.29,
+     "vmaf_clip_min": 94.22,
+     "vmaf_p1": 92.27,
+     "enc_secs": 7.4,
+     "fps": 302.1
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 16732896,
+      "kbps": 1487,
+      "vmaf_mean": 96.37,
+      "vmaf_clip_min": 95.45,
+      "vmaf_p1": 93.72,
+      "enc_secs": 20.2,
+      "fps": 111.3
+     },
+     "26": {
+      "q": 26,
+      "bytes": 7893679,
+      "kbps": 702,
+      "vmaf_mean": 93.48,
+      "vmaf_clip_min": 92.75,
+      "vmaf_p1": 89.38,
+      "enc_secs": 16.1,
+      "fps": 140.0
+     },
+     "23": {
+      "q": 23,
+      "bytes": 12342323,
+      "kbps": 1097,
+      "vmaf_mean": 95.44,
+      "vmaf_clip_min": 94.57,
+      "vmaf_p1": 92.52,
+      "enc_secs": 18.4,
+      "fps": 122.5
+     },
+     "24": {
+      "q": 24,
+      "bytes": 10609792,
+      "kbps": 943,
+      "vmaf_mean": 94.87,
+      "vmaf_clip_min": 94.03,
+      "vmaf_p1": 91.7,
+      "enc_secs": 17.5,
+      "fps": 128.4
+     }
+    },
+    "best_q": 23,
+    "reached": true,
+    "best": {
+     "q": 23,
+     "bytes": 12342323,
+     "kbps": 1097,
+     "vmaf_mean": 95.44,
+     "vmaf_clip_min": 94.57,
+     "vmaf_p1": 92.52,
+     "enc_secs": 18.4,
+     "fps": 122.5
+    }
+   }
+  },
+  "size": 603949677,
+  "duration": 1239.17,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T22.mkv",
+   "out_size": 267310305,
+   "enc_secs": 98.3,
+   "fps": 315.1,
+   "audio": [
+    "mp3 copiato",
+    "ac3 copiato"
+   ],
+   "vmaf": {
+    "mean": 95.26,
+    "min": 68.35,
+    "p1": 91.12,
+    "secs": 31.3
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T23": {
+  "id": "T23",
+  "path": "Serie TV/T23.mp4",
+  "library": "Serie TV",
+  "content": "live",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 25884219,
+      "kbps": 2301,
+      "vmaf_mean": 95.59,
+      "vmaf_clip_min": 94.2,
+      "vmaf_p1": 89.78,
+      "enc_secs": 16.8,
+      "fps": 134.0
+     },
+     "32": {
+      "q": 32,
+      "bytes": 12848583,
+      "kbps": 1142,
+      "vmaf_mean": 92.33,
+      "vmaf_clip_min": 90.58,
+      "vmaf_p1": 85.2,
+      "enc_secs": 16.7,
+      "fps": 134.5
+     },
+     "29": {
+      "q": 29,
+      "bytes": 19532809,
+      "kbps": 1736,
+      "vmaf_mean": 94.55,
+      "vmaf_clip_min": 93.03,
+      "vmaf_p1": 88.15,
+      "enc_secs": 16.7,
+      "fps": 135.0
+     },
+     "28": {
+      "q": 28,
+      "bytes": 22409778,
+      "kbps": 1992,
+      "vmaf_mean": 95.09,
+      "vmaf_clip_min": 93.63,
+      "vmaf_p1": 88.97,
+      "enc_secs": 16.7,
+      "fps": 134.7
+     }
+    },
+    "best_q": 28,
+    "reached": true,
+    "best": {
+     "q": 28,
+     "bytes": 22409778,
+     "kbps": 1992,
+     "vmaf_mean": 95.09,
+     "vmaf_clip_min": 93.63,
+     "vmaf_p1": 88.97,
+     "enc_secs": 16.7,
+     "fps": 134.7
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 16116084,
+      "kbps": 1433,
+      "vmaf_mean": 94.93,
+      "vmaf_clip_min": 93.24,
+      "vmaf_p1": 89.1,
+      "enc_secs": 11.9,
+      "fps": 188.6
+     },
+     "16": {
+      "q": 16,
+      "bytes": 36111159,
+      "kbps": 3210,
+      "vmaf_mean": 97.27,
+      "vmaf_clip_min": 96.28,
+      "vmaf_p1": 94.03,
+      "enc_secs": 12.2,
+      "fps": 184.2
+     },
+     "18": {
+      "q": 18,
+      "bytes": 26104714,
+      "kbps": 2320,
+      "vmaf_mean": 96.58,
+      "vmaf_clip_min": 95.38,
+      "vmaf_p1": 92.68,
+      "enc_secs": 11.9,
+      "fps": 189.3
+     },
+     "19": {
+      "q": 19,
+      "bytes": 22301831,
+      "kbps": 1982,
+      "vmaf_mean": 96.14,
+      "vmaf_clip_min": 94.82,
+      "vmaf_p1": 91.63,
+      "enc_secs": 11.1,
+      "fps": 202.2
+     },
+     "20": {
+      "q": 20,
+      "bytes": 18975184,
+      "kbps": 1687,
+      "vmaf_mean": 95.6,
+      "vmaf_clip_min": 94.08,
+      "vmaf_p1": 90.6,
+      "enc_secs": 11.5,
+      "fps": 195.6
+     }
+    },
+    "best_q": 20,
+    "reached": true,
+    "best": {
+     "q": 20,
+     "bytes": 18975184,
+     "kbps": 1687,
+     "vmaf_mean": 95.6,
+     "vmaf_clip_min": 94.08,
+     "vmaf_p1": 90.6,
+     "enc_secs": 11.5,
+     "fps": 195.6
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 20522942,
+      "kbps": 1824,
+      "vmaf_mean": 96.09,
+      "vmaf_clip_min": 95.09,
+      "vmaf_p1": 92.43,
+      "enc_secs": 32.5,
+      "fps": 69.2
+     },
+     "26": {
+      "q": 26,
+      "bytes": 10339212,
+      "kbps": 919,
+      "vmaf_mean": 92.56,
+      "vmaf_clip_min": 91.55,
+      "vmaf_p1": 86.94,
+      "enc_secs": 28.4,
+      "fps": 79.2
+     },
+     "23": {
+      "q": 23,
+      "bytes": 15516776,
+      "kbps": 1379,
+      "vmaf_mean": 94.97,
+      "vmaf_clip_min": 93.92,
+      "vmaf_p1": 90.62,
+      "enc_secs": 30.6,
+      "fps": 73.6
+     },
+     "22": {
+      "q": 22,
+      "bytes": 17836694,
+      "kbps": 1585,
+      "vmaf_mean": 95.56,
+      "vmaf_clip_min": 94.52,
+      "vmaf_p1": 91.59,
+      "enc_secs": 31.6,
+      "fps": 71.2
+     }
+    },
+    "best_q": 22,
+    "reached": true,
+    "best": {
+     "q": 22,
+     "bytes": 17836694,
+     "kbps": 1585,
+     "vmaf_mean": 95.56,
+     "vmaf_clip_min": 94.52,
+     "vmaf_p1": 91.59,
+     "enc_secs": 31.6,
+     "fps": 71.2
+    }
+   }
+  },
+  "size": 921408420,
+  "duration": 2617.0,
+  "deinterlaced": false,
+  "src": "h264 1920x1080",
+  "full": {
+   "out": "lavoro/codificati/T23.mkv",
+   "out_size": 693437084,
+   "enc_secs": 444.1,
+   "fps": 147.3,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 94.82,
+    "min": 74.83,
+    "p1": 89.35,
+    "secs": 159.5
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T24": {
+  "id": "T24",
+  "path": "Da ordinare/T24.avi",
+  "library": "Da ordinare",
+  "content": "live",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 2882656,
+      "kbps": 256,
+      "vmaf_mean": 95.27,
+      "vmaf_clip_min": 95.06,
+      "vmaf_p1": 90.66,
+      "enc_secs": 3.2,
+      "fps": 674.4
+     },
+     "32": {
+      "q": 32,
+      "bytes": 1389078,
+      "kbps": 123,
+      "vmaf_mean": 92.57,
+      "vmaf_clip_min": 91.75,
+      "vmaf_p1": 85.12,
+      "enc_secs": 3.2,
+      "fps": 675.4
+     },
+     "29": {
+      "q": 29,
+      "bytes": 2132560,
+      "kbps": 190,
+      "vmaf_mean": 94.42,
+      "vmaf_clip_min": 94.22,
+      "vmaf_p1": 89.08,
+      "enc_secs": 3.2,
+      "fps": 673.9
+     },
+     "28": {
+      "q": 28,
+      "bytes": 2464571,
+      "kbps": 219,
+      "vmaf_mean": 94.88,
+      "vmaf_clip_min": 94.74,
+      "vmaf_p1": 89.89,
+      "enc_secs": 3.2,
+      "fps": 672.2
+     }
+    },
+    "best_q": 27,
+    "reached": true,
+    "best": {
+     "q": 27,
+     "bytes": 2882656,
+     "kbps": 256,
+     "vmaf_mean": 95.27,
+     "vmaf_clip_min": 95.06,
+     "vmaf_p1": 90.66,
+     "enc_secs": 3.2,
+     "fps": 674.4
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 1665608,
+      "kbps": 148,
+      "vmaf_mean": 94.6,
+      "vmaf_clip_min": 94.18,
+      "vmaf_p1": 90.78,
+      "enc_secs": 5.8,
+      "fps": 370.0
+     },
+     "16": {
+      "q": 16,
+      "bytes": 4130695,
+      "kbps": 367,
+      "vmaf_mean": 96.51,
+      "vmaf_clip_min": 96.1,
+      "vmaf_p1": 94.33,
+      "enc_secs": 5.5,
+      "fps": 392.2
+     },
+     "18": {
+      "q": 18,
+      "bytes": 2723172,
+      "kbps": 242,
+      "vmaf_mean": 95.86,
+      "vmaf_clip_min": 95.46,
+      "vmaf_p1": 93.1,
+      "enc_secs": 5.9,
+      "fps": 368.3
+     },
+     "19": {
+      "q": 19,
+      "bytes": 2293796,
+      "kbps": 204,
+      "vmaf_mean": 95.5,
+      "vmaf_clip_min": 95.07,
+      "vmaf_p1": 92.31,
+      "enc_secs": 5.6,
+      "fps": 387.5
+     },
+     "20": {
+      "q": 20,
+      "bytes": 1943240,
+      "kbps": 173,
+      "vmaf_mean": 95.08,
+      "vmaf_clip_min": 94.7,
+      "vmaf_p1": 91.49,
+      "enc_secs": 5.2,
+      "fps": 411.2
+     }
+    },
+    "best_q": 20,
+    "reached": true,
+    "best": {
+     "q": 20,
+     "bytes": 1943240,
+     "kbps": 173,
+     "vmaf_mean": 95.08,
+     "vmaf_clip_min": 94.7,
+     "vmaf_p1": 91.49,
+     "enc_secs": 5.2,
+     "fps": 411.2
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 2834330,
+      "kbps": 252,
+      "vmaf_mean": 95.69,
+      "vmaf_clip_min": 95.51,
+      "vmaf_p1": 90.98,
+      "enc_secs": 8.9,
+      "fps": 242.6
+     },
+     "26": {
+      "q": 26,
+      "bytes": 1311746,
+      "kbps": 117,
+      "vmaf_mean": 93.2,
+      "vmaf_clip_min": 92.43,
+      "vmaf_p1": 85.59,
+      "enc_secs": 7.1,
+      "fps": 303.7
+     },
+     "23": {
+      "q": 23,
+      "bytes": 2033909,
+      "kbps": 181,
+      "vmaf_mean": 94.91,
+      "vmaf_clip_min": 94.67,
+      "vmaf_p1": 89.09,
+      "enc_secs": 8.0,
+      "fps": 268.4
+     },
+     "22": {
+      "q": 22,
+      "bytes": 2397316,
+      "kbps": 213,
+      "vmaf_mean": 95.32,
+      "vmaf_clip_min": 95.17,
+      "vmaf_p1": 90.08,
+      "enc_secs": 8.5,
+      "fps": 254.0
+     }
+    },
+    "best_q": 22,
+    "reached": true,
+    "best": {
+     "q": 22,
+     "bytes": 2397316,
+     "kbps": 213,
+     "vmaf_mean": 95.32,
+     "vmaf_clip_min": 95.17,
+     "vmaf_p1": 90.08,
+     "enc_secs": 8.5,
+     "fps": 254.0
+    }
+   }
+  },
+  "size": 308282752,
+  "duration": 1500.166164,
+  "deinterlaced": false,
+  "src": "mpeg4 704x396",
+  "full": {
+   "out": "lavoro/codificati/T24.mkv",
+   "out_size": 100439649,
+   "enc_secs": 39.2,
+   "fps": 917.1,
+   "audio": [
+    "mp3 copiato"
+   ],
+   "vmaf": {
+    "mean": 94.99,
+    "min": 83.61,
+    "p1": 89.97,
+    "secs": 9.1
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T25": {
+  "id": "T25",
+  "path": "Da ordinare/T25.mp4",
+  "library": "Da ordinare",
+  "content": "live",
+  "motivo": "proporzionale",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 8838189,
+      "kbps": 786,
+      "vmaf_mean": 95.31,
+      "vmaf_clip_min": 94.12,
+      "vmaf_p1": 90.97,
+      "enc_secs": 8.1,
+      "fps": 267.0
+     },
+     "32": {
+      "q": 32,
+      "bytes": 4350158,
+      "kbps": 387,
+      "vmaf_mean": 92.72,
+      "vmaf_clip_min": 90.65,
+      "vmaf_p1": 86.74,
+      "enc_secs": 7.9,
+      "fps": 271.9
+     },
+     "29": {
+      "q": 29,
+      "bytes": 6694003,
+      "kbps": 595,
+      "vmaf_mean": 94.53,
+      "vmaf_clip_min": 93.05,
+      "vmaf_p1": 89.71,
+      "enc_secs": 8.0,
+      "fps": 271.4
+     },
+     "28": {
+      "q": 28,
+      "bytes": 7584144,
+      "kbps": 674,
+      "vmaf_mean": 94.91,
+      "vmaf_clip_min": 93.59,
+      "vmaf_p1": 90.31,
+      "enc_secs": 8.0,
+      "fps": 270.7
+     }
+    },
+    "best_q": 27,
+    "reached": true,
+    "best": {
+     "q": 27,
+     "bytes": 8838189,
+     "kbps": 786,
+     "vmaf_mean": 95.31,
+     "vmaf_clip_min": 94.12,
+     "vmaf_p1": 90.97,
+     "enc_secs": 8.1,
+     "fps": 267.0
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 6198062,
+      "kbps": 551,
+      "vmaf_mean": 94.88,
+      "vmaf_clip_min": 94.26,
+      "vmaf_p1": 90.23,
+      "enc_secs": 8.2,
+      "fps": 264.5
+     },
+     "16": {
+      "q": 16,
+      "bytes": 14903613,
+      "kbps": 1325,
+      "vmaf_mean": 96.73,
+      "vmaf_clip_min": 96.61,
+      "vmaf_p1": 94.21,
+      "enc_secs": 8.2,
+      "fps": 263.5
+     },
+     "18": {
+      "q": 18,
+      "bytes": 10436697,
+      "kbps": 928,
+      "vmaf_mean": 96.12,
+      "vmaf_clip_min": 95.81,
+      "vmaf_p1": 92.81,
+      "enc_secs": 8.2,
+      "fps": 264.0
+     },
+     "19": {
+      "q": 19,
+      "bytes": 8726795,
+      "kbps": 776,
+      "vmaf_mean": 95.78,
+      "vmaf_clip_min": 95.34,
+      "vmaf_p1": 91.89,
+      "enc_secs": 8.3,
+      "fps": 261.5
+     },
+     "20": {
+      "q": 20,
+      "bytes": 7315982,
+      "kbps": 650,
+      "vmaf_mean": 95.35,
+      "vmaf_clip_min": 94.84,
+      "vmaf_p1": 91.15,
+      "enc_secs": 7.8,
+      "fps": 277.6
+     }
+    },
+    "best_q": 20,
+    "reached": true,
+    "best": {
+     "q": 20,
+     "bytes": 7315982,
+     "kbps": 650,
+     "vmaf_mean": 95.35,
+     "vmaf_clip_min": 94.84,
+     "vmaf_p1": 91.15,
+     "enc_secs": 7.8,
+     "fps": 277.6
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 10028028,
+      "kbps": 891,
+      "vmaf_mean": 96.09,
+      "vmaf_clip_min": 95.39,
+      "vmaf_p1": 93.03,
+      "enc_secs": 17.0,
+      "fps": 126.7
+     },
+     "26": {
+      "q": 26,
+      "bytes": 4630115,
+      "kbps": 412,
+      "vmaf_mean": 93.82,
+      "vmaf_clip_min": 92.38,
+      "vmaf_p1": 87.9,
+      "enc_secs": 14.0,
+      "fps": 154.2
+     },
+     "23": {
+      "q": 23,
+      "bytes": 7337058,
+      "kbps": 652,
+      "vmaf_mean": 95.36,
+      "vmaf_clip_min": 94.41,
+      "vmaf_p1": 91.45,
+      "enc_secs": 15.7,
+      "fps": 137.3
+     },
+     "24": {
+      "q": 24,
+      "bytes": 6276900,
+      "kbps": 558,
+      "vmaf_mean": 94.92,
+      "vmaf_clip_min": 93.83,
+      "vmaf_p1": 90.44,
+      "enc_secs": 14.7,
+      "fps": 146.4
+     }
+    },
+    "best_q": 23,
+    "reached": true,
+    "best": {
+     "q": 23,
+     "bytes": 7337058,
+     "kbps": 652,
+     "vmaf_mean": 95.36,
+     "vmaf_clip_min": 94.41,
+     "vmaf_p1": 91.45,
+     "enc_secs": 15.7,
+     "fps": 137.3
+    }
+   }
+  },
+  "size": 337153113,
+  "duration": 1485.205,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T25.mkv",
+   "out_size": 191875965,
+   "enc_secs": 114.3,
+   "fps": 311.4,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 95.43,
+    "min": 84.27,
+    "p1": 90.7,
+    "secs": 36.5
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T26": {
+  "id": "T26",
+  "path": "Da ordinare/T26.mp4",
+  "library": "Da ordinare",
+  "content": "live",
+  "motivo": "caso speciale: H.264 10 bit (Hi10P), incompatibile con la TV",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 14409752,
+      "kbps": 1281,
+      "vmaf_mean": 97.11,
+      "vmaf_clip_min": 95.73,
+      "vmaf_p1": 90.37,
+      "enc_secs": 8.7,
+      "fps": 248.7
+     },
+     "32": {
+      "q": 32,
+      "bytes": 7978889,
+      "kbps": 709,
+      "vmaf_mean": 94.8,
+      "vmaf_clip_min": 93.55,
+      "vmaf_p1": 84.74,
+      "enc_secs": 8.6,
+      "fps": 250.6
+     },
+     "29": {
+      "q": 29,
+      "bytes": 11378326,
+      "kbps": 1011,
+      "vmaf_mean": 96.51,
+      "vmaf_clip_min": 95.08,
+      "vmaf_p1": 88.95,
+      "enc_secs": 8.5,
+      "fps": 253.5
+     },
+     "30": {
+      "q": 30,
+      "bytes": 10108273,
+      "kbps": 899,
+      "vmaf_mean": 96.08,
+      "vmaf_clip_min": 94.68,
+      "vmaf_p1": 87.51,
+      "enc_secs": 8.5,
+      "fps": 253.6
+     },
+     "31": {
+      "q": 31,
+      "bytes": 8957777,
+      "kbps": 796,
+      "vmaf_mean": 95.47,
+      "vmaf_clip_min": 94.09,
+      "vmaf_p1": 85.91,
+      "enc_secs": 8.6,
+      "fps": 251.8
+     }
+    },
+    "best_q": 31,
+    "reached": true,
+    "best": {
+     "q": 31,
+     "bytes": 8957777,
+     "kbps": 796,
+     "vmaf_mean": 95.47,
+     "vmaf_clip_min": 94.09,
+     "vmaf_p1": 85.91,
+     "enc_secs": 8.6,
+     "fps": 251.8
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 11867147,
+      "kbps": 1055,
+      "vmaf_mean": 96.82,
+      "vmaf_clip_min": 95.16,
+      "vmaf_p1": 90.35,
+      "enc_secs": 9.1,
+      "fps": 238.0
+     },
+     "26": {
+      "q": 26,
+      "bytes": 6458769,
+      "kbps": 574,
+      "vmaf_mean": 94.15,
+      "vmaf_clip_min": 92.23,
+      "vmaf_p1": 82.27,
+      "enc_secs": 9.1,
+      "fps": 237.8
+     },
+     "23": {
+      "q": 23,
+      "bytes": 9212318,
+      "kbps": 819,
+      "vmaf_mean": 96.06,
+      "vmaf_clip_min": 94.24,
+      "vmaf_p1": 87.55,
+      "enc_secs": 8.5,
+      "fps": 254.1
+     },
+     "24": {
+      "q": 24,
+      "bytes": 8132919,
+      "kbps": 723,
+      "vmaf_mean": 95.54,
+      "vmaf_clip_min": 93.62,
+      "vmaf_p1": 86.03,
+      "enc_secs": 8.9,
+      "fps": 243.2
+     },
+     "25": {
+      "q": 25,
+      "bytes": 7265150,
+      "kbps": 646,
+      "vmaf_mean": 94.92,
+      "vmaf_clip_min": 93.02,
+      "vmaf_p1": 84.08,
+      "enc_secs": 8.5,
+      "fps": 252.6
+     }
+    },
+    "best_q": 24,
+    "reached": true,
+    "best": {
+     "q": 24,
+     "bytes": 8132919,
+     "kbps": 723,
+     "vmaf_mean": 95.54,
+     "vmaf_clip_min": 93.62,
+     "vmaf_p1": 86.03,
+     "enc_secs": 8.9,
+     "fps": 243.2
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 13621270,
+      "kbps": 1211,
+      "vmaf_mean": 97.09,
+      "vmaf_clip_min": 95.72,
+      "vmaf_p1": 91.5,
+      "enc_secs": 22.6,
+      "fps": 95.6
+     },
+     "26": {
+      "q": 26,
+      "bytes": 7589345,
+      "kbps": 675,
+      "vmaf_mean": 94.99,
+      "vmaf_clip_min": 93.56,
+      "vmaf_p1": 86.24,
+      "enc_secs": 19.9,
+      "fps": 108.2
+     },
+     "23": {
+      "q": 23,
+      "bytes": 10730328,
+      "kbps": 954,
+      "vmaf_mean": 96.47,
+      "vmaf_clip_min": 95.02,
+      "vmaf_p1": 89.8,
+      "enc_secs": 21.7,
+      "fps": 99.6
+     },
+     "24": {
+      "q": 24,
+      "bytes": 9525612,
+      "kbps": 847,
+      "vmaf_mean": 96.07,
+      "vmaf_clip_min": 94.61,
+      "vmaf_p1": 88.9,
+      "enc_secs": 21.1,
+      "fps": 102.2
+     },
+     "25": {
+      "q": 25,
+      "bytes": 8485568,
+      "kbps": 754,
+      "vmaf_mean": 95.58,
+      "vmaf_clip_min": 94.12,
+      "vmaf_p1": 87.86,
+      "enc_secs": 20.4,
+      "fps": 106.0
+     }
+    },
+    "best_q": 25,
+    "reached": true,
+    "best": {
+     "q": 25,
+     "bytes": 8485568,
+     "kbps": 754,
+     "vmaf_mean": 95.58,
+     "vmaf_clip_min": 94.12,
+     "vmaf_p1": 87.86,
+     "enc_secs": 20.4,
+     "fps": 106.0
+    }
+   }
+  },
+  "size": 422447324,
+  "duration": 1440.0,
+  "deinterlaced": false,
+  "src": "h264 1280x720",
+  "full": {
+   "out": "lavoro/codificati/T26.mkv",
+   "out_size": 207813604,
+   "enc_secs": 111.3,
+   "fps": 310.3,
+   "audio": [
+    "aac copiato"
+   ],
+   "vmaf": {
+    "mean": 94.35,
+    "min": 67.42,
+    "p1": 82.63,
+    "secs": 34.4
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T27": {
+  "id": "T27",
+  "path": "Film/T27.mp4",
+  "library": "Film",
+  "content": "live",
+  "motivo": "caso speciale: 4K",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 108070992,
+      "kbps": 9606,
+      "vmaf_mean": 97.7,
+      "vmaf_clip_min": 95.88,
+      "vmaf_p1": 93.83,
+      "enc_secs": 69.1,
+      "fps": 32.5
+     },
+     "32": {
+      "q": 32,
+      "bytes": 54982466,
+      "kbps": 4887,
+      "vmaf_mean": 95.19,
+      "vmaf_clip_min": 93.06,
+      "vmaf_p1": 90.23,
+      "enc_secs": 68.8,
+      "fps": 32.7
+     },
+     "34": {
+      "q": 34,
+      "bytes": 42084767,
+      "kbps": 3741,
+      "vmaf_mean": 93.54,
+      "vmaf_clip_min": 91.33,
+      "vmaf_p1": 87.81,
+      "enc_secs": 68.9,
+      "fps": 32.7
+     },
+     "33": {
+      "q": 33,
+      "bytes": 47760758,
+      "kbps": 4245,
+      "vmaf_mean": 94.38,
+      "vmaf_clip_min": 92.17,
+      "vmaf_p1": 89.1,
+      "enc_secs": 68.8,
+      "fps": 32.7
+     }
+    },
+    "best_q": 32,
+    "reached": true,
+    "best": {
+     "q": 32,
+     "bytes": 54982466,
+     "kbps": 4887,
+     "vmaf_mean": 95.19,
+     "vmaf_clip_min": 93.06,
+     "vmaf_p1": 90.23,
+     "enc_secs": 68.8,
+     "fps": 32.7
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 67825960,
+      "kbps": 6029,
+      "vmaf_mean": 97.11,
+      "vmaf_clip_min": 94.96,
+      "vmaf_p1": 92.89,
+      "enc_secs": 35.6,
+      "fps": 63.3
+     },
+     "26": {
+      "q": 26,
+      "bytes": 31432036,
+      "kbps": 2794,
+      "vmaf_mean": 92.96,
+      "vmaf_clip_min": 90.49,
+      "vmaf_p1": 87.46,
+      "enc_secs": 35.5,
+      "fps": 63.3
+     },
+     "23": {
+      "q": 23,
+      "bytes": 49324288,
+      "kbps": 4384,
+      "vmaf_mean": 95.81,
+      "vmaf_clip_min": 93.47,
+      "vmaf_p1": 91.08,
+      "enc_secs": 35.6,
+      "fps": 63.3
+     },
+     "24": {
+      "q": 24,
+      "bytes": 42301367,
+      "kbps": 3760,
+      "vmaf_mean": 94.99,
+      "vmaf_clip_min": 92.57,
+      "vmaf_p1": 89.9,
+      "enc_secs": 35.5,
+      "fps": 63.4
+     }
+    },
+    "best_q": 23,
+    "reached": true,
+    "best": {
+     "q": 23,
+     "bytes": 49324288,
+     "kbps": 4384,
+     "vmaf_mean": 95.81,
+     "vmaf_clip_min": 93.47,
+     "vmaf_p1": 91.08,
+     "enc_secs": 35.6,
+     "fps": 63.3
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 78621450,
+      "kbps": 6989,
+      "vmaf_mean": 97.35,
+      "vmaf_clip_min": 95.65,
+      "vmaf_p1": 93.39,
+      "enc_secs": 102.5,
+      "fps": 21.9
+     },
+     "26": {
+      "q": 26,
+      "bytes": 39867816,
+      "kbps": 3544,
+      "vmaf_mean": 94.18,
+      "vmaf_clip_min": 92.58,
+      "vmaf_p1": 88.78,
+      "enc_secs": 87.0,
+      "fps": 25.8
+     },
+     "23": {
+      "q": 23,
+      "bytes": 59696007,
+      "kbps": 5306,
+      "vmaf_mean": 96.36,
+      "vmaf_clip_min": 94.63,
+      "vmaf_p1": 91.82,
+      "enc_secs": 96.9,
+      "fps": 23.2
+     },
+     "24": {
+      "q": 24,
+      "bytes": 52163615,
+      "kbps": 4637,
+      "vmaf_mean": 95.74,
+      "vmaf_clip_min": 94.03,
+      "vmaf_p1": 90.91,
+      "enc_secs": 94.6,
+      "fps": 23.8
+     },
+     "25": {
+      "q": 25,
+      "bytes": 45619291,
+      "kbps": 4055,
+      "vmaf_mean": 95.03,
+      "vmaf_clip_min": 93.36,
+      "vmaf_p1": 89.93,
+      "enc_secs": 90.0,
+      "fps": 25.0
+     }
+    },
+    "best_q": 25,
+    "reached": true,
+    "best": {
+     "q": 25,
+     "bytes": 45619291,
+     "kbps": 4055,
+     "vmaf_mean": 95.03,
+     "vmaf_clip_min": 93.36,
+     "vmaf_p1": 89.93,
+     "enc_secs": 90.0,
+     "fps": 25.0
+    }
+   }
+  },
+  "size": 6392819864,
+  "duration": 5058.702,
+  "deinterlaced": false,
+  "src": "vp9 3840x2160",
+  "full": {
+   "out": "lavoro/codificati/T27.mkv",
+   "out_size": 2797210749,
+   "enc_secs": 3714.8,
+   "fps": 34.0,
+   "audio": [
+    "opus -> AAC 256k"
+   ],
+   "vmaf": {
+    "mean": 95.2,
+    "min": 83.95,
+    "p1": 90.66,
+    "secs": 1390.2
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T28": {
+  "id": "T28",
+  "path": "Serie TV/T28.avi",
+  "library": "Serie TV",
+  "content": "live",
+  "motivo": "caso speciale: VC-1 / WMV",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 11333580,
+      "kbps": 1007,
+      "vmaf_mean": 96.26,
+      "vmaf_clip_min": 95.13,
+      "vmaf_p1": 92.47,
+      "enc_secs": 30.2,
+      "fps": 74.6
+     },
+     "32": {
+      "q": 32,
+      "bytes": 5521417,
+      "kbps": 491,
+      "vmaf_mean": 92.07,
+      "vmaf_clip_min": 91.62,
+      "vmaf_p1": 86.71,
+      "enc_secs": 26.3,
+      "fps": 85.5
+     },
+     "29": {
+      "q": 29,
+      "bytes": 8481186,
+      "kbps": 754,
+      "vmaf_mean": 94.94,
+      "vmaf_clip_min": 93.93,
+      "vmaf_p1": 90.72,
+      "enc_secs": 26.9,
+      "fps": 83.6
+     },
+     "28": {
+      "q": 28,
+      "bytes": 9772850,
+      "kbps": 869,
+      "vmaf_mean": 95.65,
+      "vmaf_clip_min": 94.58,
+      "vmaf_p1": 91.69,
+      "enc_secs": 26.8,
+      "fps": 84.0
+     }
+    },
+    "best_q": 28,
+    "reached": true,
+    "best": {
+     "q": 28,
+     "bytes": 9772850,
+     "kbps": 869,
+     "vmaf_mean": 95.65,
+     "vmaf_clip_min": 94.58,
+     "vmaf_p1": 91.69,
+     "enc_secs": 26.8,
+     "fps": 84.0
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 13142175,
+      "kbps": 1168,
+      "vmaf_mean": 97.33,
+      "vmaf_clip_min": 95.14,
+      "vmaf_p1": 92.14,
+      "enc_secs": 7.2,
+      "fps": 311.4
+     },
+     "26": {
+      "q": 26,
+      "bytes": 5632689,
+      "kbps": 501,
+      "vmaf_mean": 93.22,
+      "vmaf_clip_min": 90.45,
+      "vmaf_p1": 86.31,
+      "enc_secs": 7.1,
+      "fps": 318.6
+     },
+     "23": {
+      "q": 23,
+      "bytes": 9176585,
+      "kbps": 816,
+      "vmaf_mean": 96.03,
+      "vmaf_clip_min": 93.54,
+      "vmaf_p1": 90.06,
+      "enc_secs": 7.2,
+      "fps": 311.1
+     },
+     "24": {
+      "q": 24,
+      "bytes": 7727443,
+      "kbps": 687,
+      "vmaf_mean": 95.21,
+      "vmaf_clip_min": 92.59,
+      "vmaf_p1": 89.13,
+      "enc_secs": 7.0,
+      "fps": 323.6
+     }
+    },
+    "best_q": 23,
+    "reached": true,
+    "best": {
+     "q": 23,
+     "bytes": 9176585,
+     "kbps": 816,
+     "vmaf_mean": 96.03,
+     "vmaf_clip_min": 93.54,
+     "vmaf_p1": 90.06,
+     "enc_secs": 7.2,
+     "fps": 311.1
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 16056045,
+      "kbps": 1427,
+      "vmaf_mean": 97.52,
+      "vmaf_clip_min": 96.02,
+      "vmaf_p1": 93.33,
+      "enc_secs": 24.5,
+      "fps": 91.7
+     },
+     "26": {
+      "q": 26,
+      "bytes": 7438277,
+      "kbps": 661,
+      "vmaf_mean": 94.29,
+      "vmaf_clip_min": 92.75,
+      "vmaf_p1": 89.08,
+      "enc_secs": 18.7,
+      "fps": 120.4
+     },
+     "23": {
+      "q": 23,
+      "bytes": 11816120,
+      "kbps": 1050,
+      "vmaf_mean": 96.53,
+      "vmaf_clip_min": 94.96,
+      "vmaf_p1": 91.71,
+      "enc_secs": 22.2,
+      "fps": 101.5
+     },
+     "24": {
+      "q": 24,
+      "bytes": 10112625,
+      "kbps": 899,
+      "vmaf_mean": 95.91,
+      "vmaf_clip_min": 94.35,
+      "vmaf_p1": 91.24,
+      "enc_secs": 21.1,
+      "fps": 106.5
+     },
+     "25": {
+      "q": 25,
+      "bytes": 8667067,
+      "kbps": 770,
+      "vmaf_mean": 95.15,
+      "vmaf_clip_min": 93.58,
+      "vmaf_p1": 90.03,
+      "enc_secs": 20.4,
+      "fps": 110.4
+     }
+    },
+    "best_q": 25,
+    "reached": true,
+    "best": {
+     "q": 25,
+     "bytes": 8667067,
+     "kbps": 770,
+     "vmaf_mean": 95.15,
+     "vmaf_clip_min": 93.58,
+     "vmaf_p1": 90.03,
+     "enc_secs": 20.4,
+     "fps": 110.4
+    }
+   }
+  },
+  "size": 531734527,
+  "duration": 2676.437,
+  "deinterlaced": false,
+  "src": "wmv3 768x576",
+  "full": {
+   "out": "lavoro/codificati/T28.mkv",
+   "out_size": 346489039,
+   "enc_secs": 753.6,
+   "fps": 88.8,
+   "audio": [
+    "wmav2 -> AAC 256k"
+   ],
+   "vmaf": {
+    "mean": 95.28,
+    "min": 88.15,
+    "p1": 91.31,
+    "secs": 41.9
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T29": {
+  "id": "T29",
+  "path": "Film/T29.mkv",
+  "library": "Film",
+  "content": "live",
+  "motivo": "caso speciale: MPEG-2",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 8353691,
+      "kbps": 743,
+      "vmaf_mean": 93.24,
+      "vmaf_clip_min": 91.9,
+      "vmaf_p1": 89.54,
+      "enc_secs": 31.4,
+      "fps": 71.6
+     },
+     "22": {
+      "q": 22,
+      "bytes": 19780015,
+      "kbps": 1758,
+      "vmaf_mean": 95.48,
+      "vmaf_clip_min": 93.83,
+      "vmaf_p1": 92.03,
+      "enc_secs": 26.9,
+      "fps": 83.8
+     },
+     "24": {
+      "q": 24,
+      "bytes": 13784369,
+      "kbps": 1225,
+      "vmaf_mean": 94.68,
+      "vmaf_clip_min": 93.05,
+      "vmaf_p1": 91.32,
+      "enc_secs": 27.0,
+      "fps": 83.2
+     },
+     "23": {
+      "q": 23,
+      "bytes": 16474637,
+      "kbps": 1464,
+      "vmaf_mean": 95.09,
+      "vmaf_clip_min": 93.43,
+      "vmaf_p1": 91.65,
+      "enc_secs": 27.1,
+      "fps": 83.0
+     }
+    },
+    "best_q": 23,
+    "reached": true,
+    "best": {
+     "q": 23,
+     "bytes": 16474637,
+     "kbps": 1464,
+     "vmaf_mean": 95.09,
+     "vmaf_clip_min": 93.43,
+     "vmaf_p1": 91.65,
+     "enc_secs": 27.1,
+     "fps": 83.0
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 8445186,
+      "kbps": 751,
+      "vmaf_mean": 93.67,
+      "vmaf_clip_min": 91.16,
+      "vmaf_p1": 89.0,
+      "enc_secs": 7.0,
+      "fps": 320.3
+     },
+     "16": {
+      "q": 16,
+      "bytes": 23365326,
+      "kbps": 2077,
+      "vmaf_mean": 96.44,
+      "vmaf_clip_min": 94.19,
+      "vmaf_p1": 92.15,
+      "enc_secs": 7.0,
+      "fps": 319.3
+     },
+     "18": {
+      "q": 18,
+      "bytes": 15284753,
+      "kbps": 1359,
+      "vmaf_mean": 95.46,
+      "vmaf_clip_min": 92.97,
+      "vmaf_p1": 91.02,
+      "enc_secs": 6.8,
+      "fps": 330.2
+     },
+     "17": {
+      "q": 17,
+      "bytes": 18948343,
+      "kbps": 1684,
+      "vmaf_mean": 95.97,
+      "vmaf_clip_min": 93.57,
+      "vmaf_p1": 91.56,
+      "enc_secs": 7.1,
+      "fps": 317.5
+     }
+    },
+    "best_q": 17,
+    "reached": true,
+    "best": {
+     "q": 17,
+     "bytes": 18948343,
+     "kbps": 1684,
+     "vmaf_mean": 95.97,
+     "vmaf_clip_min": 93.57,
+     "vmaf_p1": 91.56,
+     "enc_secs": 7.1,
+     "fps": 317.5
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 11122064,
+      "kbps": 989,
+      "vmaf_mean": 94.09,
+      "vmaf_clip_min": 92.63,
+      "vmaf_p1": 90.0,
+      "enc_secs": 17.4,
+      "fps": 129.5
+     },
+     "16": {
+      "q": 16,
+      "bytes": 28457000,
+      "kbps": 2530,
+      "vmaf_mean": 96.44,
+      "vmaf_clip_min": 94.86,
+      "vmaf_p1": 93.3,
+      "enc_secs": 24.5,
+      "fps": 91.7
+     },
+     "18": {
+      "q": 18,
+      "bytes": 19420665,
+      "kbps": 1726,
+      "vmaf_mean": 95.61,
+      "vmaf_clip_min": 93.99,
+      "vmaf_p1": 92.13,
+      "enc_secs": 22.2,
+      "fps": 101.4
+     },
+     "19": {
+      "q": 19,
+      "bytes": 16031165,
+      "kbps": 1425,
+      "vmaf_mean": 95.15,
+      "vmaf_clip_min": 93.54,
+      "vmaf_p1": 91.52,
+      "enc_secs": 20.0,
+      "fps": 112.5
+     },
+     "20": {
+      "q": 20,
+      "bytes": 13342187,
+      "kbps": 1186,
+      "vmaf_mean": 94.64,
+      "vmaf_clip_min": 93.11,
+      "vmaf_p1": 90.92,
+      "enc_secs": 18.6,
+      "fps": 121.3
+     }
+    },
+    "best_q": 19,
+    "reached": true,
+    "best": {
+     "q": 19,
+     "bytes": 16031165,
+     "kbps": 1425,
+     "vmaf_mean": 95.15,
+     "vmaf_clip_min": 93.54,
+     "vmaf_p1": 91.52,
+     "enc_secs": 20.0,
+     "fps": 112.5
+    }
+   }
+  },
+  "size": 4562242564,
+  "duration": 5408.08,
+  "deinterlaced": true,
+  "src": "mpeg2video 720x576",
+  "full": {
+   "out": "lavoro/codificati/T29.mkv",
+   "out_size": 1702725884,
+   "enc_secs": 203.9,
+   "fps": 663.1,
+   "audio": [
+    "ac3 copiato",
+    "ac3 copiato"
+   ],
+   "vmaf": {
+    "mean": 96.43,
+    "min": 78.26,
+    "p1": 90.77,
+    "secs": 61.4
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ },
+ "T30": {
+  "id": "T30",
+  "path": "Film/T30.mp4",
+  "library": "Film",
+  "content": "live",
+  "motivo": "caso speciale: Audio lossless",
+  "search": {
+   "nvenc": {
+    "tries": {
+     "27": {
+      "q": 27,
+      "bytes": 20197239,
+      "kbps": 1795,
+      "vmaf_mean": 92.51,
+      "vmaf_clip_min": 92.19,
+      "vmaf_p1": 89.78,
+      "enc_secs": 37.7,
+      "fps": 57.3
+     },
+     "22": {
+      "q": 22,
+      "bytes": 59560308,
+      "kbps": 5294,
+      "vmaf_mean": 94.4,
+      "vmaf_clip_min": 94.25,
+      "vmaf_p1": 92.46,
+      "enc_secs": 36.4,
+      "fps": 59.4
+     },
+     "20": {
+      "q": 20,
+      "bytes": 83747878,
+      "kbps": 7444,
+      "vmaf_mean": 94.99,
+      "vmaf_clip_min": 94.78,
+      "vmaf_p1": 93.35,
+      "enc_secs": 37.6,
+      "fps": 57.4
+     },
+     "19": {
+      "q": 19,
+      "bytes": 95045988,
+      "kbps": 8449,
+      "vmaf_mean": 95.19,
+      "vmaf_clip_min": 95.06,
+      "vmaf_p1": 93.08,
+      "enc_secs": 40.9,
+      "fps": 52.8
+     }
+    },
+    "best_q": 19,
+    "reached": true,
+    "best": {
+     "q": 19,
+     "bytes": 95045988,
+     "kbps": 8449,
+     "vmaf_mean": 95.19,
+     "vmaf_clip_min": 95.06,
+     "vmaf_p1": 93.08,
+     "enc_secs": 40.9,
+     "fps": 52.8
+    }
+   },
+   "qsv": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 8853619,
+      "kbps": 787,
+      "vmaf_mean": 91.24,
+      "vmaf_clip_min": 90.82,
+      "vmaf_p1": 89.01,
+      "enc_secs": 13.1,
+      "fps": 164.9
+     },
+     "16": {
+      "q": 16,
+      "bytes": 34914972,
+      "kbps": 3104,
+      "vmaf_mean": 94.41,
+      "vmaf_clip_min": 93.34,
+      "vmaf_p1": 92.13,
+      "enc_secs": 13.2,
+      "fps": 163.5
+     },
+     "14": {
+      "q": 14,
+      "bytes": 58358736,
+      "kbps": 5187,
+      "vmaf_mean": 95.33,
+      "vmaf_clip_min": 94.26,
+      "vmaf_p1": 93.21,
+      "enc_secs": 13.3,
+      "fps": 162.4
+     },
+     "15": {
+      "q": 15,
+      "bytes": 45289766,
+      "kbps": 4026,
+      "vmaf_mean": 94.87,
+      "vmaf_clip_min": 93.77,
+      "vmaf_p1": 92.52,
+      "enc_secs": 13.0,
+      "fps": 165.6
+     }
+    },
+    "best_q": 14,
+    "reached": true,
+    "best": {
+     "q": 14,
+     "bytes": 58358736,
+     "kbps": 5187,
+     "vmaf_mean": 95.33,
+     "vmaf_clip_min": 94.26,
+     "vmaf_p1": 93.21,
+     "enc_secs": 13.3,
+     "fps": 162.4
+    }
+   },
+   "x265": {
+    "tries": {
+     "21": {
+      "q": 21,
+      "bytes": 13654357,
+      "kbps": 1214,
+      "vmaf_mean": 92.65,
+      "vmaf_clip_min": 92.21,
+      "vmaf_p1": 89.91,
+      "enc_secs": 32.9,
+      "fps": 65.7
+     },
+     "16": {
+      "q": 16,
+      "bytes": 46951712,
+      "kbps": 4173,
+      "vmaf_mean": 94.74,
+      "vmaf_clip_min": 94.3,
+      "vmaf_p1": 93.0,
+      "enc_secs": 43.7,
+      "fps": 49.4
+     },
+     "14": {
+      "q": 14,
+      "bytes": 72161252,
+      "kbps": 6414,
+      "vmaf_mean": 95.46,
+      "vmaf_clip_min": 94.87,
+      "vmaf_p1": 93.89,
+      "enc_secs": 50.0,
+      "fps": 43.2
+     },
+     "15": {
+      "q": 15,
+      "bytes": 58730203,
+      "kbps": 5220,
+      "vmaf_mean": 95.11,
+      "vmaf_clip_min": 94.58,
+      "vmaf_p1": 93.42,
+      "enc_secs": 46.3,
+      "fps": 46.7
+     }
+    },
+    "best_q": 15,
+    "reached": true,
+    "best": {
+     "q": 15,
+     "bytes": 58730203,
+     "kbps": 5220,
+     "vmaf_mean": 95.11,
+     "vmaf_clip_min": 94.58,
+     "vmaf_p1": 93.42,
+     "enc_secs": 46.3,
+     "fps": 46.7
+    }
+   }
+  },
+  "size": 15732168100,
+  "duration": 9211.904,
+  "deinterlaced": false,
+  "src": "hevc 1920x1080",
+  "full": {
+   "out": "lavoro/codificati/T30.mkv",
+   "out_size": 14696214365,
+   "enc_secs": 1798.5,
+   "fps": 122.9,
+   "audio": [
+    "ac3 copiato",
+    "dts copiato",
+    "ac3 copiato"
+   ],
+   "vmaf": {
+    "mean": 96.07,
+    "min": 84.64,
+    "p1": 92.54,
+    "secs": 690.0
+   },
+   "vmaf_frame_aligned": true
+  },
+  "done": true
+ }
+}
