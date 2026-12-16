@@ -27,7 +27,7 @@ Pensato per chi tiene i video su un NAS e li guarda su una TV in riproduzione di
 ## Avvio
 
 ```powershell
-git clone https://github.com/<utente>/VideoOptimizer.git
+git clone https://github.com/Holycleric/VideoOptimizer.git
 cd VideoOptimizer
 pip install -r requirements.txt
 pythonw VideoOptimizer.pyw

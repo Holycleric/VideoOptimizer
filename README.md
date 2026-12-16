@@ -29,7 +29,7 @@ Built for people who keep their videos on a NAS and watch them on a TV through d
 ## Getting started
 
 ```powershell
-git clone https://github.com/<user>/VideoOptimizer.git
+git clone https://github.com/Holycleric/VideoOptimizer.git
 cd VideoOptimizer
 pip install -r requirements.txt
 pythonw VideoOptimizer.pyw
