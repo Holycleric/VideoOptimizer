@@ -250,6 +250,14 @@ def setup_style(root):
     s.configure("Card.TFrame", background=C["card"], relief="solid", borderwidth=1)
     s.configure("Card.TLabel", background=C["card"])
     s.configure("CardMuted.TLabel", background=C["card"], foreground=C["muted"])
+    # il tema clam ha colori propri per la casella: senza questi la crocetta resta nera anche sul fondo scuro
+    # stati del tema clam (chiari di fabbrica): passaggio del mouse, disattivato, selezione senza focus
+    s.map(".", background=[("disabled", C["bg"]), ("active", C["hover"])], foreground=[("disabled", C["disabled"])],
+          selectbackground=[("!focus", C["select"])], selectforeground=[("!focus", C["text"])])
+    s.configure("TCheckbutton", indicatorbackground=C["card"], indicatorforeground=C["text"],
+                upperbordercolor=C["muted"], lowerbordercolor=C["muted"])
+    s.map("TCheckbutton", indicatorbackground=[("pressed", C["pressed"]), ("disabled", C["bg"])],
+          indicatorforeground=[("disabled", C["disabled"])])
     s.configure("Card.TCheckbutton", background=C["card"])
     s.map("Card.TCheckbutton", background=[("active", C["card"])])
     s.configure("Muted.TLabel", foreground=C["muted"])
@@ -290,7 +298,9 @@ def setup_style(root):
     for w in ("TEntry", "TCombobox", "TSpinbox"):
         s.configure(w, fieldbackground=C["card"], padding=4, lightcolor=C["card"], darkcolor=C["card"],
                     arrowcolor=C["muted"], background=C["card"])
-        s.map(w, bordercolor=[("focus", C["accent"])], lightcolor=[("focus", C["accent"])])
+        s.map(w, bordercolor=[("focus", C["accent"])], lightcolor=[("focus", C["accent"])],
+              background=[("pressed", C["pressed"]), ("active", C["hover"]), ("readonly", C["card"])],
+              arrowcolor=[("disabled", C["disabled"])])
     s.map("TCombobox", fieldbackground=[("readonly", C["card"])], selectbackground=[("readonly", C["card"])],
           selectforeground=[("readonly", C["text"])])
     s.configure("Horizontal.TProgressbar", background=C["bar"], troughcolor=C["tile"], bordercolor=C["tile"],
