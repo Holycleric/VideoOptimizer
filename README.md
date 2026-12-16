@@ -8,7 +8,7 @@ Built for people who keep their videos on a NAS and watch them on a TV through d
 
 > The user interface and the technical documentation are in Italian.
 
-![Conversion in progress](docs/screenshots/converti-in-corso.png)
+![Light and dark theme](docs/screenshots/tema-chiaro-scuro.gif)
 
 ## Features
 
@@ -18,6 +18,7 @@ Built for people who keep their videos on a NAS and watch them on a TV through d
 - **Verification** of the output (readable, same duration) and **replacement of the originals**, which go to the Recycle Bin.
 - **Archive**: incremental library scan, HTML report, Excel list of low-resolution videos worth replacing.
 - **Conversion log** (space saved, time, results) that opens in Excel.
+- **Light and dark theme**: the sun/moon button at the top right (or Ctrl+Shift+L). It follows the Windows app theme until you pick one.
 
 ## Requirements
 
@@ -48,9 +49,13 @@ The **Converti** tab shows four steps at the top; the blue button always offers 
 
 Converted files carry a `VIDEOOPTIMIZER` MKV tag, so they are never processed twice.
 
-| Analysis | Ready to replace |
+| Conversion in progress | Analysis |
 |---|---|
-| ![Analysis](docs/screenshots/analisi.png) | ![Ready to replace](docs/screenshots/pronta-sostituzione.png) |
+| ![Conversion in progress](docs/screenshots/converti-in-corso.png) | ![Analysis](docs/screenshots/analisi.png) |
+
+| Ready to replace (light) | Ready to replace (dark) |
+|---|---|
+| ![Light theme](docs/screenshots/tema-chiaro.png) | ![Dark theme](docs/screenshots/tema-scuro.png) |
 
 | Log | Archive |
 |---|---|

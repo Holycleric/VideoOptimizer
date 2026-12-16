@@ -29,7 +29,6 @@ SETTINGS = STATE / "gui_settings.json"
 PY = str(Path(sys.executable).with_name("python.exe"))
 NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 POLL_MS = 1000
-GREEN = "#06b025"
 
 
 # ------------------------------------------------------------------ utilita'
@@ -67,7 +66,7 @@ def dur(s):
 
 
 def pct(new, old):
-    return f"{1 - new / old:.0%}" if new and old else ""
+    return f"{1 - new / old + 0.0:.0%}".replace("-0%", "0%") if new and old else ""
 
 
 def same_path(a, b):
@@ -151,13 +150,88 @@ class Operation:
 
 
 # ------------------------------------------------------------------- stile
-C = {
-    "bg": "#f3f3f3", "card": "#ffffff", "border": "#d9d9d9", "text": "#1b1b1b", "muted": "#5c5c5c",
-    "accent": "#0f6cbd", "accent_hover": "#115ea3", "accent_bg": "#e8f1fb", "bar": "#79b4ea",
-    "success": "#0e700e", "success_bg": "#e5f3e2", "danger": "#c42b1c", "danger_bg": "#fdecee",
-    "warn_bg": "#fff4ce", "tile": "#ececec", "disabled": "#9a9a9a",
+# Due palette con gli stessi nomi (token): i widget usano solo i nomi, mai i colori diretti.
+# Contrasto del testo normale >= 4,5:1 su sfondo e riquadri in entrambi i temi.
+THEMES = {
+    "light": {
+        "bg": "#f3f3f3", "card": "#ffffff", "border": "#d9d9d9", "text": "#1b1b1b", "muted": "#5c5c5c",
+        "accent": "#0f6cbd", "accent_hover": "#115ea3", "accent_bg": "#e8f1fb", "bar": "#79b4ea",
+        "success": "#0e700e", "success_bg": "#e5f3e2", "success_border": "#9ccf96",
+        "danger": "#c42b1c", "danger_bg": "#fdecee", "danger_pressed": "#f9d6da",
+        "warn_bg": "#fff4ce", "tile": "#ececec", "disabled": "#9a9a9a",
+        "on_accent": "#ffffff", "accent_disabled": "#b9d0e8", "on_accent_disabled": "#ffffff",
+        "hover": "#f4f4f4", "pressed": "#e3e3e3", "chip_hover": "#e7e7e7", "tab_hover": "#eaeaea",
+        "select": "#cfe3f7", "heading": "#f7f7f7", "heading_hover": "#eeeeee",
+    },
+    "dark": {
+        "bg": "#202020", "card": "#2b2b2b", "border": "#454545", "text": "#f3f3f3", "muted": "#b8b8b8",
+        "accent": "#60cdff", "accent_hover": "#4fb6e6", "accent_bg": "#1d3646", "bar": "#2f6fa3",
+        "success": "#6ccb5f", "success_bg": "#1e3a1c", "success_border": "#3f7a38",
+        "danger": "#ff99a4", "danger_bg": "#43262a", "danger_pressed": "#5a3036",
+        "warn_bg": "#433519", "tile": "#333333", "disabled": "#7a7a7a",
+        "on_accent": "#002233", "accent_disabled": "#2b4a5e", "on_accent_disabled": "#8fa9ba",
+        "hover": "#323232", "pressed": "#3a3a3a", "chip_hover": "#383838", "tab_hover": "#2a2a2a",
+        "select": "#2c4c66", "heading": "#262626", "heading_hover": "#303030",
+    },
 }
+C = dict(THEMES["light"])  # palette attiva: si aggiorna sul posto quando cambia il tema
 FONT = ("Segoe UI", 10)
+
+
+def system_theme():
+    """Tema delle app scelto in Windows (Impostazioni > Personalizzazione > Colori)."""
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize") as k:
+            return "light" if winreg.QueryValueEx(k, "AppsUseLightTheme")[0] else "dark"
+    except OSError:
+        return "light"
+
+
+def dark_titlebar(win, dark):
+    """Barra del titolo scura o chiara (Windows 10 20H1+ e 11)."""
+    try:
+        win.update_idletasks()
+        hwnd = ctypes.windll.user32.GetParent(win.winfo_id())
+        val = ctypes.c_int(1 if dark else 0)
+        ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, 20, ctypes.byref(val), ctypes.sizeof(val))
+    except Exception:
+        pass
+
+
+def apply_theme(root, name):
+    """Cambia la palette attiva, ridisegna gli stili ttk e ricolora i widget tk classici."""
+    old = dict(C)
+    C.clear()
+    C.update(THEMES[name])
+    setup_style(root)
+    rev = {}
+    for k, v in old.items():  # colore vecchio -> token (il primo vince: "card" prima di "on_accent")
+        rev.setdefault(v.lower(), k)
+    stack = [root]
+    while stack:
+        w = stack.pop()
+        stack.extend(w.winfo_children())
+        if isinstance(w, ttk.Combobox):
+            try:  # elenco a discesa gia' creato
+                lb = f"{w.tk.call('ttk::combobox::PopdownWindow', w)}.f.l"
+                w.tk.call(lb, "configure", "-background", C["card"], "-foreground", C["text"],
+                          "-selectbackground", C["select"], "-selectforeground", C["text"])
+            except tk.TclError:
+                pass
+        if hasattr(w, "retheme"):
+            w.retheme()
+        if isinstance(w, ttk.Widget) or w is root:  # la finestra principale la colora gia' setup_style
+            continue
+        for opt in ("background", "foreground", "highlightbackground", "highlightcolor", "insertbackground"):
+            try:
+                tok = rev.get(str(w.cget(opt)).lower())
+            except tk.TclError:
+                continue
+            if tok:
+                w.configure({opt: C[tok]})
+    for w in [root] + [x for x in root.winfo_children() if isinstance(x, tk.Toplevel)]:
+        dark_titlebar(w, name == "dark")
 
 
 def setup_style(root):
@@ -166,10 +240,13 @@ def setup_style(root):
     for name in ("TkDefaultFont", "TkTextFont", "TkMenuFont", "TkHeadingFont"):
         tkfont.nametofont(name).configure(family="Segoe UI", size=10)
     s = ttk.Style(root)
-    s.theme_use("clam")
+    if s.theme_use() != "clam":
+        s.theme_use("clam")
     root.configure(background=C["bg"])
     s.configure(".", background=C["bg"], foreground=C["text"], bordercolor=C["border"], lightcolor=C["bg"],
-                darkcolor=C["bg"], troughcolor=C["tile"], focuscolor=C["accent"], font=FONT)
+                darkcolor=C["bg"], troughcolor=C["tile"], focuscolor=C["accent"], font=FONT,
+                arrowcolor=C["muted"], indicatorbackground=C["card"], indicatorforeground=C["text"],
+                selectbackground=C["select"], selectforeground=C["text"], insertcolor=C["text"])
     s.configure("Card.TFrame", background=C["card"], relief="solid", borderwidth=1)
     s.configure("Card.TLabel", background=C["card"])
     s.configure("CardMuted.TLabel", background=C["card"], foreground=C["muted"])
@@ -183,33 +260,33 @@ def setup_style(root):
     s.configure("TileKey.TLabel", background=C["tile"], foreground=C["muted"], font=("Segoe UI", 9))
     s.configure("TileVal.TLabel", background=C["tile"], font=("Segoe UI", 14, "bold"))
     s.configure("TButton", padding=(12, 5), background=C["card"], lightcolor=C["card"], darkcolor=C["card"])
-    s.map("TButton", background=[("disabled", C["bg"]), ("pressed", "#e3e3e3"), ("active", "#f4f4f4")],
+    s.map("TButton", background=[("disabled", C["bg"]), ("pressed", C["pressed"]), ("active", C["hover"])],
           foreground=[("disabled", C["disabled"])], lightcolor=[("disabled", C["bg"])], darkcolor=[("disabled", C["bg"])])
-    s.configure("Primary.TButton", background=C["accent"], foreground="#ffffff", bordercolor=C["accent"],
+    s.configure("Primary.TButton", background=C["accent"], foreground=C["on_accent"], bordercolor=C["accent"],
                 lightcolor=C["accent"], darkcolor=C["accent"], font=("Segoe UI", 10, "bold"))
-    s.map("Primary.TButton", background=[("disabled", "#b9d0e8"), ("pressed", C["accent_hover"]), ("active", C["accent_hover"])],
-          foreground=[("disabled", "#ffffff")], bordercolor=[("disabled", "#b9d0e8")],
-          lightcolor=[("disabled", "#b9d0e8"), ("active", C["accent_hover"])],
-          darkcolor=[("disabled", "#b9d0e8"), ("active", C["accent_hover"])])
+    s.map("Primary.TButton", background=[("disabled", C["accent_disabled"]), ("pressed", C["accent_hover"]), ("active", C["accent_hover"])],
+          foreground=[("disabled", C["on_accent_disabled"])], bordercolor=[("disabled", C["accent_disabled"])],
+          lightcolor=[("disabled", C["accent_disabled"]), ("active", C["accent_hover"])],
+          darkcolor=[("disabled", C["accent_disabled"]), ("active", C["accent_hover"])])
     s.configure("Danger.TButton", foreground=C["danger"], bordercolor=C["danger"])
-    s.map("Danger.TButton", background=[("disabled", C["bg"]), ("pressed", "#f9d6da"), ("active", C["danger_bg"])],
+    s.map("Danger.TButton", background=[("disabled", C["bg"]), ("pressed", C["danger_pressed"]), ("active", C["danger_bg"])],
           foreground=[("disabled", C["disabled"])], bordercolor=[("disabled", C["border"])])
     s.configure("Link.TButton", background=C["card"], foreground=C["accent"], borderwidth=0, padding=(0, 2),
                 lightcolor=C["card"], darkcolor=C["card"], bordercolor=C["card"])
     s.map("Link.TButton", background=[("active", C["card"]), ("pressed", C["card"])], foreground=[("active", C["accent_hover"])])
     s.configure("Chip.Toolbutton", padding=(10, 3), background=C["bg"], bordercolor=C["border"], relief="solid", borderwidth=1)
-    s.map("Chip.Toolbutton", background=[("selected", C["accent_bg"]), ("active", "#e7e7e7")],
+    s.map("Chip.Toolbutton", background=[("selected", C["accent_bg"]), ("active", C["chip_hover"])],
           foreground=[("selected", C["accent"])], bordercolor=[("selected", C["accent"])])
     s.configure("TNotebook", background=C["bg"], borderwidth=0, tabmargins=(10, 8, 10, 0))
     s.configure("TNotebook.Tab", padding=(16, 6), background=C["bg"], lightcolor=C["bg"], bordercolor=C["border"])
-    s.map("TNotebook.Tab", background=[("selected", C["card"]), ("active", "#eaeaea")],
+    s.map("TNotebook.Tab", background=[("selected", C["card"]), ("active", C["tab_hover"])],
           lightcolor=[("selected", C["card"])], font=[("selected", ("Segoe UI", 10, "bold"))])
     s.configure("Treeview", background=C["card"], fieldbackground=C["card"], rowheight=26, bordercolor=C["border"],
                 lightcolor=C["card"], darkcolor=C["card"])
-    s.map("Treeview", background=[("selected", "#cfe3f7")], foreground=[("selected", C["text"])])
-    s.configure("Treeview.Heading", background="#f7f7f7", foreground=C["muted"], padding=(6, 4), relief="flat",
-                lightcolor="#f7f7f7", darkcolor=C["border"])
-    s.map("Treeview.Heading", background=[("active", "#eeeeee")])
+    s.map("Treeview", background=[("selected", C["select"])], foreground=[("selected", C["text"])])
+    s.configure("Treeview.Heading", background=C["heading"], foreground=C["muted"], padding=(6, 4), relief="flat",
+                lightcolor=C["heading"], darkcolor=C["border"])
+    s.map("Treeview.Heading", background=[("active", C["heading_hover"])])
     for w in ("TEntry", "TCombobox", "TSpinbox"):
         s.configure(w, fieldbackground=C["card"], padding=4, lightcolor=C["card"], darkcolor=C["card"],
                     arrowcolor=C["muted"], background=C["card"])
@@ -220,8 +297,10 @@ def setup_style(root):
                 lightcolor=C["bar"], darkcolor=C["bar"])
     s.configure("TLabelframe", background=C["bg"])
     s.configure("TLabelframe.Label", background=C["bg"], font=("Segoe UI", 10, "bold"))
+    s.configure("Theme.TButton", padding=(10, 3))
     root.option_add("*TCombobox*Listbox.background", C["card"])
-    root.option_add("*TCombobox*Listbox.selectBackground", "#cfe3f7")
+    root.option_add("*TCombobox*Listbox.foreground", C["text"])
+    root.option_add("*TCombobox*Listbox.selectBackground", C["select"])
     root.option_add("*TCombobox*Listbox.selectForeground", C["text"])
 
 
@@ -263,6 +342,10 @@ class TextBar(tk.Canvas):
         self.frac, self.text = 0.0, ""
         self.bind("<Configure>", lambda e: self._draw())
 
+    def retheme(self):
+        self.configure(background=C["tile"])
+        self._draw()
+
     def set(self, frac, text=None):
         frac = max(0.0, min(1.0, frac or 0.0))
         text = f"{frac:.0%}" if text is None else text
@@ -292,13 +375,16 @@ class FileTable(ttk.Frame):
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True, padx=(1, 0), pady=1)
         sb.pack(side="right", fill="y", pady=1, padx=(0, 1))
+        self.rows = {}
+        self.retheme()
+
+    def retheme(self):
         for tag, bg, fg in (("in corso", C["accent_bg"], C["text"]), ("errore", C["danger_bg"], C["danger"]),
                             ("interrotto", C["danger_bg"], C["danger"]), ("ok", C["card"], C["text"]),
                             ("completato", C["card"], C["text"]), ("ricodificare", C["card"], C["text"]),
                             ("neutro", C["card"], C["text"]), ("grigio", C["card"], C["muted"]),
                             ("già presente", C["card"], C["muted"]), ("in attesa", C["card"], C["muted"])):
             self.tree.tag_configure(tag, background=bg, foreground=fg)
-        self.rows = {}
 
     def update_rows(self, rows):
         """rows: lista di (iid, valori, tag)."""
@@ -355,13 +441,21 @@ class WorkerBox(ttk.Frame):
 class Steps(ttk.Frame):
     """I quattro passaggi del ciclo, ciascuno con il suo stato; un clic avvia il passaggio."""
 
-    LOOK = {  # stato -> (sfondo del numero, colore del numero, bordo, simbolo)
-        "done": (C["success_bg"], C["success"], "#9ccf96", "✓"),
-        "current": (C["accent"], "#ffffff", C["accent"], None),
-        "running": (C["accent_bg"], C["accent"], C["accent"], None),
-        "error": (C["danger_bg"], C["danger"], C["danger"], "!"),
-        "todo": (C["tile"], C["muted"], C["border"], None),
-    }
+    @staticmethod
+    def look(state):  # stato -> (sfondo del numero, colore del numero, bordo, simbolo)
+        return {
+            "done": (C["success_bg"], C["success"], C["success_border"], "✓"),
+            "current": (C["accent"], C["on_accent"], C["accent"], None),
+            "running": (C["accent_bg"], C["accent"], C["accent"], None),
+            "error": (C["danger_bg"], C["danger"], C["danger"], "!"),
+            "todo": (C["tile"], C["muted"], C["border"], None),
+        }[state]
+
+    def retheme(self):
+        old, self.state = self.state, [None] * len(self.cells)
+        for k, st in enumerate(old):
+            if st:
+                self.set(k, *st)
 
     def __init__(self, master, names, on_click):
         super().__init__(master)
@@ -387,7 +481,7 @@ class Steps(ttk.Frame):
     def set(self, k, state, text):
         box, badge, sub, num = self.cells[k]
         if self.state[k] != (state, text):
-            bg, fg, border, sym = self.LOOK[state]
+            bg, fg, border, sym = self.look(state)
             badge.configure(background=bg, foreground=fg, text=sym or str(num))
             box.configure(highlightbackground=border, highlightthickness=2 if state == "current" else 1)
             sub.configure(text=text)
@@ -904,6 +998,7 @@ class PathDialog(tk.Toplevel):
     def __init__(self, master, names, lib=None):
         super().__init__(master, background=C["bg"])
         self.title("Percorso dell'archivio")
+        dark_titlebar(self, C["bg"] == THEMES["dark"]["bg"])
         self.transient(master)
         self.resizable(False, False)
         self.result = None
@@ -922,7 +1017,7 @@ class PathDialog(tk.Toplevel):
         ttk.Combobox(f, textvariable=self.content, state="readonly", values=list(CONTENT_LABEL.values()),
                      width=18).grid(row=2, column=1, sticky="w", padx=6)
         ttk.Label(f, text="Il contenuto decide le stime: l'animazione si comprime molto di più.",
-                  foreground="#555").grid(row=3, column=0, columnspan=3, sticky="w", pady=(2, 8))
+                  style="Muted.TLabel").grid(row=3, column=0, columnspan=3, sticky="w", pady=(2, 8))
         b = ttk.Frame(f)
         b.grid(row=4, column=0, columnspan=3, sticky="e")
         ttk.Button(b, text="OK", command=self.ok).pack(side="left", padx=4)
@@ -981,8 +1076,10 @@ class ArchiveTab(ttk.Frame):
         ttk.Button(bar, text="Apri cartella del progetto", command=lambda: os.startfile(ROOT)).pack(side="right")
         self.report_lbl = ttk.Label(self, text="", style="Muted.TLabel")
         self.report_lbl.pack(anchor="w", pady=(6, 0))
-        self.log = tk.Text(self, height=14, font=("Consolas", 9), state="disabled", background=C["card"], relief="solid",
-                           borderwidth=1, highlightthickness=0, padx=8, pady=6)
+        self.log = tk.Text(self, height=14, font=("Consolas", 9), state="disabled", background=C["card"],
+                           foreground=C["text"], insertbackground=C["text"], relief="flat", borderwidth=0,
+                           highlightthickness=1, highlightbackground=C["border"], highlightcolor=C["border"],
+                           padx=8, pady=6)
         self.log.pack(fill="both", expand=True, pady=(6, 0))
 
     # --- configurazione
@@ -1313,6 +1410,11 @@ class App(tk.Tk):
         ttk.Separator(self).pack(side="bottom", fill="x")
         self.nb = ttk.Notebook(self)
         self.nb.pack(fill="both", expand=True, padx=6, pady=(6, 0))
+        # tema: segue Windows finche' l'utente non sceglie; la scelta resta salvata
+        self.theme = settings.get("theme") or system_theme()
+        self.b_theme = ttk.Button(self, style="Theme.TButton", command=self.toggle_theme, takefocus=True)
+        self.b_theme.place(relx=1.0, x=-14, y=12, anchor="ne")  # angolo libero a destra delle schede
+        self.bind_all("<Control-Shift-L>", lambda e: self.toggle_theme())
         self.convert = ConvertTab(self.nb, self, settings)
         self.analysis = AnalysisTab(self.nb, self)
         self.archive = ArchiveTab(self.nb, self)
@@ -1320,11 +1422,26 @@ class App(tk.Tk):
         self.tabs = [self.convert, self.analysis, self.log, self.archive]
         for t, name in zip(self.tabs, ("Converti", "Analisi", "Registro", "Archivio")):
             self.nb.add(t, text=name)
+        self.b_theme.lift()
+        self.set_theme(self.theme, save=False)
         if "--tab" in sys.argv:  # es. --tab 1 apre direttamente "Analisi"
             self.nb.select(int(sys.argv[sys.argv.index("--tab") + 1]))
         self.after(100, self.tick)
         self.after(500, self.tick_resources)
         self.protocol("WM_DELETE_WINDOW", self.on_close)
+
+    # --- tema chiaro / scuro
+    def set_theme(self, name, save=True):
+        self.theme = name
+        apply_theme(self, name)
+        # l'icona mostra il tema a cui si passa, il testo lo dice: mai solo un simbolo
+        self.b_theme.configure(text="☀  Tema chiaro" if name == "dark" else "☾  Tema scuro")
+        if save:
+            self.convert.settings["theme"] = name
+            self.convert.save_settings()
+
+    def toggle_theme(self):
+        self.set_theme("light" if self.theme == "dark" else "dark")
 
     # --- esiti delle operazioni in thread
     def after_analysis(self, an, err):

@@ -166,6 +166,7 @@ Dopo la sostituzione l'origine viene riletta: i file risultano "già ottimizzati
 - **Registro:** totali e storico delle conversioni.
 - **Archivio:** percorsi (aggiungi, modifica, rimuovi), scansione, report, lista SD.
 - **Barra delle risorse:** CPU, RAM, GPU, NVENC, NVDEC, VRAM, temperatura e consumo, ogni 2 secondi.
+- **Tema chiaro e scuro:** pulsante "☾ Tema scuro" / "☀ Tema chiaro" in alto a destra, sulla riga delle schede (anche Ctrl+Maiusc+L). Al primo avvio segue il tema delle app di Windows; la scelta resta salvata in `stato/gui_settings.json`. Le due palette hanno gli stessi nomi di colore (token) e il testo ha un contrasto di almeno 4,5:1 in entrambe; anche la barra del titolo diventa scura.
 
 ---
 

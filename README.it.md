@@ -6,7 +6,7 @@ Converte un archivio video eterogeneo in un formato unico, **HEVC Main 10 in MKV
 
 Pensato per chi tiene i video su un NAS e li guarda su una TV in riproduzione diretta: i file prodotti sono compatibili senza transcodifica, gli originali vengono sostituiti solo dopo una verifica e finiscono nel Cestino.
 
-![Conversione in corso](docs/screenshots/converti-in-corso.png)
+![Tema chiaro e scuro](docs/screenshots/tema-chiaro-scuro.gif)
 
 ## Cosa fa
 
@@ -16,6 +16,7 @@ Pensato per chi tiene i video su un NAS e li guarda su una TV in riproduzione di
 - **Verifica** dei file prodotti (leggibilità e durata) e **sostituzione degli originali**, che vanno nel Cestino.
 - **Archivio**: scansione incrementale delle librerie, report HTML, lista Excel dei video a bassa risoluzione da sostituire.
 - **Registro** delle conversioni (spazio risparmiato, tempi, esiti) apribile in Excel.
+- **Tema chiaro e scuro**: pulsante sole/luna in alto a destra (o Ctrl+Maiusc+L). Finché non scegli, segue il tema delle app di Windows.
 
 ## Requisiti
 
@@ -46,9 +47,13 @@ In alto nella scheda **Converti** i quattro passaggi mostrano dove sei; il pulsa
 
 Dopo la sostituzione l'origine viene riletta: i file convertiti portano l'etichetta `VIDEOOPTIMIZER` e non verranno più rielaborati.
 
-| Analisi | Pronta la sostituzione |
+| Conversione in corso | Analisi |
 |---|---|
-| ![Analisi](docs/screenshots/analisi.png) | ![Sostituzione pronta](docs/screenshots/pronta-sostituzione.png) |
+| ![Conversione in corso](docs/screenshots/converti-in-corso.png) | ![Analisi](docs/screenshots/analisi.png) |
+
+| Pronta la sostituzione (tema chiaro) | Pronta la sostituzione (tema scuro) |
+|---|---|
+| ![Tema chiaro](docs/screenshots/tema-chiaro.png) | ![Tema scuro](docs/screenshots/tema-scuro.png) |
 
 | Registro | Archivio |
 |---|---|
