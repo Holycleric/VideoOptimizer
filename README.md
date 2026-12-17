@@ -6,7 +6,7 @@ Converts a mixed video archive into a single format, **HEVC Main 10 in MKV**, us
 
 Built for people who keep their videos on a NAS and watch them on a TV through direct play: the output plays without transcoding, and originals are replaced only after a check, going to the Recycle Bin.
 
-> The user interface and the technical documentation are in Italian.
+> The user interface is in English and Italian (flag switch at the top right). The technical documentation is in Italian.
 
 ![Light and dark theme](docs/screenshots/tema-chiaro-scuro.gif)
 
@@ -18,6 +18,8 @@ Built for people who keep their videos on a NAS and watch them on a TV through d
 - **Verification** of the output (readable, same duration) and **replacement of the originals**, which go to the Recycle Bin.
 - **Archive**: incremental library scan, HTML report, Excel list of low-resolution videos worth replacing.
 - **Conversion log** (space saved, time, results) that opens in Excel.
+- **One table for the whole cycle**: analysis, conversion result and verification of every file side by side. Click a column header to sort, right-click it to filter by value, as in Excel.
+- **English and Italian interface**: switch with the flags at the top right.
 - **Light and dark theme**: the sun/moon button at the top right (or Ctrl+Shift+L). It follows the Windows app theme until you pick one.
 
 ## Requirements
@@ -36,22 +38,22 @@ pip install -r requirements.txt
 pythonw VideoOptimizer.pyw
 ```
 
-On first launch `config.json` is created from `config.example.json`. Add your archive folders from the **Archivio** tab: `config.json` stays on your PC and is ignored by git.
+On first launch `config.json` is created from `config.example.json`. Add your archive folders from the **Archive** tab: `config.json` stays on your PC and is ignored by git.
 
 ## Workflow
 
-The **Converti** tab shows four steps at the top; the blue button always offers the next one.
+The **Convert** tab shows four steps at the top; the blue button always offers the next one.
 
-1. **Analizza origine** (analyze source): reads every video with ffprobe and lists it in the Analisi tab.
-2. **Converti** (convert): from A to B, one progress column per encoder queue. You can close the window; the conversion keeps running.
-3. **Verifica destinazione** (verify): every output must be readable and as long as its original.
-4. **Sostituisci originali…** (replace originals, red, asks first): each converted file takes its original's place; the original goes to the Recycle Bin (on a QNAP NAS, the `@Recycle` network bin if enabled).
+1. **Analyze source**: reads every video with ffprobe and lists it in the table below, with its category and estimated saving.
+2. **Convert**: from A to B, one progress column per encoder queue. You can close the window; the conversion keeps running.
+3. **Verify destination**: every output must be readable and as long as its original.
+4. **Replace originals…** (red, asks first): each converted file takes its original's place; the original goes to the Recycle Bin (on a QNAP NAS, the `@Recycle` network bin if enabled).
 
 Converted files carry a `VIDEOOPTIMIZER` MKV tag, so they are never processed twice.
 
-| Conversion in progress | Analysis |
+| Conversion in progress | Column filter |
 |---|---|
-| ![Conversion in progress](docs/screenshots/converti-in-corso.png) | ![Analysis](docs/screenshots/analisi.png) |
+| ![Conversion in progress](docs/screenshots/converti-in-corso.png) | ![Column filter](docs/screenshots/filtro-colonna.png) |
 
 | Ready to replace (light) | Ready to replace (dark) |
 |---|---|

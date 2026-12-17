@@ -145,11 +145,11 @@ def main():
     dv = DataValidation(type="list", formula1='"' + ",".join(STATI) + '"', allow_blank=True)
     dv.error, dv.errorTitle = "Scegli uno degli stati dell'elenco", "Stato non valido"
     ws.add_data_validation(dv)
-    dv.add(f"L2:L{last}")
+    dv.add(f"L2:L{max(last, 2)}")  # anche senza video SD (solo intestazione)
     # colori per stato
     colors = {"Trovata": "E2EFDA", "Non esiste": "FCE4D6", "Va bene": "EDEDED", "Da eliminare": "EDEDED"}
     for key, col in colors.items():
-        ws.conditional_formatting.add(f"A2:K{last}", FormulaRule(formula=[f'LEFT($L2,{len(key)})="{key}"'],
+        ws.conditional_formatting.add(f"A2:K{max(last, 2)}", FormulaRule(formula=[f'LEFT($L2,{len(key)})="{key}"'],
                                                                fill=PatternFill("solid", fgColor=col)))
     ws["E1"].comment = Comment("Quota di file SD sul totale dei file di quel titolo (formula).", "VideoOptimizer")
     ws["L1"].comment = Comment("Scegli dal menu a tendina. Valori: " + "; ".join(STATI), "VideoOptimizer")

@@ -161,12 +161,12 @@ Dopo la sostituzione l'origine viene riletta: i file risultano "già ottimizzati
 
 ## 9. Interfaccia (`VideoOptimizer.pyw`, Tkinter)
 
-- **Converti:** i quattro passaggi del ciclo in alto, ciascuno con il suo stato (un clic lo avvia); cartelle e opzioni essenziali, con le opzioni avanzate richiudibili; **un solo pulsante principale**, che propone il passaggio successivo; "Sostituisci originali…" separato, in rosso, con conferma; riquadri di riepilogo; una colonna per coda di codifica; tabella con filtri ed esito scritto con simbolo e testo, non solo con il colore.
-- **Analisi:** l'ultima analisi, con categoria, risparmio stimato, esito della verifica e risparmio reale.
-- **Registro:** totali e storico delle conversioni.
+- **Converti:** i quattro passaggi del ciclo in alto, ciascuno con il suo stato (un clic lo avvia); cartelle e opzioni essenziali, con le opzioni avanzate richiudibili; **un solo pulsante principale**, che propone il passaggio successivo; "Sostituisci originali…" separato, in rosso, con conferma; riquadri di riepilogo; una colonna per coda di codifica; **una sola tabella** per l'intero ciclo: per ogni file categoria e risparmio stimato dall'analisi, esito, encoder e risparmio reale della conversione, esito della verifica. Esito e verifica sono scritti con simbolo e testo, non solo con il colore. Filtri rapidi per gruppo; clic sull'intestazione per ordinare (crescente, decrescente, ordine originale), clic destro per il filtro della colonna con ricerca e scelta dei valori, come in Excel. Prima della conversione i riquadri mostrano i totali dell'analisi.
+- **Registro:** totali e storico delle conversioni, nella stessa tabella ordinabile e filtrabile.
 - **Archivio:** percorsi (aggiungi, modifica, rimuovi), scansione, report, lista SD.
 - **Barra delle risorse:** CPU, RAM, GPU, NVENC, NVDEC, VRAM, temperatura e consumo, ogni 2 secondi.
 - **Tema chiaro e scuro:** pulsante "☾ Tema scuro" / "☀ Tema chiaro" in alto a destra, sulla riga delle schede (anche Ctrl+Maiusc+L). Al primo avvio segue il tema delle app di Windows; la scelta resta salvata in `stato/gui_settings.json`. Le due palette hanno gli stessi nomi di colore (token) e il testo ha un contrasto di almeno 4,5:1 in entrambe; anche la barra del titolo diventa scura.
+- **Italiano e inglese:** selettore con le bandiere accanto al pulsante del tema. Al primo avvio segue la lingua di Windows; la scelta resta in `stato/gui_settings.json` (`lang`) e l'interfaccia si ricrea subito nella nuova lingua. I testi sono in `i18n.py`: nel codice restano in italiano e `tr()` li traduce; i testi scritti dai processi di lavoro (stati, note, messaggi) restano in italiano nei file di stato e `tx()` li traduce quando vengono mostrati.
 
 ---
 

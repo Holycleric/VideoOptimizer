@@ -16,6 +16,8 @@ Pensato per chi tiene i video su un NAS e li guarda su una TV in riproduzione di
 - **Verifica** dei file prodotti (leggibilità e durata) e **sostituzione degli originali**, che vanno nel Cestino.
 - **Archivio**: scansione incrementale delle librerie, report HTML, lista Excel dei video a bassa risoluzione da sostituire.
 - **Registro** delle conversioni (spazio risparmiato, tempi, esiti) apribile in Excel.
+- **Una sola tabella per tutto il ciclo**: analisi, esito della conversione e verifica di ogni file affiancati. Clic sull'intestazione di una colonna per ordinare, clic destro per filtrare per valore, come in Excel.
+- **Interfaccia in italiano e inglese**: si cambia con le bandiere in alto a destra.
 - **Tema chiaro e scuro**: pulsante sole/luna in alto a destra (o Ctrl+Maiusc+L). Finché non scegli, segue il tema delle app di Windows.
 
 ## Requisiti
@@ -40,16 +42,16 @@ Al primo avvio viene creato `config.json` a partire da `config.example.json`. I 
 
 In alto nella scheda **Converti** i quattro passaggi mostrano dove sei; il pulsante blu propone sempre il passo successivo.
 
-1. **Analizza origine**: legge ogni video con ffprobe e lo elenca nella scheda Analisi (da ricodificare, remux, già a posto, già ottimizzato, errore).
+1. **Analizza origine**: legge ogni video con ffprobe e lo elenca nella tabella sotto (da ricodificare, remux, già a posto, già ottimizzato, errore) con il risparmio stimato.
 2. **Converti**: da A a B, con una colonna di avanzamento per ogni coda. Si può chiudere la finestra: la conversione continua e riaprendo la si ritrova.
 3. **Verifica destinazione**: ogni file prodotto deve essere leggibile e durare quanto l'originale.
 4. **Sostituisci originali…** (in rosso, con conferma): ogni file convertito prende il posto del suo originale, che va nel Cestino (su un NAS QNAP nel cestino di rete `@Recycle`, se attivo). Prima controlla che l'originale non sia cambiato.
 
 Dopo la sostituzione l'origine viene riletta: i file convertiti portano l'etichetta `VIDEOOPTIMIZER` e non verranno più rielaborati.
 
-| Conversione in corso | Analisi |
+| Conversione in corso | Filtro di colonna |
 |---|---|
-| ![Conversione in corso](docs/screenshots/converti-in-corso.png) | ![Analisi](docs/screenshots/analisi.png) |
+| ![Conversione in corso](docs/screenshots/converti-in-corso.png) | ![Filtro di colonna](docs/screenshots/filtro-colonna.png) |
 
 | Pronta la sostituzione (tema chiaro) | Pronta la sostituzione (tema scuro) |
 |---|---|
@@ -72,6 +74,7 @@ Con 4 codifiche NVENC p5 in parallelo e decodifica sulla GPU: circa 1.300 fps in
 | File | Ruolo |
 |---|---|
 | `VideoOptimizer.pyw` | Interfaccia grafica |
+| `i18n.py` | Testi dell'interfaccia in inglese (l'italiano è nel codice) |
 | `core.py` | Motore: ffmpeg, VMAF, ricerca della qualità, codifica, remux |
 | `convert.py` | Conversione da A a B in parallelo (processo separato) |
 | `ciclo.py` | Analisi dell'origine, verifica, sostituzione degli originali |

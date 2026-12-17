@@ -7,7 +7,7 @@
    l'originale va nel Cestino e il nuovo prende il suo nome: un'interruzione lascia
    al massimo un file .vo-tmp, mai un video perso.
 
-Lo stato vive in stato/analisi.json ed e' mostrato nella scheda "Analisi" dell'interfaccia.
+Lo stato vive in stato/analisi.json ed e' mostrato nella tabella della scheda "Converti".
 """
 import ctypes
 import json

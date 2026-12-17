@@ -1,16 +1,18 @@
-"""VideoOptimizer: interfaccia grafica.
+"""VideoOptimizer: interfaccia grafica (italiano e inglese, tema chiaro e scuro).
 
-Ciclo di lavoro su una cartella, mostrato in alto come quattro passaggi:
-  1. Analizza origine: legge i video con ffprobe e li elenca nella scheda Analisi;
+Ciclo di lavoro su una cartella, mostrato in alto nella scheda Converti come quattro passaggi:
+  1. Analizza origine: legge i video con ffprobe; la tabella sotto mostra categoria e risparmio stimato;
   2. Converti: da A a B (processo separato, sopravvive alla chiusura della finestra);
-  3. Verifica destinazione: controlla i file prodotti e aggiorna la scheda Analisi;
+  3. Verifica destinazione: controlla i file prodotti (colonna Verifica della stessa tabella);
   4. Sostituisci originali: manda gli originali nel Cestino e mette al loro posto i file convertiti;
 poi la rilettura dell'origine mostra i file come gia' ottimizzati.
+Le tabelle si ordinano con un clic sull'intestazione e si filtrano con il clic destro.
 """
 import ctypes
 import json
 import os
 import queue
+import re
 import subprocess
 import sys
 import threading
@@ -19,10 +21,13 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-VERSION = "1.1"
+VERSION = "1.2"
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import settings  # noqa: E402  (config.json personale, creato da config.example.json)
+import i18n  # noqa: E402
+from i18n import tr, tx  # noqa: E402
+
 STATE = ROOT / "stato"
 STATE.mkdir(exist_ok=True)
 SETTINGS = STATE / "gui_settings.json"
@@ -54,7 +59,9 @@ def read_json(p):
 def size(b):
     if b is None:
         return ""
-    return f"{b / 2**30:.2f} GB".replace(".", ",") if b >= 2**30 else f"{b / 2**20:.0f} MB"
+    if -2**19 < b < 0:  # mezzo MB in meno non e' "-0 MB"
+        b = 0
+    return i18n.num_sep(f"{b / 2**30:.2f} GB") if b >= 2**30 else f"{b / 2**20:.0f} MB"
 
 
 def dur(s):
@@ -98,7 +105,7 @@ def kill_job(name):
         subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True, creationflags=NOWIN)
     p = STATE / f"{name}_status.json"
     st = read_json(p)
-    if st:
+    if st:  # resta in italiano nel file di stato; tx() lo traduce quando si mostra
         st.update(state="interrotto", current=None, currents=[],
                   message="Interrotto dall'utente. Riavviando riprende dai file non completati.")
         p.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
@@ -308,6 +315,14 @@ def setup_style(root):
     s.configure("TLabelframe", background=C["bg"])
     s.configure("TLabelframe.Label", background=C["bg"], font=("Segoe UI", 10, "bold"))
     s.configure("Theme.TButton", padding=(10, 3))
+    s.configure("LinkBg.TButton", background=C["bg"], foreground=C["accent"], borderwidth=0, padding=(0, 2),
+                lightcolor=C["bg"], darkcolor=C["bg"], bordercolor=C["bg"])
+    s.map("LinkBg.TButton", background=[("active", C["bg"]), ("pressed", C["bg"])], foreground=[("active", C["accent_hover"])])
+    # selettore della lingua: due pulsanti uniti, quello attivo evidenziato come i filtri rapidi
+    s.configure("Lang.Toolbutton", padding=(8, 3), background=C["bg"], bordercolor=C["border"], relief="solid",
+                borderwidth=1, font=("Segoe UI", 9, "bold"), foreground=C["muted"])
+    s.map("Lang.Toolbutton", background=[("selected", C["accent_bg"]), ("active", C["chip_hover"])],
+          foreground=[("selected", C["accent"])], bordercolor=[("selected", C["accent"])])
     root.option_add("*TCombobox*Listbox.background", C["card"])
     root.option_add("*TCombobox*Listbox.foreground", C["text"])
     root.option_add("*TCombobox*Listbox.selectBackground", C["select"])
@@ -320,6 +335,7 @@ def card(master, padding=(14, 10)):
     inner = ttk.Frame(outer, style="Card.TFrame", padding=padding, borderwidth=0)
     inner.pack(fill="both", expand=True, padx=1, pady=1)
     return outer, inner
+
 
 
 class Tiles(ttk.Frame):
@@ -371,20 +387,174 @@ class TextBar(tk.Canvas):
         self.create_text(w // 2, h // 2, text=self.text, font=("Segoe UI", 9, "bold"), fill=C["text"])
 
 
-class FileTable(ttk.Frame):
-    """Treeview che aggiorna solo le righe cambiate (regge migliaia di righe)."""
+_UNIT = {"GB": 2**30, "MB": 2**20, "kB": 2**10, "%": 1, "kbps": 1, "fps": 1}
 
-    def __init__(self, master, columns, widths, anchors=None, height=12, stretch=None):
-        super().__init__(master, style="Card.TFrame")
-        self.tree = ttk.Treeview(self, columns=columns, show="headings", height=height)
+
+def sort_key(v):
+    """Chiave di ordinamento che capisce numeri, dimensioni, percentuali e durate; il testo resta testo."""
+    s = str(v).strip()
+    m = re.fullmatch(r"(-?\d+(?:[.,]\d+)?)\s*(GB|MB|kB|%)", s)
+    if m:
+        return (0, float(m[1].replace(",", ".")) * _UNIT[m[2]], "")
+    if re.fullmatch(r"-?\d+", s):
+        return (0, int(s), "")
+    m = re.fullmatch(r"(?:(\d+) h )?(\d+) min(?: (\d+) s)?", s)
+    if m:
+        return (0, int(m[1] or 0) * 3600 + int(m[2]) * 60 + int(m[3] or 0), "")
+    return (1, 0, s.casefold())
+
+
+class FilterPopup(tk.Toplevel):
+    """Filtro di una colonna, come in Excel: ordinamento, ricerca e valori da mostrare."""
+
+    MAX = 500
+
+    def __init__(self, table, col, x, y):
+        super().__init__(table, background=C["border"])
+        self.table, self.col = table, col
+        self.overrideredirect(True)
+        self.transient(table.winfo_toplevel())
+        box = ttk.Frame(self, padding=10)
+        box.pack(padx=1, pady=1, fill="both", expand=True)
+        ttk.Label(box, text=tr("Filtro: {c}", c=tr(col)), style="Section.TLabel").pack(anchor="w")
+        srt = ttk.Frame(box)
+        srt.pack(fill="x", pady=(6, 6))
+        ttk.Button(srt, text=tr("↑ Crescente"), command=lambda: self._sort(False)).pack(side="left")
+        ttk.Button(srt, text=tr("↓ Decrescente"), command=lambda: self._sort(True)).pack(side="left", padx=(6, 0))
+        self.q = tk.StringVar()
+        e = ttk.Entry(box, textvariable=self.q, width=42)
+        e.pack(fill="x")
+        e.insert(0, "")
+        self.q.trace_add("write", lambda *a: self._fill())
+        lf = ttk.Frame(box)
+        lf.pack(fill="both", expand=True, pady=(6, 0))
+        self.lb = tk.Listbox(lf, selectmode="multiple", height=9, width=46, activestyle="none", exportselection=False,
+                             background=C["card"], foreground=C["text"], selectbackground=C["select"],
+                             selectforeground=C["text"], highlightthickness=1, highlightbackground=C["border"],
+                             highlightcolor=C["accent"], relief="flat", borderwidth=0, font=("Segoe UI", 10))
+        sb = ttk.Scrollbar(lf, orient="vertical", command=self.lb.yview)
+        self.lb.configure(yscrollcommand=sb.set)
+        self.lb.pack(side="left", fill="both", expand=True)
+        sb.pack(side="right", fill="y")
+        self.lb.bind("<<ListboxSelect>>", self._sync)
+        self.note = ttk.Label(box, text="", style="Muted.TLabel")
+        self.note.pack(anchor="w")
+        btn = ttk.Frame(box)
+        btn.pack(fill="x", pady=(8, 0))
+        ttk.Button(btn, text=tr("Seleziona tutto"), command=lambda: self._all(True)).pack(side="left")
+        ttk.Button(btn, text=tr("Nessuno"), command=lambda: self._all(False)).pack(side="left", padx=(6, 0))
+        ttk.Button(btn, text=tr("Applica"), style="Primary.TButton", command=self.apply).pack(side="right")
+        ttk.Button(btn, text=tr("Annulla"), command=self.destroy).pack(side="right", padx=(0, 6))
+
+        counts = {}
+        for v in table.column_values(col):
+            counts[v] = counts.get(v, 0) + 1
+        self.values = sorted(counts, key=sort_key)
+        self.counts = counts
+        excl = table.filters.get(col, set())
+        self.keep = {v: v not in excl for v in self.values}
+        self.shown = []
+        self._fill()
+        self.bind("<Escape>", lambda e: self.destroy())
+        self.bind("<Return>", lambda e: self.apply())
+        self.update_idletasks()
+        w, h = self.winfo_reqwidth(), self.winfo_reqheight()
+        sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
+        pos = f"+{max(0, min(x, sw - w - 8))}+{max(0, min(y, sh - h - 8))}"
+        self.geometry(pos)
+        self.after(15, lambda: self.winfo_exists() and self.geometry(pos))  # a volte Windows la mette in 0,0 alla comparsa
+        self.grab_set()
+        self.bind("<Button-1>", self._outside)  # un clic fuori chiude, come un menu
+        e.focus_set()
+
+    def _outside(self, e):
+        w = self.winfo_containing(e.x_root, e.y_root)
+        if w is None or not (w is self or str(w).startswith(str(self) + ".")):
+            self.destroy()
+
+    def _label(self, v):
+        return f"{'✓' if self.keep[v] else '   '}  {v or tr('(vuoto)')}   ({self.counts[v]})"
+
+    def _match(self, v):
+        q = self.q.get().strip().casefold()
+        return not q or q in (v or tr("(vuoto)")).casefold()
+
+    def _fill(self):
+        self.lb.delete(0, "end")
+        self.shown = [v for v in self.values if self._match(v)][:self.MAX]
+        for k, v in enumerate(self.shown):
+            self.lb.insert("end", self._label(v))
+            if self.keep[v]:
+                self.lb.selection_set(k)
+        n = sum(1 for v in self.values if self._match(v))
+        self.note["text"] = tr("Mostrati i primi {n} valori: usa la ricerca", n=self.MAX) if n > self.MAX else ""
+
+    def _sync(self, _e=None):
+        sel = set(self.lb.curselection())
+        top = self.lb.yview()[0]
+        for k, v in enumerate(self.shown):
+            if self.keep[v] != (k in sel):
+                self.keep[v] = k in sel
+                self.lb.delete(k)
+                self.lb.insert(k, self._label(v))
+                if self.keep[v]:
+                    self.lb.selection_set(k)
+        self.lb.yview_moveto(top)
+
+    def _all(self, on):
+        for v in self.shown:
+            self.keep[v] = on
+        self._fill()
+
+    def _sort(self, desc):
+        self.table.set_sort(self.col, desc)
+        self.destroy()
+
+    def apply(self):
+        self._sync()
+        excl = {v for v in self.values if not self.keep[v] or not self._match(v)}
+        self.table.set_filter(self.col, excl)
+        self.destroy()
+
+
+class FileTable(ttk.Frame):
+    """Treeview che aggiorna solo le righe cambiate (regge migliaia di righe).
+
+    Clic sull'intestazione: ordina (crescente, decrescente, ordine originale).
+    Clic destro sull'intestazione: filtro della colonna. Barra con filtri attivi e "Rimuovi filtri".
+    """
+
+    def __init__(self, master, columns, widths, anchors=None, height=12, stretch=None, bar=None):
+        super().__init__(master)
+        self.columns = columns
+        self.sort_col, self.sort_desc = None, False
+        self.filters = {}  # colonna -> insieme dei valori nascosti
+        self.all_rows = []
+        # barra: filtri attivi a sinistra, suggerimento a destra (dentro "bar" se il chiamante ne passa una)
+        top = bar or ttk.Frame(self)
+        if bar is None:
+            top.pack(fill="x", pady=(0, 4))
+        self.hint = ttk.Label(top, text=tr("Clic sull'intestazione: ordina · clic destro: filtra"), style="Muted.TLabel")
+        self.hint.pack(side="right")
+        self.b_clear = ttk.Button(top, text=tr("Rimuovi filtri"), style="Link.TButton", command=self.clear_filters)
+        self.f_lbl = ttk.Label(top, text="", style="Muted.TLabel")
+        self.f_shown = False
+        if bar is not None:  # su una barra esterna il link sta sul fondo, non sui riquadri
+            self.b_clear.configure(style="LinkBg.TButton")
+
+        outer = ttk.Frame(self, style="Card.TFrame")
+        outer.pack(fill="both", expand=True)
+        self.tree = ttk.Treeview(outer, columns=columns, show="headings", height=height)
         stretch = stretch or {columns[1]}
+        self.anchors = anchors or {}
         for c, w in zip(columns, widths):
-            self.tree.heading(c, text=c, anchor=(anchors or {}).get(c, "w"))
-            self.tree.column(c, width=w, minwidth=40, anchor=(anchors or {}).get(c, "w"), stretch=c in stretch)
-        sb = ttk.Scrollbar(self, orient="vertical", command=self.tree.yview)
+            self.tree.heading(c, text=tr(c), anchor=self.anchors.get(c, "w"), command=lambda c=c: self.cycle_sort(c))
+            self.tree.column(c, width=w, minwidth=36, anchor=self.anchors.get(c, "w"), stretch=c in stretch)
+        sb = ttk.Scrollbar(outer, orient="vertical", command=self.tree.yview)
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True, padx=(1, 0), pady=1)
         sb.pack(side="right", fill="y", pady=1, padx=(0, 1))
+        self.tree.bind("<Button-3>", self._right_click)
         self.rows = {}
         self.retheme()
 
@@ -396,8 +566,83 @@ class FileTable(ttk.Frame):
                             ("già presente", C["card"], C["muted"]), ("in attesa", C["card"], C["muted"])):
             self.tree.tag_configure(tag, background=bg, foreground=fg)
 
+    # --- ordinamento e filtri
+    def column_values(self, col):
+        k = self.columns.index(col)
+        return [str(vals[k]) for _, vals, _ in self.all_rows]
+
+    def cycle_sort(self, col):
+        if self.sort_col != col:
+            self.set_sort(col, False)
+        elif not self.sort_desc:
+            self.set_sort(col, True)
+        else:
+            self.set_sort(None, False)
+
+    def set_sort(self, col, desc):
+        self.sort_col, self.sort_desc = col, desc
+        self._render()
+
+    def set_filter(self, col, excluded):
+        if excluded:
+            self.filters[col] = set(excluded)
+        else:
+            self.filters.pop(col, None)
+        self._render()
+
+    def clear_filters(self):
+        self.filters.clear()
+        self._render()
+
+    def _right_click(self, e):
+        if self.tree.identify_region(e.x, e.y) != "heading":
+            return
+        col = self.tree.identify_column(e.x)  # "#3"
+        k = int(col[1:]) - 1
+        if 0 <= k < len(self.columns):
+            FilterPopup(self, self.columns[k], e.x_root, e.y_root + 8)
+
+    def _headings(self):
+        for c in self.columns:
+            t = tr(c)
+            if c == self.sort_col:
+                t += " ↓" if self.sort_desc else " ↑"
+            if c in self.filters:
+                t += " ▼"
+            if self.tree.heading(c, "text") != t:
+                self.tree.heading(c, text=t)
+
     def update_rows(self, rows):
-        """rows: lista di (iid, valori, tag)."""
+        """rows: lista di (iid, valori, tag), tutte; filtri e ordinamento si applicano qui."""
+        self.all_rows = rows
+        self._render()
+
+    def _render(self):
+        rows = self.all_rows
+        if self.filters:
+            idx = [(self.columns.index(c), ex) for c, ex in self.filters.items()]
+            rows = [r for r in rows if all(str(r[1][k]) not in ex for k, ex in idx)]
+        if self.sort_col:
+            k = self.columns.index(self.sort_col)
+            full = [r for r in rows if str(r[1][k]).strip() not in ("", "–")]
+            empty = [r for r in rows if str(r[1][k]).strip() in ("", "–")]  # i vuoti restano in fondo
+            full.sort(key=lambda r: sort_key(r[1][k]), reverse=self.sort_desc)
+            rows = full + empty
+        self._apply(rows)
+        self._headings()
+        if self.filters:
+            self.f_lbl["text"] = tr("Filtri: {cols}", cols=", ".join(tr(c) for c in self.columns if c in self.filters)) + \
+                " · " + tr("{v} di {t} righe", v=len(rows), t=len(self.all_rows))
+            if not self.f_shown:
+                self.f_lbl.pack(side="left")
+                self.b_clear.pack(side="left", padx=(8, 0))
+                self.f_shown = True
+        elif self.f_shown:
+            self.f_lbl.pack_forget()
+            self.b_clear.pack_forget()
+            self.f_shown = False
+
+    def _apply(self, rows):
         seen = set()
         for iid, values, tag in rows:
             seen.add(iid)
@@ -416,8 +661,8 @@ class FileTable(ttk.Frame):
                 self.tree.move(iid, "", k)
 
     def see_tag(self, tag):
-        for iid, (_, t) in self.rows.items():
-            if t == tag:
+        for iid in self.tree.get_children():
+            if self.rows[iid][1] == tag:
                 self.tree.see(iid)
                 return
 
@@ -441,10 +686,11 @@ class WorkerBox(ttk.Frame):
         if c:
             self.bar.set(c.get("frac", 0))
             self.name["text"] = Path(c.get("name", "")).name
-            self.detail["text"] = f"{c.get('detail', '')} · da {dur(time.time() - c.get('file_started', time.time()))}"
+            since = tr("da {t}", t=dur(time.time() - c.get("file_started", time.time())))
+            self.detail["text"] = f"{tx(c.get('detail', ''))} · {since}"
         else:
             self.bar.set(0, "")
-            self.name["text"] = "in attesa"
+            self.name["text"] = tr("in attesa")
             self.detail["text"] = ""
 
 
@@ -499,44 +745,72 @@ class Steps(ttk.Frame):
 
 
 # ---------------------------------------------------------- scheda converti
-ESITO = {  # (stato, operazione) -> testo della colonna Esito; icona e testo, non solo il colore
+ESITO = {  # stato -> testo della colonna Esito; icona e testo, non solo il colore
     "in corso": "◔ In corso", "in attesa": "○ In attesa", "errore": "✕ Errore", "già presente": "= Già presente",
     "interrotto": "✕ Interrotto",
 }
-FILTERS = (("tutti", "Tutti"), ("ricod", "Ricodificati"), ("remux", "Remux e copie"), ("altri", "Invariati"),
+FILTERS = (("tutti", "Tutti"), ("ricod", "Ricodifica"), ("remux", "Remux e copie"), ("altri", "Invariati"),
            ("err", "Errori"))
+# scelte salvate in italiano (chiave) e mostrate nella lingua attiva
+CONTENT_CHOICES = (("auto", "Automatico (dal percorso)"), ("animation", "Animazione"), ("live", "Live action"))
+EFFICIENT_CHOICES = (("remux", "Remux in MKV"), ("copy", "Copia così com'è"), ("skip", "Salta"))
+CATEGORY_GROUP = {"da ricodificare": "ricod", "remux in MKV": "remux", "già a posto": "altri",
+                  "già ottimizzato": "altri", "errore lettura": "err"}
 
 
 def esito(f):
     st = f.get("state", "")
     if st != "completato":
-        return ESITO.get(st, st)
+        return tr(ESITO.get(st, st))
     a = f.get("action", "")
     if a.startswith("ricodificato"):
-        return "✓ Ricodificato"
+        return tr("✓ Ricodificato")
     if a.startswith("remux"):
-        return "→ Solo remux"
+        return tr("→ Solo remux")
     if a.startswith("copiato"):
-        return "→ Copiato"
-    return "– Invariato"
+        return tr("→ Copiato")
+    return tr("– Invariato")
 
 
 def gruppo(f):
     if f.get("state") in ("in corso", "in attesa"):
-        return "attesa"  # compare solo in "Tutti"
-    e = esito(f)
-    if e.startswith("✕"):
+        return "attesa"
+    if f.get("state") in ("errore", "interrotto"):
         return "err"
-    if e.startswith("✓"):
+    a = f.get("action", "")
+    if f.get("state") == "completato" and a.startswith("ricodificato"):
         return "ricod"
-    if e.startswith("→"):
+    if a.startswith(("remux", "copiato")):
         return "remux"
     return "altri"
+
+
+def check_text(chk):
+    """Colonna Verifica: simbolo e testo."""
+    if not chk:
+        return ""
+    if chk in ("ok", "sostituito"):
+        return "✓ " + tx(chk)
+    if chk.startswith("errore"):
+        return "✕ " + tx(chk)
+    return "– " + tx(chk)
+
+
+def label_of(choices, key):
+    return tr(dict(choices).get(key, choices[0][1]))
+
+
+def key_of(choices, shown):
+    for k, it in choices:
+        if shown in (it, tr(it)):
+            return k
+    return choices[0][0]
 
 
 class ConvertTab(ttk.Frame):
     NAME = "convert"
     STEP_NAMES = ("Analizza origine", "Converti", "Verifica destinazione", "Sostituisci originali")
+    COLS = ("#", "File", "Analisi", "Stima", "Esito", "Encoder", "Originale", "Nuovo", "Risparmio", "Verifica", "Note")
 
     def __init__(self, master, app, settings):
         super().__init__(master, padding=(14, 12))
@@ -544,7 +818,7 @@ class ConvertTab(ttk.Frame):
         self.next_step = 0
 
         # 1. passaggi
-        self.steps = Steps(self, self.STEP_NAMES, self.run_step)
+        self.steps = Steps(self, [tr(n) for n in self.STEP_NAMES], self.run_step)
         self.steps.pack(fill="x")
 
         # 2. cartelle e opzioni essenziali
@@ -552,30 +826,30 @@ class ConvertTab(ttk.Frame):
         outer.pack(fill="x", pady=(12, 0))
         self.src = tk.StringVar(value=settings.get("src", ""))
         self.dst = tk.StringVar(value=settings.get("dst", ""))
-        for r, (lbl, var) in enumerate((("Origine (A)", self.src), ("Destinazione (B)", self.dst))):
+        for r, (lbl, var) in enumerate(((tr("Origine (A)"), self.src), (tr("Destinazione (B)"), self.dst))):
             ttk.Label(form, text=lbl, style="CardMuted.TLabel").grid(row=r, column=0, sticky="w", pady=3, padx=(0, 10))
             ttk.Entry(form, textvariable=var).grid(row=r, column=1, columnspan=3, sticky="we", pady=3)
-            ttk.Button(form, text="Sfoglia…", command=lambda v=var: self.browse(v)).grid(row=r, column=4, padx=(8, 0), pady=3)
+            ttk.Button(form, text=tr("Sfoglia…"), command=lambda v=var: self.browse(v)).grid(row=r, column=4, padx=(8, 0), pady=3)
         form.columnconfigure(3, weight=1)
 
         self.recursive = tk.BooleanVar(value=settings.get("recursive", True))
         self.extras = tk.BooleanVar(value=settings.get("extras", True))
         self.fullvmaf = tk.BooleanVar(value=settings.get("fullvmaf", False))
-        self.efficient = tk.StringVar(value=settings.get("efficient", "Remux in MKV"))
-        self.content = tk.StringVar(value=settings.get("content", "Automatico (dal percorso)"))
+        self.efficient = tk.StringVar(value=label_of(EFFICIENT_CHOICES, key_of(EFFICIENT_CHOICES, settings.get("efficient", ""))))
+        self.content = tk.StringVar(value=label_of(CONTENT_CHOICES, key_of(CONTENT_CHOICES, settings.get("content", ""))))
         self.target = tk.StringVar(value=settings.get("target", "95"))
         self.minsav = tk.StringVar(value=settings.get("minsav", "10"))
         self.parallel = tk.StringVar(value=settings.get("parallel", "4"))
         self.qsv = tk.BooleanVar(value=settings.get("qsv", True))
 
-        ttk.Label(form, text="Contenuto", style="CardMuted.TLabel").grid(row=2, column=0, sticky="w", pady=(6, 3))
+        ttk.Label(form, text=tr("Contenuto"), style="CardMuted.TLabel").grid(row=2, column=0, sticky="w", pady=(6, 3))
         row = ttk.Frame(form, style="Card.TFrame", borderwidth=0)
         row.grid(row=2, column=1, columnspan=4, sticky="we", pady=(6, 3))
         ttk.Combobox(row, textvariable=self.content, state="readonly", width=24,
-                     values=("Automatico (dal percorso)", "Animazione", "Live action")).pack(side="left")
-        ttk.Label(row, text="File già efficienti", style="CardMuted.TLabel").pack(side="left", padx=(20, 8))
+                     values=[tr(v) for _, v in CONTENT_CHOICES]).pack(side="left")
+        ttk.Label(row, text=tr("File già efficienti"), style="CardMuted.TLabel").pack(side="left", padx=(20, 8))
         ttk.Combobox(row, textvariable=self.efficient, state="readonly", width=18,
-                     values=("Remux in MKV", "Copia così com'è", "Salta")).pack(side="left")
+                     values=[tr(v) for _, v in EFFICIENT_CHOICES]).pack(side="left")
         self.b_adv = ttk.Button(row, style="Link.TButton", command=self.toggle_advanced)
         self.b_adv.pack(side="right")
 
@@ -585,14 +859,14 @@ class ConvertTab(ttk.Frame):
         for text, var in (("Includi sottocartelle", self.recursive), ("Copia sottotitoli esterni e locandine", self.extras),
                           ("Usa anche la GPU Intel (Quick Sync)", self.qsv),
                           ("Verifica VMAF sul file intero (più lento)", self.fullvmaf)):
-            ttk.Checkbutton(checks, text=text, variable=var, style="Card.TCheckbutton").pack(side="left", padx=(0, 18))
+            ttk.Checkbutton(checks, text=tr(text), variable=var, style="Card.TCheckbutton").pack(side="left", padx=(0, 18))
         for k, (lbl, w) in enumerate((
                 ("Qualità minima (VMAF)", ttk.Spinbox(self.adv, from_=90, to=99, increment=0.5, textvariable=self.target, width=6)),
                 ("Risparmio minimo (%)", ttk.Spinbox(self.adv, from_=0, to=50, increment=5, textvariable=self.minsav, width=6)),
                 ("Codifiche NVENC in parallelo", ttk.Spinbox(self.adv, from_=1, to=4, increment=1, textvariable=self.parallel,
                                                              width=4, state="readonly")))):
-            ttk.Label(self.adv, text=lbl, style="CardMuted.TLabel").grid(row=1, column=k * 2, sticky="w", pady=(8, 0),
-                                                                        padx=(0 if k == 0 else 20, 8))
+            ttk.Label(self.adv, text=tr(lbl), style="CardMuted.TLabel").grid(row=1, column=k * 2, sticky="w", pady=(8, 0),
+                                                                            padx=(0 if k == 0 else 20, 8))
             w.grid(row=1, column=k * 2 + 1, sticky="w", pady=(8, 0))
         self.show_adv = bool(settings.get("advanced", False))
         self._place_advanced()
@@ -602,10 +876,10 @@ class ConvertTab(ttk.Frame):
         bar.pack(fill="x", pady=(12, 0))
         self.b_main = ttk.Button(bar, style="Primary.TButton", command=lambda: self.run_step(self.next_step))
         self.b_main.pack(side="left")
-        self.b_stop = ttk.Button(bar, text="Ferma dopo i file in corso", command=lambda: (STATE / "convert.stop").touch())
-        self.b_kill = ttk.Button(bar, text="Interrompi subito", command=self.kill)
-        ttk.Button(bar, text="Apri destinazione", command=self.open_dst).pack(side="left", padx=(8, 0))
-        self.b_replace = ttk.Button(bar, text="Sostituisci originali…", style="Danger.TButton", command=self.replace)
+        self.b_stop = ttk.Button(bar, text=tr("Ferma dopo i file in corso"), command=lambda: (STATE / "convert.stop").touch())
+        self.b_kill = ttk.Button(bar, text=tr("Interrompi subito"), command=self.kill)
+        ttk.Button(bar, text=tr("Apri destinazione"), command=self.open_dst).pack(side="left", padx=(8, 0))
+        self.b_replace = ttk.Button(bar, text=tr("Sostituisci originali…"), style="Danger.TButton", command=self.replace)
         self.b_replace.pack(side="right")
         self._stop_shown = False
 
@@ -614,27 +888,28 @@ class ConvertTab(ttk.Frame):
         self.state_lbl.pack(anchor="w", pady=(12, 4))
         self.overall = TextBar(self, height=22)
         self.overall.pack(fill="x")
-        self.tiles = Tiles(self, (("files", "File"), ("orig", "Originali"), ("saved", "Risparmiato"),
-                                  ("time", "Tempo"), ("err", "Errori")))
+        self.tiles = Tiles(self, (("files", tr("File|riquadro")), ("orig", tr("Originali")), ("saved", tr("Risparmiato")),
+                                  ("time", tr("Tempo")), ("err", tr("Errori"))))
         self.tiles.pack(fill="x", pady=(8, 0))
         self.wframe = ttk.Frame(self)
         self.wframe.pack(fill="x", pady=(8, 0))
         self.workers = [WorkerBox(self.wframe) for _ in range(5)]
         self._shown_workers = 0
 
-        # 5. filtri e tabella
+        # 5. filtri rapidi e tabella unica: analisi, conversione e verifica di ogni file
         chips = ttk.Frame(self)
         chips.pack(fill="x", pady=(10, 6))
         self.filter = tk.StringVar(value="tutti")
         self.chips = {}
         for key, label in FILTERS:
-            b = ttk.Radiobutton(chips, text=label, value=key, variable=self.filter, style="Chip.Toolbutton",
-                                command=lambda: self.refresh(force_table=True))
+            b = ttk.Radiobutton(chips, text=tr(label), value=key, variable=self.filter, style="Chip.Toolbutton",
+                                command=lambda: self.refresh())
             b.pack(side="left", padx=(0, 6))
-            self.chips[key] = (b, label)
-        cols = ("#", "File", "Esito", "Encoder", "Originale", "Nuovo", "Risparmio", "Note")
-        self.table = FileTable(self, cols, (44, 330, 130, 120, 85, 85, 80, 330),
-                               {c: "e" for c in ("#", "Originale", "Nuovo", "Risparmio")}, stretch={"File", "Note"})
+            self.chips[key] = (b, tr(label))
+        ttk.Frame(chips, width=12).pack(side="left")
+        self.table = FileTable(self, self.COLS, (40, 245, 115, 70, 115, 100, 75, 70, 88, 85, 230),
+                               {c: "e" for c in ("#", "Stima", "Originale", "Nuovo", "Risparmio")},
+                               stretch={"File", "Note"}, bar=chips)
         self.table.pack(fill="both", expand=True)
 
     # ---------------------------------------------------------- opzioni
@@ -643,7 +918,7 @@ class ConvertTab(ttk.Frame):
             self.adv.grid(row=3, column=0, columnspan=5, sticky="we", pady=(8, 2))
         else:
             self.adv.grid_remove()
-        self.b_adv["text"] = ("▾ Nascondi opzioni avanzate" if self.show_adv else "▸ Opzioni avanzate")
+        self.b_adv["text"] = tr("▾ Nascondi opzioni avanzate") if self.show_adv else tr("▸ Opzioni avanzate")
 
     def toggle_advanced(self):
         self.show_adv = not self.show_adv
@@ -656,7 +931,7 @@ class ConvertTab(ttk.Frame):
             return
         if self.app.op.busy or job_pid(self.NAME):
             if k != 1:
-                messagebox.showinfo("Attendi", "C'è già un'operazione in corso.")
+                messagebox.showinfo(tr("Attendi"), tr("C'è già un'operazione in corso."))
             return
         (self.analyze_src, self.start, self.verify_dst, self.replace)[k]()
 
@@ -671,43 +946,45 @@ class ConvertTab(ttk.Frame):
 
     def save_settings(self):
         self.settings.update(src=self.src.get(), dst=self.dst.get(), recursive=self.recursive.get(), extras=self.extras.get(),
-                             fullvmaf=self.fullvmaf.get(), efficient=self.efficient.get(), content=self.content.get(),
+                             fullvmaf=self.fullvmaf.get(),
+                             efficient=dict(EFFICIENT_CHOICES)[key_of(EFFICIENT_CHOICES, self.efficient.get())],
+                             content=dict(CONTENT_CHOICES)[key_of(CONTENT_CHOICES, self.content.get())],
                              target=self.target.get(), minsav=self.minsav.get(), parallel=self.parallel.get(),
                              qsv=self.qsv.get(), advanced=self.show_adv)
         SETTINGS.write_text(json.dumps(self.settings, ensure_ascii=False, indent=1), encoding="utf-8")
 
     def content_mode(self):
-        return {"Automatico (dal percorso)": "auto", "Animazione": "animation", "Live action": "live"}[self.content.get()]
+        return key_of(CONTENT_CHOICES, self.content.get())
 
     def analyze_src(self):
         src = self.src.get().strip()
         if not src or not Path(src).is_dir():
-            messagebox.showerror("Cartella di origine", "Scegli una cartella di origine esistente.")
+            messagebox.showerror(tr("Cartella di origine"), tr("Scegli una cartella di origine esistente."))
             return
         self.save_settings()
         import ciclo
         rec, mode = self.recursive.get(), self.content_mode()
-        self.app.op.run("Analisi dell'origine", lambda pr: ciclo.analizza_origine(src, rec, mode, pr), self.app.after_analysis)
+        self.app.op.run(tr("Analisi dell'origine"), lambda pr: ciclo.analizza_origine(src, rec, mode, pr), self.app.after_analysis)
 
     def verify_dst(self):
         import ciclo
         dst = self.dst.get().strip()
         if not dst or not Path(dst).is_dir():
-            messagebox.showerror("Cartella di destinazione", "La cartella di destinazione non esiste ancora: prima converti.")
+            messagebox.showerror(tr("Cartella di destinazione"), tr("La cartella di destinazione non esiste ancora: prima converti."))
             return
         an = ciclo.carica()
         if not same_path(an.get("src"), self.src.get().strip()):
             # analisi assente o di un'altra cartella: si rilegge prima l'origine (i file sono ancora gli originali)
-            if not messagebox.askyesno("Analisi", "Per verificare serve l'analisi dell'origine attuale. La eseguo ora insieme alla verifica?"):
+            if not messagebox.askyesno(tr("Analisi"), tr("Per verificare serve l'analisi dell'origine attuale. La eseguo ora insieme alla verifica?")):
                 return
             src, rec, mode = self.src.get().strip(), self.recursive.get(), self.content_mode()
 
             def both(pr):
                 a = ciclo.analizza_origine(src, rec, mode, pr)
                 return ciclo.verifica_destinazione(a, dst, read_json(STATE / "convert_status.json"), pr)
-            self.app.op.run("Verifica della destinazione", both, self.app.after_verify)
+            self.app.op.run(tr("Verifica della destinazione"), both, self.app.after_verify)
             return
-        self.app.op.run("Verifica della destinazione",
+        self.app.op.run(tr("Verifica della destinazione"),
                         lambda pr: ciclo.verifica_destinazione(an, dst, read_json(STATE / "convert_status.json"), pr),
                         self.app.after_verify)
 
@@ -717,41 +994,41 @@ class ConvertTab(ttk.Frame):
         todo = ciclo.da_sostituire(an)
         if not (an.get("verify_ok") and todo and same_path(an.get("src"), self.src.get().strip())
                 and same_path(an.get("dst"), self.dst.get().strip())):
-            messagebox.showinfo("Sostituisci originali", "Si attiva dopo una verifica della destinazione senza errori.")
+            messagebox.showinfo(tr("Sostituisci originali"), tr("Si attiva dopo una verifica della destinazione senza errori."))
             return
         old = sum(f["size"] for f in todo)
         new = sum(f["out_size"] for f in todo)
         nas = an["src"].startswith("\\\\")
-        msg = (f"Sostituisco {len(todo)} file in\n{an['src']}\n\n"
-               f"Originali: {size(old)} → convertiti: {size(new)} (risparmio {size(old - new)}).\n\n"
-               "Gli originali vanno nel Cestino"
-               + (" di rete del NAS (@Recycle), se è attivo nella condivisione; altrimenti vengono eliminati definitivamente."
-                  if nas else " di Windows.")
-               + "\nI file convertiti prendono il loro posto e vengono tolti dalla cartella di destinazione.")
-        if not messagebox.askyesno("Sostituisci originali", msg + "\n\nSostituisco i file?", icon="warning", default="no"):
+        msg = (tr("Sostituisco {n} file in\n{src}\n\n", n=len(todo), src=an["src"])
+               + tr("Originali: {o} → convertiti: {c} (risparmio {s}).\n\n", o=size(old), c=size(new), s=size(old - new))
+               + tr("Gli originali vanno nel Cestino")
+               + (tr(" di rete del NAS (@Recycle), se è attivo nella condivisione; altrimenti vengono eliminati definitivamente.")
+                  if nas else tr(" di Windows."))
+               + tr("\nI file convertiti prendono il loro posto e vengono tolti dalla cartella di destinazione."))
+        if not messagebox.askyesno(tr("Sostituisci originali"), msg + tr("\n\nSostituisco i file?"), icon="warning", default="no"):
             return
-        self.app.op.run("Sostituzione", lambda pr: ciclo.sostituisci(an, pr), self.app.after_replace)
+        self.app.op.run(tr("Sostituzione"), lambda pr: ciclo.sostituisci(an, pr), self.app.after_replace)
 
     def start(self):
         src, dst = Path(self.src.get().strip()), Path(self.dst.get().strip())
         if not self.src.get().strip() or not src.is_dir():
-            messagebox.showerror("Cartella di origine", "Scegli una cartella di origine esistente.")
+            messagebox.showerror(tr("Cartella di origine"), tr("Scegli una cartella di origine esistente."))
             return
         if not self.dst.get().strip():
-            messagebox.showerror("Cartella di destinazione", "Scegli la cartella di destinazione.")
+            messagebox.showerror(tr("Cartella di destinazione"), tr("Scegli la cartella di destinazione."))
             return
         s, d = src.resolve(), dst.resolve()
         if s == d or s in d.parents:
-            messagebox.showerror("Cartelle", "La destinazione non può essere la stessa cartella dell'origine o stare al suo interno.")
+            messagebox.showerror(tr("Cartelle"), tr("La destinazione non può essere la stessa cartella dell'origine o stare al suo interno."))
             return
         try:
             target, minsav = float(self.target.get().replace(",", ".")), float(self.minsav.get().replace(",", ".")) / 100
         except ValueError:
-            messagebox.showerror("Opzioni", "Qualità e risparmio minimo devono essere numeri.")
+            messagebox.showerror(tr("Opzioni"), tr("Qualità e risparmio minimo devono essere numeri."))
             return
         self.save_settings()
         args = ["convert.py", "--src", str(s), "--dst", str(d), "--target", str(target), "--min-saving", str(minsav),
-                "--efficient", {"Remux in MKV": "remux", "Copia così com'è": "copy", "Salta": "skip"}[self.efficient.get()],
+                "--efficient", key_of(EFFICIENT_CHOICES, self.efficient.get()),
                 "--content", self.content_mode(), "--parallel", self.parallel.get()]
         if self.qsv.get():
             args.append("--qsv")
@@ -764,7 +1041,7 @@ class ConvertTab(ttk.Frame):
         start_job(self.NAME, args)
 
     def kill(self):
-        if job_pid(self.NAME) and messagebox.askyesno("Interrompi", "Interrompo subito la conversione? I file in corso verranno rifatti al prossimo avvio."):
+        if job_pid(self.NAME) and messagebox.askyesno(tr("Interrompi"), tr("Interrompo subito la conversione? I file in corso verranno rifatti al prossimo avvio.")):
             kill_job(self.NAME)
 
     # ---------------------------------------------------------- refresh
@@ -780,26 +1057,28 @@ class ConvertTab(ttk.Frame):
         n_enc = sum(1 for f in files if f.get("category") == "da ricodificare")
 
         s = []
-        s.append(("done", f"{len(files)} file, {n_enc} da ricodificare") if a_ok else ("todo", "legge i video e stima il risparmio"))
+        s.append(("done", tr("{n} file, {k} da ricodificare", n=len(files), k=n_enc)) if a_ok
+                 else ("todo", tr("legge i video e stima il risparmio")))
         if running and conv_rel:
-            s.append(("running", f"in corso · {st.get('done_count', 0)} di {st.get('total', 0)}"))
+            s.append(("running", tr("in corso · {d} di {t}", d=st.get("done_count", 0), t=st.get("total", 0))))
         elif conv_done:
             err = sum(1 for f in st.get("files", []) if f.get("state") == "errore")
-            s.append(("error", f"{err} errori") if err else ("done", "completata" if st.get("state") == "completato" else "fermata"))
+            s.append(("error", tr("{n} errori", n=err)) if err
+                     else ("done", tr("completata") if st.get("state") == "completato" else tr("fermata")))
         else:
-            s.append(("todo", "da A a B, gli originali restano"))
+            s.append(("todo", tr("da A a B, gli originali restano")))
         if ver:
             e = an.get("verify_errors", 0)
-            s.append(("error", f"{e} errori") if e else ("done", f"{an.get('verify_ok_count', 0)} file ok"))
+            s.append(("error", tr("{n} errori", n=e)) if e else ("done", tr("{n} file ok", n=an.get("verify_ok_count", 0))))
         else:
-            s.append(("todo", "durata e leggibilità di ogni file"))
+            s.append(("todo", tr("durata e leggibilità di ogni file")))
         todo = ciclo_da_sostituire(an) if ver else []
         if a_ok and an.get("replaced_at"):
-            s.append(("done", f"{an.get('replaced_count', 0)} file sostituiti"))
+            s.append(("done", tr("{n} file sostituiti", n=an.get("replaced_count", 0))))
         elif ver and an.get("verify_ok") and todo:
-            s.append(("todo", f"{len(todo)} file pronti · originali nel Cestino"))
+            s.append(("todo", tr("{n} file pronti · originali nel Cestino", n=len(todo))))
         else:
-            s.append(("todo", "dopo una verifica senza errori"))
+            s.append(("todo", tr("dopo una verifica senza errori")))
 
         if running or busy:
             nxt = None
@@ -815,7 +1094,7 @@ class ConvertTab(ttk.Frame):
             nxt = 0
         return s, nxt, bool(ver and an.get("verify_ok") and todo)
 
-    def refresh(self, force_table=False):
+    def refresh(self):
         st = read_json(STATE / f"{self.NAME}_status.json")
         running = job_pid(self.NAME) is not None
         stopping = (STATE / f"{self.NAME}.stop").exists() and running
@@ -824,6 +1103,7 @@ class ConvertTab(ttk.Frame):
             self.src.set(st["src"])
             self.dst.set(st.get("dst", ""))
         an = read_json(STATE / "analisi.json")
+        src, dst = self.src.get().strip(), self.dst.get().strip()
 
         steps, nxt, can_replace = self._steps_state(st, an, running, busy)
         for k, (state, text) in enumerate(steps):
@@ -831,13 +1111,14 @@ class ConvertTab(ttk.Frame):
                 state = "current"
             self.steps.set(k, state, text)
         self.next_step = nxt
-        labels = {0: "Analizza origine", 1: "Avvia conversione", 2: "Verifica destinazione"}
+        labels = {0: tr("Analizza origine"), 1: tr("Avvia conversione"), 2: tr("Verifica destinazione")}
         if nxt in labels:
             self.b_main.configure(text=labels[nxt], state="normal")
             if nxt == 0 and steps[0][0] == "done":
-                self.b_main["text"] = "Analizza di nuovo"
+                self.b_main["text"] = tr("Analizza di nuovo")
         else:
-            self.b_main.configure(text="Conversione in corso…" if running else ("Sostituzione pronta" if nxt == 3 else self.app.op.text or "Attendi…"),
+            self.b_main.configure(text=tr("Conversione in corso…") if running else
+                                  (tr("Sostituzione pronta") if nxt == 3 else self.app.op.text or tr("Attendi…")),
                                   state="disabled")
         self.b_replace["state"] = "normal" if can_replace and not running and not busy else "disabled"
         if running != self._stop_shown:
@@ -850,40 +1131,65 @@ class ConvertTab(ttk.Frame):
             self._stop_shown = running
         self.b_stop["state"] = "disabled" if stopping else "normal"
 
+        # quali dati valgono per la cartella scelta: analisi dell'origine e conversione successiva
+        a_ok = bool(an) and same_path(an.get("src"), src)
+        use_conv = bool(st) and same_path(st.get("src"), src) and (
+            running or not a_ok or (st.get("started") or 0) >= (an.get("scanned_at") or 0) - 5)
+        a_files = {x["rel"]: x for x in an.get("files", [])} if a_ok else {}
+        c_files = {f["name"]: f for f in st.get("files", [])} if use_conv else {}
+        verified = a_ok and an.get("verified_at") and same_path(an.get("dst"), dst)
+
+        # riga di stato
         if busy:
             self.state_lbl["text"] = self.app.op.text
-        elif not st:
-            self.state_lbl["text"] = "Scegli le cartelle e premi «Analizza origine»."
-        else:
+        elif use_conv:
             state = st.get("state", "")
             if state == "in corso" and not running:
                 state = "interrotto"
-            if stopping:
-                state = "in chiusura (finisce i file in corso)"
-            self.state_lbl["text"] = f"Conversione: {state}" + (f" · {st['message']}" if st.get("message") else "")
+            state = tr("in chiusura (finisce i file in corso)") if stopping else tx(state)
+            self.state_lbl["text"] = tr("Conversione: {s}", s=state) + (f" · {tx(st['message'])}" if st.get("message") else "")
+        elif a_ok:
+            af = an.get("files", [])
+            txt = tr("Analisi del {d}: {n} video · {s} · risparmio stimato {e}",
+                     d=time.strftime("%d/%m/%Y %H:%M", time.localtime(an["scanned_at"])), n=len(af),
+                     s=size(sum(x["size"] for x in af)), e=size(sum(x.get("est_saving") or 0 for x in af)))
+            if an.get("replaced_at"):
+                txt += " · " + tr("sostituiti {n} file", n=an.get("replaced_count", 0))
+            self.state_lbl["text"] = txt
+        else:
+            self.state_lbl["text"] = tr("Scegli le cartelle e premi «Analizza origine».")
 
-        files = st.get("files", [])
+        # barra generale e riquadri
+        files = st.get("files", []) if use_conv else []
         curs = (st.get("currents") or ([st["current"]] if st.get("current") else [])) if running else []
-        tb = st.get("total_bytes") or 0
+        tb = (st.get("total_bytes") or 0) if use_conv else 0
         sizes = {f["name"]: f["size"] for f in files}
         done_b = (st.get("done_bytes") or 0) + sum(c.get("frac", 0) * sizes.get(c.get("name"), 0) for c in curs)
         self.overall.set(self.app.op.frac if busy else (done_b / tb if tb else 0), None if (busy or tb) else "")
-        saved = st.get("saved_bytes") or 0
-        done_size = sum(f["size"] for f in files if f.get("out_size"))
-        if running:
-            # la stima e' affidabile solo dopo qualche file: all'inizio la ricerca della qualita' la falsa
-            t = f"resta {dur(st.get('eta'))}" if st.get("eta") and tb and done_b / tb >= 0.15 else "stima in corso…"
-        elif st.get("finished") and st.get("started"):
-            t = dur(st["finished"] - st["started"])
+        if use_conv:
+            saved = st.get("saved_bytes") or 0
+            done_size = sum(f["size"] for f in files if f.get("out_size"))
+            if running:
+                # la stima e' affidabile solo dopo qualche file: all'inizio la ricerca della qualita' la falsa
+                t = tr("resta {t}", t=dur(st.get("eta"))) if st.get("eta") and tb and done_b / tb >= 0.15 else tr("stima in corso…")
+            elif st.get("finished") and st.get("started"):
+                t = dur(st["finished"] - st["started"])
+            else:
+                t = "–"
+            self.tiles.set(files=f"{st.get('done_count', 0)} / {st.get('total', 0)}", orig=size(tb) if tb else "–",
+                           saved=size(saved) + (f"  ({pct(done_size - saved, done_size)})" if done_size and abs(saved) >= 2**19 else ""), time=t,
+                           err=str(sum(1 for f in files if f.get("state") == "errore")))
+        elif a_ok:
+            af = an.get("files", [])
+            est = sum(x.get("est_saving") or 0 for x in af)
+            self.tiles.set(files=str(len(af)), orig=size(sum(x["size"] for x in af)) or "–",
+                           saved=tr("≈ {s} (stima)", s=size(est)) if est else "–", time="–",
+                           err=str(sum(1 for x in af if x.get("category") == "errore lettura")))
         else:
-            t = "–"
-        self.tiles.set(files=f"{st.get('done_count', 0)} / {st.get('total', 0)}" if st else "–",
-                       orig=size(tb) if tb else "–",
-                       saved=(size(saved) + (f"  ({saved / done_size:.0%})" if done_size else "")) if st else "–",
-                       time=t, err=str(sum(1 for f in files if f.get("state") == "errore")) if st else "–")
+            self.tiles.set(files="–", orig="–", saved="–", time="–", err="–")
 
         # code di lavoro affiancate in colonna, una per lavoratore (posizione stabile)
-        names = st.get("workers") or [f"Coda {k + 1}" for k in range(st.get("parallel") or 1)]
+        names = st.get("workers") or [tr("Coda {n}", n=k + 1) for k in range(st.get("parallel") or 1)]
         n = len(names) if running else 0
         if n != self._shown_workers:
             for k, w in enumerate(self.workers):
@@ -900,101 +1206,57 @@ class ConvertTab(ttk.Frame):
         for k in range(n):
             self.workers[k].set(f"{names[k]}", by_slot.get(k))
 
+        # tabella: una riga per file, con analisi, esito della conversione e verifica
         counts = {key: 0 for key, _ in FILTERS}
         counts["attesa"] = 0
         rows = []
         flt = self.filter.get()
-        for i, f in enumerate(files, 1):
-            g = gruppo(f)
+        order = list(a_files) + [nm for nm in c_files if nm not in a_files]
+        for i, nm in enumerate(order, 1):
+            a, c = a_files.get(nm), c_files.get(nm)
+            g = gruppo(c) if c else "attesa"
+            if g == "attesa" and a:
+                g = CATEGORY_GROUP.get(a.get("category"), "altri")
+            chk = a.get("out_check", "") if a and verified else ""
+            if chk.startswith("errore"):
+                g = "err"
             counts[g] += 1
             counts["tutti"] += 1
             if flt != "tutti" and g != flt:
                 continue
-            enc = f"{f['encoder']} q{f['q']}" if f.get("encoder") and f.get("q") is not None else ""
-            rows.append((str(i), (i, f["name"], esito(f), enc, size(f["size"]), size(f.get("out_size")),
-                                  pct(f.get("out_size"), f.get("size")), f.get("detail", "")),
-                         "errore" if g == "err" else f["state"] if f["state"] in ("in corso", "in attesa", "già presente") else
-                         ("grigio" if g in ("remux", "altri") else "completato")))
+            enc = f"{c['encoder']} q{c['q']}" if c and c.get("encoder") and c.get("q") is not None else ""
+            orig = (c or a or {}).get("size")
+            new = (c or {}).get("out_size") or (a or {}).get("out_size") if (c or chk) else None
+            if c and c.get("detail"):
+                note = tx(c["detail"])
+            elif a:
+                note = f"{a['codec']} {a['res']} · {a['kbps']} kbps" if a.get("codec") else (a.get("error") or "")[:120]
+            else:
+                note = ""
+            est = a.get("est_saving") if a else 0
+            vals = (i, nm, tx(a.get("category", "")) if a else "", size(est) if est else "", esito(c) if c else "",
+                    enc, size(orig), size(new), pct(new, orig), check_text(chk), note)
+            if g == "err":
+                tag = "errore"
+            elif c and c.get("state") in ("in corso", "in attesa", "già presente"):
+                tag = c["state"]
+            elif g in ("remux", "altri"):
+                tag = "grigio"
+            else:
+                tag = "completato" if c else "neutro"
+            rows.append((nm, vals, tag))
         for key, (b, label) in self.chips.items():
             txt = f"{label}  {counts[key]}"
             if b["text"] != txt:
                 b["text"] = txt
         self.table.update_rows(rows)
-        if running and flt == "tutti":
+        if running and flt == "tutti" and not self.table.sort_col:
             self.table.see_tag("in corso")
 
 
 def ciclo_da_sostituire(an):
     import ciclo
     return ciclo.da_sostituire(an)
-
-
-# ----------------------------------------------------------- scheda analisi
-class AnalysisTab(ttk.Frame):
-    def __init__(self, master, app):
-        super().__init__(master, padding=(14, 12))
-        self.app = app
-        self.head = ttk.Label(self, text="", style="Section.TLabel")
-        self.head.pack(anchor="w")
-        self.sub = ttk.Label(self, text="", style="Muted.TLabel")
-        self.sub.pack(anchor="w", pady=(2, 8))
-        self.bar = TextBar(self)
-        cols = ("#", "File", "Video", "Dimensione", "Analisi", "Risparmio stimato", "Verifica / esito", "Nuovo", "Risparmio")
-        self.table = FileTable(self, cols, (44, 320, 160, 95, 130, 135, 200, 90, 90),
-                               {c: "e" for c in ("#", "Dimensione", "Risparmio stimato", "Nuovo", "Risparmio")}, height=20)
-        self.table.pack(fill="both", expand=True)
-        self._mtime = None
-
-    def refresh(self):
-        if self.app.op.busy:
-            if not self.bar.winfo_ismapped():
-                self.bar.pack(fill="x", before=self.table, pady=(0, 6))
-            self.bar.set(self.app.op.frac)
-            self.sub["text"] = self.app.op.text
-        elif self.bar.winfo_ismapped():
-            self.bar.pack_forget()
-        f = STATE / "analisi.json"
-        mt = f.stat().st_mtime if f.exists() else None
-        if mt == self._mtime and not self.app.op.busy:
-            return
-        self._mtime = mt
-        an = read_json(f)
-        if not an:
-            self.head["text"] = "Nessuna analisi: scegli la cartella di origine e premi \"Analizza\"."
-            return
-        files = an.get("files", [])
-        cats = {}
-        for x in files:
-            cats[x["category"]] = cats.get(x["category"], 0) + 1
-        est = sum(x.get("est_saving") or 0 for x in files)
-        self.head["text"] = (f"{an['src']} · {len(files)} video · {size(sum(x['size'] for x in files))} · "
-                             f"risparmio stimato {size(est)}")
-        parts = [f"letta il {time.strftime('%d/%m/%Y %H:%M', time.localtime(an['scanned_at']))}",
-                 " · ".join(f"{k}: {v}" for k, v in sorted(cats.items()))]
-        if an.get("verified_at"):
-            parts.append(f"verifica di {an['dst']}: {an.get('verify_ok_count', 0)} ok, {an.get('verify_errors', 0)} errori")
-        if an.get("replaced_at"):
-            parts.append(f"sostituiti {an.get('replaced_count', 0)} file, errori {an.get('replace_errors', 0)}")
-        if not self.app.op.busy:
-            self.sub["text"] = " | ".join(parts)
-        rows = []
-        for i, x in enumerate(files, 1):
-            chk = x.get("out_check", "")
-            if chk.startswith("errore") or x["category"] == "errore lettura":
-                tag = "errore"
-            elif chk in ("ok", "sostituito"):
-                tag = "ok"
-            elif x["category"] == "da ricodificare":
-                tag = "ricodificare"
-            elif x["category"] in ("già a posto", "già ottimizzato"):
-                tag = "grigio"
-            else:
-                tag = "neutro"
-            video = f"{x['codec']} {x['res']} · {x['kbps']} kbps" if x.get("codec") else (x.get("error") or "")[:60]
-            est_s = size(x["est_saving"]) if x.get("est_saving") else ""
-            rows.append((str(i), (i, x["rel"], video, size(x["size"]), x["category"], est_s, chk,
-                                  size(x.get("out_size")), pct(x.get("out_size"), x["size"])), tag))
-        self.table.update_rows(rows)
 
 
 # ----------------------------------------------------------- scheda archivio
@@ -1007,7 +1269,7 @@ class PathDialog(tk.Toplevel):
 
     def __init__(self, master, names, lib=None):
         super().__init__(master, background=C["bg"])
-        self.title("Percorso dell'archivio")
+        self.title(tr("Percorso dell'archivio"))
         dark_titlebar(self, C["bg"] == THEMES["dark"]["bg"])
         self.transient(master)
         self.resizable(False, False)
@@ -1017,21 +1279,21 @@ class PathDialog(tk.Toplevel):
         f.pack(fill="both")
         self.name = tk.StringVar(value=lib.get("name", ""))
         self.path = tk.StringVar(value=lib.get("path", ""))
-        self.content = tk.StringVar(value=CONTENT_LABEL.get(lib.get("content", "live")))
-        ttk.Label(f, text="Nome della libreria:").grid(row=0, column=0, sticky="w", pady=3)
+        self.content = tk.StringVar(value=tr(CONTENT_LABEL.get(lib.get("content", "live"), "Live action")))
+        ttk.Label(f, text=tr("Nome della libreria:")).grid(row=0, column=0, sticky="w", pady=3)
         ttk.Combobox(f, textvariable=self.name, values=names, width=40).grid(row=0, column=1, columnspan=2, sticky="we", padx=6)
-        ttk.Label(f, text="Cartella:").grid(row=1, column=0, sticky="w", pady=3)
+        ttk.Label(f, text=tr("Cartella:")).grid(row=1, column=0, sticky="w", pady=3)
         ttk.Entry(f, textvariable=self.path, width=60).grid(row=1, column=1, sticky="we", padx=6)
-        ttk.Button(f, text="Sfoglia…", command=self.browse).grid(row=1, column=2)
-        ttk.Label(f, text="Contenuto:").grid(row=2, column=0, sticky="w", pady=3)
-        ttk.Combobox(f, textvariable=self.content, state="readonly", values=list(CONTENT_LABEL.values()),
+        ttk.Button(f, text=tr("Sfoglia…"), command=self.browse).grid(row=1, column=2)
+        ttk.Label(f, text=tr("Contenuto:")).grid(row=2, column=0, sticky="w", pady=3)
+        ttk.Combobox(f, textvariable=self.content, state="readonly", values=[tr(v) for v in CONTENT_LABEL.values()],
                      width=18).grid(row=2, column=1, sticky="w", padx=6)
-        ttk.Label(f, text="Il contenuto decide le stime: l'animazione si comprime molto di più.",
+        ttk.Label(f, text=tr("Il contenuto decide le stime: l'animazione si comprime molto di più."),
                   style="Muted.TLabel").grid(row=3, column=0, columnspan=3, sticky="w", pady=(2, 8))
         b = ttk.Frame(f)
         b.grid(row=4, column=0, columnspan=3, sticky="e")
-        ttk.Button(b, text="OK", command=self.ok).pack(side="left", padx=4)
-        ttk.Button(b, text="Annulla", command=self.destroy).pack(side="left")
+        ttk.Button(b, text=tr("OK"), command=self.ok).pack(side="left", padx=4)
+        ttk.Button(b, text=tr("Annulla"), command=self.destroy).pack(side="left")
         self.grab_set()
 
     def browse(self):
@@ -1041,9 +1303,9 @@ class PathDialog(tk.Toplevel):
 
     def ok(self):
         if not self.name.get().strip() or not self.path.get().strip():
-            messagebox.showerror("Percorso", "Servono nome e cartella.", parent=self)
+            messagebox.showerror(tr("Percorso"), tr("Servono nome e cartella."), parent=self)
             return
-        content = {v: k for k, v in CONTENT_LABEL.items()}[self.content.get()]
+        content = {tr(v): k for k, v in CONTENT_LABEL.items()}[self.content.get()]
         self.result = {"name": self.name.get().strip(), "path": os.path.normpath(self.path.get().strip()), "content": content}
         self.destroy()
 
@@ -1058,32 +1320,32 @@ class ArchiveTab(ttk.Frame):
         self.info = {}           # percorso -> (raggiungibile, n file, byte), calcolato in background
         self._info_busy = False
         self._info_at = 0
-        ttk.Label(self, text="Percorsi dell'archivio", style="Section.TLabel").pack(anchor="w")
-        ttk.Label(self, text="Percorsi letti dalla scansione. Ogni modifica ai percorsi, o la sostituzione di file convertiti "
-                             "dentro l'archivio, aggiorna da sola scansione, report HTML e lista SD.",
+        ttk.Label(self, text=tr("Percorsi dell'archivio"), style="Section.TLabel").pack(anchor="w")
+        ttk.Label(self, text=tr("Percorsi letti dalla scansione. Ogni modifica ai percorsi, o la sostituzione di file convertiti "
+                                "dentro l'archivio, aggiorna da sola scansione, report HTML e lista SD."),
                   style="Muted.TLabel").pack(anchor="w", pady=(2, 8))
         box = ttk.Frame(self)
         box.pack(fill="x")
         cols = ("Libreria", "Percorso", "Contenuto", "Stato", "File in inventario", "Dimensione")
         self.paths = ttk.Treeview(box, columns=cols, show="headings", height=6, selectmode="browse")
-        for c, w in zip(cols, (150, 420, 100, 130, 120, 100)):
-            self.paths.heading(c, text=c)
+        for c, w in zip(cols, (150, 420, 100, 130, 130, 100)):
+            self.paths.heading(c, text=tr(c))
             self.paths.column(c, width=w, stretch=c == "Percorso", anchor="e" if c in cols[4:] else "w")
         self.paths.pack(side="left", fill="both", expand=True)
         self.paths.bind("<Double-1>", lambda e: self.edit_path())
         pb = ttk.Frame(box)
         pb.pack(side="left", fill="y", padx=(8, 0))
-        ttk.Button(pb, text="Aggiungi percorso…", command=self.add_path).pack(fill="x")
-        ttk.Button(pb, text="Modifica…", command=self.edit_path).pack(fill="x", pady=4)
-        ttk.Button(pb, text="Rimuovi", command=self.remove_path).pack(fill="x")
+        ttk.Button(pb, text=tr("Aggiungi percorso…"), command=self.add_path).pack(fill="x")
+        ttk.Button(pb, text=tr("Modifica…"), command=self.edit_path).pack(fill="x", pady=4)
+        ttk.Button(pb, text=tr("Rimuovi"), command=self.remove_path).pack(fill="x")
 
         bar = ttk.Frame(self)
         bar.pack(fill="x", pady=(8, 0))
-        self.b_scan = ttk.Button(bar, text="↻ Aggiorna scansione e report", command=lambda: self.request_update("richiesto"))
+        self.b_scan = ttk.Button(bar, text=tr("↻ Aggiorna scansione e report"), command=lambda: self.request_update(tr("richiesto")))
         self.b_scan.pack(side="left")
-        ttk.Button(bar, text="Apri report archivio", command=lambda: os.startfile(ROOT / "report.html")).pack(side="left", padx=6)
-        ttk.Button(bar, text="Apri lista SD (Excel)", command=lambda: os.startfile(ROOT / "data" / "lista_SD.xlsx")).pack(side="left")
-        ttk.Button(bar, text="Apri cartella del progetto", command=lambda: os.startfile(ROOT)).pack(side="right")
+        ttk.Button(bar, text=tr("Apri report archivio"), command=lambda: os.startfile(ROOT / "report.html")).pack(side="left", padx=6)
+        ttk.Button(bar, text=tr("Apri lista SD (Excel)"), command=lambda: os.startfile(ROOT / "data" / "lista_SD.xlsx")).pack(side="left")
+        ttk.Button(bar, text=tr("Apri cartella del progetto"), command=lambda: os.startfile(ROOT)).pack(side="right")
         self.report_lbl = ttk.Label(self, text="", style="Muted.TLabel")
         self.report_lbl.pack(anchor="w", pady=(6, 0))
         self.log = tk.Text(self, height=14, font=("Consolas", 9), state="disabled", background=C["card"],
@@ -1111,26 +1373,26 @@ class ArchiveTab(ttk.Frame):
                 continue
             q = Path(lib["path"])
             if same_path(p, q):
-                return "Questo percorso è già nell'archivio."
+                return tr("Questo percorso è già nell'archivio.")
             try:
                 if q.resolve() in p.resolve().parents or p.resolve() in q.resolve().parents:
-                    return f"Si sovrappone a «{lib['path']}»: i file verrebbero contati due volte."
+                    return tr("Si sovrappone a «{p}»: i file verrebbero contati due volte.", p=lib["path"])
             except OSError:
                 pass
-        if not p.is_dir() and not messagebox.askyesno("Percorso", f"{p} ora non è raggiungibile. Lo aggiungo comunque?"):
+        if not p.is_dir() and not messagebox.askyesno(tr("Percorso"), tr("{p} ora non è raggiungibile. Lo aggiungo comunque?", p=p)):
             return ""
         return None
 
     def add_path(self):
         libs = self.load_cfg()["libraries"]
-        d = PathDialog(self, sorted({l["name"] for l in libs}))
+        d = PathDialog(self, sorted({lib["name"] for lib in libs}))
         self.wait_window(d)
         if d.result:
             err = self.check_path(d.result, libs)
             if err:
-                messagebox.showerror("Percorso", err)
+                messagebox.showerror(tr("Percorso"), err)
             elif err is None:
-                self.save_libs(libs + [d.result], f"aggiunto {d.result['path']}")
+                self.save_libs(libs + [d.result], tr("aggiunto {p}", p=d.result["path"]))
 
     def selected(self):
         sel = self.paths.selection()
@@ -1141,25 +1403,25 @@ class ArchiveTab(ttk.Frame):
         if k is None:
             return
         libs = self.load_cfg()["libraries"]
-        d = PathDialog(self, sorted({l["name"] for l in libs}), libs[k])
+        d = PathDialog(self, sorted({lib["name"] for lib in libs}), libs[k])
         self.wait_window(d)
         if d.result and d.result != libs[k]:
             err = self.check_path(d.result, libs, skip=k)
             if err:
-                messagebox.showerror("Percorso", err)
+                messagebox.showerror(tr("Percorso"), err)
             elif err is None:
                 libs[k] = d.result
-                self.save_libs(libs, f"modificato {d.result['path']}")
+                self.save_libs(libs, tr("modificato {p}", p=d.result["path"]))
 
     def remove_path(self):
         k = self.selected()
         if k is None:
             return
         libs = self.load_cfg()["libraries"]
-        if messagebox.askyesno("Rimuovi percorso", f"Tolgo dall'archivio\n{libs[k]['path']}?\n\nI file non vengono toccati: "
-                                                   "escono solo dall'inventario, dal report e dalla lista SD."):
+        if messagebox.askyesno(tr("Rimuovi percorso"), tr("Tolgo dall'archivio\n{p}?\n\nI file non vengono toccati: escono solo "
+                                                          "dall'inventario, dal report e dalla lista SD.", p=libs[k]["path"])):
             removed = libs.pop(k)
-            self.save_libs(libs, f"rimosso {removed['path']}")
+            self.save_libs(libs, tr("rimosso {p}", p=removed["path"]))
 
     # --- aggiornamento
     def request_update(self, reason):
@@ -1212,9 +1474,9 @@ class ArchiveTab(ttk.Frame):
         want = []
         for k, lib in enumerate(libs):
             ok, n, b = self.info.get(lib["path"], (None, None, None))
-            stato = "verifica…" if ok is None else ("raggiungibile" if ok else "non raggiungibile")
-            want.append((str(k), (lib["name"], lib["path"], CONTENT_LABEL.get(lib.get("content"), lib.get("content")),
-                                  stato, "" if n is None else f"{n:,}".replace(",", "."), size(b) if b else "")))
+            stato = tr("verifica…") if ok is None else (tr("raggiungibile") if ok else tr("non raggiungibile"))
+            want.append((str(k), (lib["name"], lib["path"], tr(CONTENT_LABEL.get(lib.get("content"), lib.get("content") or "")),
+                                  stato, "" if n is None else i18n.thousands(n), size(b) if b else "")))
         have = self.paths.get_children()
         if list(have) != [w[0] for w in want]:
             self.paths.delete(*have)
@@ -1229,19 +1491,19 @@ class ArchiveTab(ttk.Frame):
 
         rep = ROOT / "report.html"
         st = read_json(STATE / "archivio_status.json")
-        txt = f"Report HTML aggiornato il {time.strftime('%d/%m/%Y %H:%M', time.localtime(rep.stat().st_mtime))}" \
-            if rep.exists() else "Report HTML non ancora creato"
+        txt = tr("Report HTML aggiornato il {d}", d=time.strftime("%d/%m/%Y %H:%M", time.localtime(rep.stat().st_mtime))) \
+            if rep.exists() else tr("Report HTML non ancora creato")
         if running:
-            txt += f" · aggiornamento in corso ({st.get('reason', '')})"
-        elif CONFIG.stat().st_mtime > (rep.stat().st_mtime if rep.exists() else 0):
-            txt += " · i percorsi sono cambiati dopo l'ultimo report"
+            txt += tr(" · aggiornamento in corso ({r})", r=st.get("reason", ""))
+        elif CONFIG.exists() and CONFIG.stat().st_mtime > (rep.stat().st_mtime if rep.exists() else 0):
+            txt += tr(" · i percorsi sono cambiati dopo l'ultimo report")
         if self.pending:
-            txt += f" · in coda un nuovo aggiornamento ({self.pending})"
+            txt += tr(" · in coda un nuovo aggiornamento ({r})", r=self.pending)
         self.report_lbl["text"] = txt
         text = tail(STATE / "archivio.out", 25)
         self.log.configure(state="normal")
         self.log.delete("1.0", "end")
-        self.log.insert("end", text or "Nessun aggiornamento eseguito da questa finestra.")
+        self.log.insert("end", text or tr("Nessun aggiornamento eseguito da questa finestra."))
         self.log.configure(state="disabled")
 
 
@@ -1255,9 +1517,10 @@ class LogTab(ttk.Frame):
         top.pack(fill="x")
         self.sub = ttk.Label(top, text="", style="Muted.TLabel")
         self.sub.pack(side="left", anchor="w")
-        ttk.Button(top, text="Apri in Excel", command=self.open_file).pack(side="right")
-        self.tile_row = Tiles(self, (("conv", "File convertiti"), ("saved", "Spazio risparmiato"),
-                                     ("freed", "Liberato nell'archivio"), ("time", "Tempo di conversione"), ("err", "Errori")))
+        ttk.Button(top, text=tr("Apri in Excel"), command=self.open_file).pack(side="right")
+        self.tile_row = Tiles(self, (("conv", tr("File convertiti")), ("saved", tr("Spazio risparmiato")),
+                                     ("freed", tr("Liberato nell'archivio")), ("time", tr("Tempo di conversione")),
+                                     ("err", tr("Errori"))))
         self.tile_row.pack(fill="x", pady=(8, 10))
         self.tiles = self.tile_row.vals
         cols = ("Data e ora", "File", "Operazione", "Esito", "Encoder", "Originale", "Nuovo", "Risparmio", "Tempo")
@@ -1270,7 +1533,7 @@ class LogTab(ttk.Frame):
         if self.reg.FILE.exists():
             os.startfile(self.reg.FILE)
         else:
-            messagebox.showinfo("Registro", "Il registro si crea con la prima conversione.")
+            messagebox.showinfo(tr("Registro"), tr("Il registro si crea con la prima conversione."))
 
     def refresh(self):
         f = self.reg.FILE
@@ -1286,21 +1549,22 @@ class LogTab(ttk.Frame):
         freed = sum(num(r["Risparmiato (MB)"]) for r in repl) * 2**20
         secs = sum(num(r["Tempo impiegato (s)"]) for r in rows if r["Operazione"] != "sostituzione nell'archivio")
         orig = sum(num(r["Originale (MB)"]) for r in conv) * 2**20
-        self.tiles["conv"]["text"] = f"{len(conv):,}".replace(",", ".")
+        self.tiles["conv"]["text"] = i18n.thousands(len(conv))
         self.tiles["saved"]["text"] = f"{size(saved)}" + (f" ({saved / orig:.0%})" if orig else "")
         self.tiles["freed"]["text"] = size(freed) or "0 MB"
         self.tiles["time"]["text"] = dur(secs) if secs else "–"
         self.tiles["err"]["text"] = str(sum(1 for r in rows if r["Esito"] == "errore"))
         first = rows[0]["Data e ora"][:10] if rows else ""
-        self.sub["text"] = (f"{f.name} · {len(rows)} righe dal {first}. Il tempo è quello di lavoro di ogni file: "
-                            "con più code in parallelo la durata reale è minore.") if rows else \
-            "Nessuna conversione registrata: il registro si crea con la prima conversione."
+        self.sub["text"] = tr("{f} · {n} righe dal {d}. Il tempo è quello di lavoro di ogni file: con più code in parallelo "
+                              "la durata reale è minore.", f=f.name, n=len(rows), d=first) if rows else \
+            tr("Nessuna conversione registrata: il registro si crea con la prima conversione.")
         out = []
         for i, r in enumerate(reversed(rows)):
             o, n = num(r["Originale (MB)"]) * 2**20, num(r["Nuovo (MB)"]) * 2**20
             tag = "errore" if r["Esito"] == "errore" else ("ok" if r["Operazione"] == "sostituzione nell'archivio" else "neutro")
-            out.append((str(i), (r["Data e ora"], Path(r["File di origine"]).name, r["Operazione"], r["Esito"], r["Encoder"],
-                                 size(o) if o else "", size(n) if n else "", pct(n, o), dur(num(r["Tempo impiegato (s)"]))), tag))
+            out.append((str(i), (r["Data e ora"], Path(r["File di origine"]).name, tx(r["Operazione"]), tx(r["Esito"]),
+                                 r["Encoder"], size(o) if o else "", size(n) if n else "", pct(n, o),
+                                 dur(num(r["Tempo impiegato (s)"]))), tag))
         self.table.update_rows(out)
 
 
@@ -1360,7 +1624,7 @@ class SysMonitor:
                         self.gpu = {"util": num(p[0]), "enc": num(p[1]), "dec": num(p[2]), "mem": num(p[3]),
                                     "mem_tot": num(p[4]), "temp": num(p[5]), "power": num(p[6]), "name": p[7]}
             except OSError:
-                self.gpu = {"error": "nvidia-smi non disponibile"}
+                self.gpu = {"error": tr("nvidia-smi non disponibile")}
                 return
             time.sleep(5)  # nvidia-smi terminato: si riavvia
 
@@ -1401,51 +1665,133 @@ class ResourceBar(ttk.Frame):
         elif g:
             mem = f"VRAM {g['mem'] / 1024:.1f}/{g['mem_tot'] / 1024:.0f} GB" if g.get("mem") and g.get("mem_tot") else ""
             parts = [mem, f"{g['temp']:.0f} °C" if g.get("temp") else "", f"{g['power']:.0f} W" if g.get("power") else ""]
-            self.extra["text"] = " · ".join(p for p in parts if p).replace(".", ",")
+            self.extra["text"] = i18n.num_sep(" · ".join(p for p in parts if p))
+
+
+# ------------------------------------------------------------------ bandiere
+def flag_image(kind, h):
+    """Bandiera disegnata pixel per pixel (nessun file esterno), con bordo sottile per i bianchi su fondo chiaro."""
+    if kind == "it":
+        w = round(h * 1.5)
+        cols = ["#009246"] * (w // 3) + ["#ffffff"] * (w - 2 * (w // 3)) + ["#ce2b37"] * (w // 3)
+        rows = [cols[:] for _ in range(h)]
+    else:  # Union Jack in unita' 60x30, sovracampionata 4x4
+        w = h * 2
+        blue, red, white = (1, 33, 105), (200, 16, 46), (255, 255, 255)
+        r5 = 5 ** 0.5
+
+        def at(x, y):
+            d1 = (x - 2 * y) / r5          # diagonale alto-sinistra -> basso-destra
+            d2 = (x + 2 * y - 60) / r5     # diagonale basso-sinistra -> alto-destra
+            c = blue
+            if abs(d1) < 3 or abs(d2) < 3:
+                c = white
+            left = x < 30  # rosso spostato in senso antiorario (controcambiato)
+            if (left and -2 < d1 < 0) or (not left and 0 < d1 < 2) or (left and 0 < d2 < 2) or (not left and -2 < d2 < 0):
+                c = red
+            if abs(x - 30) < 5 or abs(y - 15) < 5:
+                c = white
+            if abs(x - 30) < 3 or abs(y - 15) < 3:
+                c = red
+            return c
+        rows = []
+        for py in range(h):
+            row = []
+            for px in range(w):
+                acc = [0, 0, 0]
+                for sy in range(4):
+                    for sx in range(4):
+                        c = at((px + (sx + .5) / 4) * 60 / w, (py + (sy + .5) / 4) * 30 / h)
+                        acc = [a + b for a, b in zip(acc, c)]
+                row.append("#%02x%02x%02x" % tuple(round(a / 16) for a in acc))
+            rows.append(row)
+    edge = "#8a8a8a"
+    for y in range(h):
+        for x in range(w):
+            if x in (0, w - 1) or y in (0, h - 1):
+                rows[y][x] = edge
+    img = tk.PhotoImage(width=w, height=h)
+    img.put(" ".join("{" + " ".join(r) + "}" for r in rows))
+    return img
 
 
 # ------------------------------------------------------------------- main
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title(f"VideoOptimizer {VERSION}")
         self.geometry("1280x820")
         self.minsize(1000, 620)
-        setup_style(self)
         settings = read_json(SETTINGS)
+        i18n.set_lang(settings.get("lang") or i18n.system_lang())
+        # tema: segue Windows finche' l'utente non sceglie; la scelta resta salvata
+        self.theme = settings.get("theme") or system_theme()
+        setup_style(self)
         self.op = Operation()
         self.monitor = SysMonitor(2000)
+        scale = self.winfo_fpixels("1i") / 96
+        self.flags = {k: flag_image(k, max(12, round(13 * scale))) for k in i18n.LANGS}
+        self.bind_all("<Control-Shift-L>", lambda e: self.toggle_theme())
+        self.build(settings)
+        if "--tab" in sys.argv:  # es. --tab 1 apre direttamente "Registro"
+            self.nb.select(int(sys.argv[sys.argv.index("--tab") + 1]))
+        self.after(100, self.tick)
+        self.after(500, self.tick_resources)
+        self.protocol("WM_DELETE_WINDOW", self.on_close)
+
+    def build(self, settings):
+        """Crea schede e comandi nella lingua attiva (si richiama quando cambia la lingua)."""
+        self.title(f"VideoOptimizer {VERSION}")
         self.resbar = ResourceBar(self, self.monitor)
         self.resbar.pack(side="bottom", fill="x")
         ttk.Separator(self).pack(side="bottom", fill="x")
         self.nb = ttk.Notebook(self)
         self.nb.pack(fill="both", expand=True, padx=6, pady=(6, 0))
-        # tema: segue Windows finche' l'utente non sceglie; la scelta resta salvata
-        self.theme = settings.get("theme") or system_theme()
-        self.b_theme = ttk.Button(self, style="Theme.TButton", command=self.toggle_theme, takefocus=True)
-        self.b_theme.place(relx=1.0, x=-14, y=12, anchor="ne")  # angolo libero a destra delle schede
-        self.bind_all("<Control-Shift-L>", lambda e: self.toggle_theme())
         self.convert = ConvertTab(self.nb, self, settings)
-        self.analysis = AnalysisTab(self.nb, self)
-        self.archive = ArchiveTab(self.nb, self)
         self.log = LogTab(self.nb)
-        self.tabs = [self.convert, self.analysis, self.log, self.archive]
-        for t, name in zip(self.tabs, ("Converti", "Analisi", "Registro", "Archivio")):
-            self.nb.add(t, text=name)
-        self.b_theme.lift()
+        self.archive = ArchiveTab(self.nb, self)
+        self.tabs = [self.convert, self.log, self.archive]
+        for t, name in zip(self.tabs, ("Converti", "Registro", "Archivio")):
+            self.nb.add(t, text=tr(name))
+
+        # angolo libero a destra delle schede: lingua (bandiere) e tema
+        top = ttk.Frame(self)
+        top.place(relx=1.0, x=-14, y=10, anchor="ne")
+        self.lang = tk.StringVar(value=i18n.LANG)
+        seg = ttk.Frame(top)
+        seg.pack(side="left", padx=(0, 10))
+        for k, text in (("it", "IT"), ("en", "EN")):
+            ttk.Radiobutton(seg, text=text, image=self.flags[k], compound="left", value=k, variable=self.lang,
+                            style="Lang.Toolbutton", command=lambda: self.set_lang(self.lang.get())).pack(side="left")
+        self.b_theme = ttk.Button(top, style="Theme.TButton", command=self.toggle_theme, takefocus=True)
+        self.b_theme.pack(side="left")
+        self.topbar = top
+        top.lift()
         self.set_theme(self.theme, save=False)
-        if "--tab" in sys.argv:  # es. --tab 1 apre direttamente "Analisi"
-            self.nb.select(int(sys.argv[sys.argv.index("--tab") + 1]))
-        self.after(100, self.tick)
-        self.after(500, self.tick_resources)
-        self.protocol("WM_DELETE_WINDOW", self.on_close)
+
+    # --- lingua
+    def set_lang(self, lang):
+        if lang == i18n.LANG:
+            return
+        tab = self.nb.index(self.nb.select())
+        pending = self.archive.pending
+        self.convert.save_settings()  # tiene cartelle e opzioni scritte ma non ancora usate
+        self.convert.settings["lang"] = lang
+        self.convert.save_settings()
+        i18n.set_lang(lang)
+        settings = self.convert.settings
+        for w in self.winfo_children():
+            if not isinstance(w, tk.Toplevel):
+                w.destroy()
+        self.build(settings)
+        self.archive.pending = pending
+        self.nb.select(tab)
 
     # --- tema chiaro / scuro
     def set_theme(self, name, save=True):
         self.theme = name
         apply_theme(self, name)
         # l'icona mostra il tema a cui si passa, il testo lo dice: mai solo un simbolo
-        self.b_theme.configure(text="☀  Tema chiaro" if name == "dark" else "☾  Tema scuro")
+        self.b_theme.configure(text=tr("☀  Tema chiaro") if name == "dark" else tr("☾  Tema scuro"))
         if save:
             self.convert.settings["theme"] = name
             self.convert.save_settings()
@@ -1453,33 +1799,33 @@ class App(tk.Tk):
     def toggle_theme(self):
         self.set_theme("light" if self.theme == "dark" else "dark")
 
-    # --- esiti delle operazioni in thread
+    # --- esiti delle operazioni in thread: tutto resta nella scheda Converti
     def after_analysis(self, an, err):
         if err:
-            messagebox.showerror("Analisi", f"Analisi non riuscita:\n{err}")
+            messagebox.showerror(tr("Analisi"), tr("Analisi non riuscita:\n{e}", e=err))
             return
-        self.nb.select(self.analysis)
+        self.nb.select(self.convert)
 
     def after_verify(self, an, err):
         if err:
-            messagebox.showerror("Verifica", f"Verifica non riuscita:\n{err}")
+            messagebox.showerror(tr("Verifica"), tr("Verifica non riuscita:\n{e}", e=err))
             return
-        self.nb.select(self.analysis)
+        self.nb.select(self.convert)
         if an.get("verify_errors"):
-            messagebox.showwarning("Verifica", f"{an['verify_errors']} file con errori: la sostituzione degli originali resta "
-                                               "disattivata finché non vengono risolti (vedi scheda Analisi).")
+            messagebox.showwarning(tr("Verifica"), tr("{n} file con errori: la sostituzione degli originali resta disattivata "
+                                                      "finché non vengono risolti (vedi la colonna Verifica).", n=an["verify_errors"]))
 
     def after_replace(self, an, err):
         if err:
-            messagebox.showerror("Sostituzione", f"Sostituzione interrotta:\n{err}")
+            messagebox.showerror(tr("Sostituzione"), tr("Sostituzione interrotta:\n{e}", e=err))
             return
-        msg = f"Sostituiti {an.get('replaced_count', 0)} file."
+        msg = tr("Sostituiti {n} file.", n=an.get("replaced_count", 0))
         if an.get("replace_errors"):
-            msg += f"\n{an['replace_errors']} file non sostituiti: vedi la scheda Analisi."
+            msg += tr("\n{n} file non sostituiti: vedi la colonna Verifica.", n=an["replace_errors"])
         if an.get("replaced_count") and self.archive.covers(an["src"]):
-            self.archive.request_update(f"file sostituiti in {an['src']}")
-            msg += "\nLa cartella fa parte dell'archivio: scansione e report HTML si aggiornano da soli."
-        messagebox.showinfo("Sostituzione", msg + "\n\nOra rileggo la cartella di origine per controllare il risultato.")
+            self.archive.request_update(tr("file sostituiti in {p}", p=an["src"]))
+            msg += tr("\nLa cartella fa parte dell'archivio: scansione e report HTML si aggiornano da soli.")
+        messagebox.showinfo(tr("Sostituzione"), msg + tr("\n\nOra rileggo la cartella di origine per controllare il risultato."))
         self.convert.analyze_src()
 
     def tick_resources(self):
@@ -1490,7 +1836,7 @@ class App(tk.Tk):
         self.after(2000, self.tick_resources)
 
     def on_close(self):
-        if self.op.busy and not messagebox.askyesno("Operazione in corso", f"È in corso: {self.op.name}. Chiudendo si interrompe. Chiudo?"):
+        if self.op.busy and not messagebox.askyesno(tr("Operazione in corso"), tr("È in corso: {n}. Chiudendo si interrompe. Chiudo?", n=self.op.name)):
             return
         self.monitor.close()  # la conversione continua: si chiude solo la finestra
         self.destroy()
