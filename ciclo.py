@@ -22,6 +22,7 @@ import core
 import registro
 from analyze import analyze_row
 from convert import EXTRA_EXT, guess_content
+from percorsi import MAX_PERCORSO, esteso, messaggio, normale, temporaneo
 
 FILE = core.STATE_DIR / "analisi.json"
 
@@ -36,7 +37,7 @@ def carica():
 
 def salva(an):
     tmp = FILE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(an, ensure_ascii=False, indent=0), encoding="utf-8")
+    tmp.write_text(json.dumps(an, indent=0), encoding="utf-8")
     for _ in range(10):
         try:
             os.replace(tmp, FILE)
@@ -59,22 +60,25 @@ def categoria(action, ext):
 
 # ---------------------------------------------------------------- analisi
 def analizza_origine(src, recursive=True, content_mode="auto", progress=None):
-    src = Path(src).resolve()
+    src_txt = str(Path(src).resolve())
+    src = esteso(src_txt)  # i percorsi dei file possono superare 260 caratteri
     videos, _ = core.list_files(src, recursive)
     done = [0]
 
     def one(p):
-        stt = p.stat()
+        bytes_, mtime = 0, 0
         try:
+            stt = p.stat()
+            bytes_, mtime = stt.st_size, stt.st_mtime
             info, err = core.probe(p), None
-        except Exception as e:  # file illeggibile o corrotto
-            info, err = None, str(e)
-        r = analyze_row(str(p), "", guess_content(p, content_mode), stt.st_size,
+        except Exception as e:  # file illeggibile o corrotto: diventa una riga di errore, l'analisi prosegue
+            info, err = None, messaggio(e) or type(e).__name__
+        r = analyze_row(normale(p), "", guess_content(normale(p), content_mode), bytes_,
                         json.dumps(info) if info else None, err)
         done[0] += 1
         if progress:
             progress(done[0], len(videos), p.name)
-        return {"rel": str(p.relative_to(src)), "size": stt.st_size, "mtime": stt.st_mtime,
+        return {"rel": str(p.relative_to(src)), "size": bytes_, "mtime": mtime,
                 "codec": r.get("vcodec", ""), "res": r.get("res", ""), "kbps": r.get("video_kbps"),
                 "duration": r.get("duration"), "action": r["action"].replace("gia'", "già"),
                 "category": categoria(r["action"], p.suffix.lower()),
@@ -83,7 +87,7 @@ def analizza_origine(src, recursive=True, content_mode="auto", progress=None):
 
     with ThreadPoolExecutor(8) as ex:
         files = list(ex.map(one, videos))
-    an = {"src": str(src), "recursive": recursive, "scanned_at": time.time(), "files": files,
+    an = {"src": src_txt, "recursive": recursive, "scanned_at": time.time(), "files": files,
           "dst": None, "verified_at": None, "verify_ok": False, "replaced_at": None}
     salva(an)
     return an
@@ -91,7 +95,8 @@ def analizza_origine(src, recursive=True, content_mode="auto", progress=None):
 
 # --------------------------------------------------------------- verifica
 def verifica_destinazione(an, dst, conv_status=None, progress=None):
-    src, dst = Path(an["src"]), Path(dst).resolve()
+    dst_txt = str(Path(dst).resolve())
+    dst = esteso(dst_txt)
     conv = {f["name"]: f for f in (conv_status or {}).get("files", [])}
     errors = ok = 0
     for i, f in enumerate(an["files"], 1):
@@ -124,9 +129,9 @@ def verifica_destinazione(an, dst, conv_status=None, progress=None):
                      out_check="ok")
             ok += 1
         except Exception as e:
-            f["out_check"] = f"errore: {e}"[:200]
+            f["out_check"] = f"errore: {messaggio(e)}"[:200]
             errors += 1
-    an.update(dst=str(dst), verified_at=time.time(), verify_ok=errors == 0 and ok > 0,
+    an.update(dst=dst_txt, verified_at=time.time(), verify_ok=errors == 0 and ok > 0,
               verify_errors=errors, verify_ok_count=ok)
     salva(an)
     return an
@@ -141,10 +146,30 @@ class _SHFILEOPSTRUCTW(ctypes.Structure):
 
 def cestina(path):
     """Manda un file nel Cestino (su un NAS QNAP finisce nel cestino di rete @Recycle, se attivo)."""
-    op = _SHFILEOPSTRUCTW(wFunc=3, pFrom=str(Path(path).resolve()) + "\0",
+    path = esteso(path)
+    corto = path
+    if len(normale(path)) > MAX_PERCORSO:
+        # il Cestino non accetta percorsi lunghi: il file ci va con il nome accorciato
+        spazio = MAX_PERCORSO - len(normale(path.parent)) - 1 - len(path.suffix) - len("~999")
+        if spazio < 8:
+            raise RuntimeError("cartella con percorso troppo lungo per il Cestino: originale non toccato")
+        base, n = path.stem[:spazio].rstrip(" ."), 1
+        while (corto := path.with_name(f"{base}~{n}{path.suffix}")).exists():
+            n += 1
+        path.rename(corto)
+    try:
+        _cestina(corto)
+    except Exception:
+        if corto != path and corto.exists():
+            corto.rename(path)  # non riuscito: l'originale riprende il suo nome
+        raise
+
+
+def _cestina(path):
+    op = _SHFILEOPSTRUCTW(wFunc=3, pFrom=normale(path) + "\0",
                           fFlags=0x40 | 0x10 | 0x04 | 0x400)  # ALLOWUNDO, NOCONFIRMATION, SILENT, NOERRORUI
     rc = ctypes.windll.shell32.SHFileOperationW(ctypes.byref(op))
-    if rc != 0 or Path(path).exists():
+    if rc != 0 or path.exists():
         raise RuntimeError(f"impossibile spostare nel Cestino (codice {rc})")
 
 
@@ -164,7 +189,7 @@ def da_sostituire(an):
 
 
 def sostituisci(an, progress=None):
-    src, dst = Path(an["src"]), Path(an["dst"])
+    src, dst = esteso(an["src"]), esteso(an["dst"])
     todo = da_sostituire(an)
     total = sum(f["out_size"] for f in todo) or 1
     moved = [0]
@@ -172,7 +197,7 @@ def sostituisci(an, progress=None):
     for f in todo:
         orig, out = src / f["rel"], dst / f["out_rel"]
         target = orig.with_suffix(out.suffix)
-        tmp = target.with_name(target.name + ".vo-tmp")
+        tmp = temporaneo(target, ".vo-tmp")
         t0 = time.time()
         try:
             if not orig.is_file() or orig.stat().st_size != f["size"]:
@@ -196,10 +221,10 @@ def sostituisci(an, progress=None):
                             time.time() - t0, durata=f.get("duration"), note="originale nel Cestino")
         except Exception as e:
             Path(tmp).unlink(missing_ok=True)
-            f["out_check"] = f"errore sostituzione: {e}"[:200]
+            f["out_check"] = f"errore sostituzione: {messaggio(e)}"[:200]
             errors += 1
             registro.scrivi("sostituzione nell'archivio", orig, None, "errore", f["size"], None, time.time() - t0,
-                            note=str(e)[:200])
+                            note=messaggio(e)[:200])
         salva(an)
     # pulizia della destinazione: accessori gia' presenti nell'origine e cartelle rimaste vuote
     for p in sorted(dst.rglob("*"), key=lambda x: len(x.parts), reverse=True):

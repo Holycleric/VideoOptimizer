@@ -78,6 +78,7 @@ Con 4 codifiche NVENC p5 in parallelo e decodifica sulla GPU: circa 1.300 fps in
 | `core.py` | Motore: ffmpeg, VMAF, ricerca della qualità, codifica, remux |
 | `convert.py` | Conversione da A a B in parallelo (processo separato) |
 | `ciclo.py` | Analisi dell'origine, verifica, sostituzione degli originali |
+| `percorsi.py` | Percorsi oltre 260 caratteri e nomi di file particolari |
 | `registro.py` | Registro delle conversioni (`registro_conversioni.csv`) |
 | `analyze.py` | Regole di compatibilità, modello di stima, azioni |
 | `scan_library.py`, `build_report.py`, `make_sd_list.py`, `aggiorna_archivio.py` | Scansione dell'archivio, report HTML, lista SD |

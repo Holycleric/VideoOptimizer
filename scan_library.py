@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import settings
+from percorsi import esteso, normale
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -46,16 +47,16 @@ def open_db():
 def walk(root, exts, skip_dirs):
     """Genera i file video sotto root, saltando le cartelle di sistema del NAS."""
     skip = {s.lower() for s in skip_dirs}
-    for dirpath, dirnames, filenames in os.walk(root, onerror=lambda e: print(f"  ! {e}", flush=True)):
+    for dirpath, dirnames, filenames in os.walk(esteso(root), onerror=lambda e: print(f"  ! {e}", flush=True)):
         dirnames[:] = [d for d in dirnames if d.lower() not in skip and not d.startswith(".@")]
         for name in filenames:
             if Path(name).suffix.lower() in exts:
-                yield os.path.join(dirpath, name)
+                yield normale(os.path.join(dirpath, name))
 
 
 def probe(ffprobe, path):
     cmd = [ffprobe, "-v", "error", "-hide_banner", "-print_format", "json",
-           "-show_format", "-show_streams", path]
+           "-show_format", "-show_streams", str(esteso(path))]
     try:
         r = subprocess.run(cmd, capture_output=True, timeout=180,
                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
@@ -96,7 +97,7 @@ def main():
         for p in walk(root, exts, cfg["skip_dirs"]):
             n += 1
             try:
-                st = os.stat(p)
+                st = os.stat(esteso(p))
             except OSError as e:
                 print(f"  ! {p}: {e}", flush=True)
                 continue

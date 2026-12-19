@@ -27,6 +27,7 @@ from pathlib import Path
 import core
 import registro
 from analyze import analyze_row
+from percorsi import esteso, messaggio, normale, temporaneo
 
 ENC_LABEL = {"nvenc": "NVENC", "qsv": "Quick Sync", "x265": "x265"}
 EXTRA_EXT = {".srt", ".ass", ".ssa", ".sub", ".idx", ".sup", ".nfo", ".jpg", ".jpeg", ".png", ".txt"}
@@ -67,16 +68,24 @@ def main():
     if dst == src or src in dst.parents:
         st.set(force=True, job="convert", state="errore", message="La cartella di destinazione non può essere dentro quella di origine.")
         return
+    src_txt, dst_txt = str(src), str(dst)  # forma normale per lo stato e l'interfaccia
+    src, dst = esteso(src), esteso(dst)    # i percorsi dei file possono superare 260 caratteri
     dst.mkdir(parents=True, exist_ok=True)
     for stray in dst.rglob("*.part.mkv"):
         stray.unlink(missing_ok=True)
 
     # ---- elenco file
-    st.set(force=True, job="convert", state="in corso", src=str(src), dst=str(dst), started=time.time(),
+    st.set(force=True, job="convert", state="in corso", src=src_txt, dst=dst_txt, started=time.time(),
            message="Elenco dei file...", files=[], current=None, options=vars(a))
     videos, extras = core.list_files(src, not a.no_recursive, EXTRA_EXT)
-    files = [{"name": str(p.relative_to(src)), "state": "in attesa", "size": p.stat().st_size, "out_size": None,
-              "action": "", "detail": ""} for p in videos]
+    files = []
+    for p in videos:
+        f = {"name": str(p.relative_to(src)), "state": "in attesa", "size": 0, "out_size": None, "action": "", "detail": ""}
+        try:
+            f["size"] = p.stat().st_size
+        except OSError:  # illeggibile ora: l'errore comparira' sulla sua riga quando arriva il suo turno
+            pass
+        files.append(f)
     total_bytes = sum(f["size"] for f in files)
     st.set(force=True, files=files, total=len(files), done_count=0, total_bytes=total_bytes, done_bytes=0,
            saved_bytes=0, message=f"{len(files)} video da elaborare ({human(total_bytes)})")
@@ -85,8 +94,11 @@ def main():
         for p in extras:
             out = dst / p.relative_to(src)
             if not out.exists():
-                out.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(p, out)
+                try:  # un accessorio illeggibile non deve fermare la conversione dei video
+                    out.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(p, out)
+                except OSError as e:
+                    print(f"accessorio non copiato: {normale(p)}: {messaggio(e)}", flush=True)
 
     t0 = time.time()
     lock = threading.Lock()
@@ -134,7 +146,6 @@ def main():
         p = videos[i]
         f = files[i]
         out = (dst / p.relative_to(src)).with_suffix(".mkv")
-        out.parent.mkdir(parents=True, exist_ok=True)
         log = logdir / (p.stem[:80] + ".log")
         file_t0 = time.time()
 
@@ -149,14 +160,15 @@ def main():
         else:
             f["state"] = "in corso"
             try:
+                out.parent.mkdir(parents=True, exist_ok=True)
                 cur("analisi", 0.01)
                 info = core.probe(p)
                 v = core.main_video(info)
                 dur = float(info["format"].get("duration") or 0)
                 fps = core.parse_fps(v)
                 deint = core.deint_filter(v)
-                content = guess_content(p, a.content)
-                r = analyze_row(str(p), "", content, p.stat().st_size, json.dumps(info), None)
+                content = guess_content(normale(p), a.content)
+                r = analyze_row(normale(p), "", content, p.stat().st_size, json.dumps(info), None)
                 f["detail"] = f"{r.get('vcodec')} {r.get('res')} · {r.get('video_kbps')} kbps"
                 encoded = False
                 if r["action"].startswith("Lasciare") and p.suffix.lower() == ".mkv":
@@ -212,11 +224,11 @@ def main():
                         core.verify_output(out, info)
                         f.update(action="remux in MKV", log_op="remux")
                 f["out_size"] = out.stat().st_size if out.exists() else None
-                f["out_path"] = str(out) if out.exists() else None
+                f["out_path"] = normale(out) if out.exists() else None
                 f["state"] = "completato"
             except Exception as e:
-                f.update(state="errore", detail=str(e)[-300:], log_op=f.get("log_op") or "conversione")
-                Path(str(out) + ".part.mkv").unlink(missing_ok=True)
+                f.update(state="errore", detail=messaggio(e)[-300:], log_op=f.get("log_op") or "conversione")
+                temporaneo(out, ".part.mkv").unlink(missing_ok=True)
             f["secs"] = round(time.time() - file_t0)
             f["duration"] = locals().get("dur")
 

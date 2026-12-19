@@ -146,6 +146,8 @@ Attiva solo dopo una verifica senza errori, senza lavori in corso e con le stess
 - l'originale va nel **Cestino** (`SHFileOperationW` con `FOF_ALLOWUNDO`; su un NAS QNAP nel cestino di rete `@Recycle`, se attivo);
 - il file temporaneo prende il nome definitivo e la copia in B viene eliminata.
 
+**Percorsi lunghi e nomi particolari (`percorsi.py`).** Windows rifiuta i percorsi oltre 259 caratteri se non sono in forma estesa (`\\?\…`). Il programma lavora sui file in forma estesa e mostra o salva sempre quella normale. Il Cestino non accetta percorsi lunghi: in quel caso l'originale ci va con il nome accorciato (`nome~1.mp4`); se non riesce, riprende il suo nome. Un file illeggibile diventa una riga "errore lettura" e non ferma l'analisi.
+
 Dopo la sostituzione l'origine viene riletta: i file risultano "già ottimizzati". Se la cartella fa parte dell'archivio, scansione e report si aggiornano da soli.
 
 ---

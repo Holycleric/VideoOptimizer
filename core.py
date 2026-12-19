@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 import settings
+from percorsi import messaggio, temporaneo
 
 ROOT = Path(__file__).resolve().parent
 STATE_DIR = ROOT / "stato"
@@ -65,7 +66,7 @@ class Status:
             tmp = self.path.with_suffix(".tmp")
             for attempt in range(10):
                 try:
-                    tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=1), encoding="utf-8")
+                    tmp.write_text(json.dumps(self.data, indent=1), encoding="utf-8")
                     os.replace(tmp, self.path)
                     self._last = now
                     return
@@ -73,7 +74,7 @@ class Status:
                     time.sleep(0.05 * (attempt + 1))
             if force:  # ultimo tentativo per gli aggiornamenti importanti: scrittura diretta
                 try:
-                    self.path.write_text(json.dumps(self.data, ensure_ascii=False, indent=1), encoding="utf-8")
+                    self.path.write_text(json.dumps(self.data, indent=1), encoding="utf-8")
                 except OSError:
                     pass
 
@@ -101,7 +102,7 @@ def run(cmd, cwd=None, log=None, abort=None):
     dt = time.time() - t0
     text = err.decode("utf-8", "replace")
     if log:
-        with open(log, "a", encoding="utf-8") as f:
+        with open(log, "a", encoding="utf-8", errors="backslashreplace") as f:
             f.write("\n$ " + " ".join(map(str, cmd)) + f"\n# exit {p.returncode} in {dt:.1f}s\n" + text[-4000:])
     return p.returncode, dt, text
 
@@ -111,7 +112,7 @@ def run_progress(cmd, duration, on_progress=None, log=None, abort=None):
     cmd = list(cmd)
     cmd[1:1] = ["-progress", "pipe:1", "-nostats"]
     t0 = time.time()
-    errfile = open(log, "a", encoding="utf-8") if log else subprocess.DEVNULL
+    errfile = open(log, "a", encoding="utf-8", errors="backslashreplace") if log else subprocess.DEVNULL
     if log:
         errfile.write("\n$ " + " ".join(map(str, cmd)) + "\n")
         errfile.flush()
@@ -149,7 +150,8 @@ def probe(path):
     r = subprocess.run([FFPROBE, "-v", "error", "-print_format", "json", "-show_format", "-show_streams", str(path)],
                        capture_output=True, creationflags=NOWIN)
     if r.returncode != 0:
-        raise RuntimeError(r.stderr.decode("utf-8", "replace").strip().splitlines()[-1] if r.stderr else "ffprobe fallito")
+        righe = r.stderr.decode("utf-8", "replace").strip().splitlines()
+        raise RuntimeError(messaggio(righe[-1]) if righe else "ffprobe fallito")
     return json.loads(r.stdout.decode("utf-8", "replace"))
 
 
@@ -367,7 +369,7 @@ def full_encode(src, dst, info, q, deint, log, on_progress=None, abort=None, enc
     v = main_video(info)
     dur = float(info["format"].get("duration") or 0)
     a_args, notes = _audio_sub_args(info["streams"])
-    part = Path(str(dst) + ".part.mkv")
+    part = temporaneo(dst, ".part.mkv")
     color = []
     for k, flag in (("color_primaries", "-color_primaries"), ("color_transfer", "-color_trc"), ("color_space", "-colorspace")):
         val = v.get(k)
@@ -404,7 +406,7 @@ def remux(src, dst, info, log, on_progress=None, abort=None):
     v = main_video(info)
     dur = float(info["format"].get("duration") or 0)
     a_args, notes = _audio_sub_args(info["streams"])
-    part = Path(str(dst) + ".part.mkv")
+    part = temporaneo(dst, ".part.mkv")
     args = _base_input(src) + _maps(v["index"]) + ["-c:v", "copy"] + a_args + opt_tag("remux") + \
         ["-c:t", "copy", "-max_muxing_queue_size", "4096", "-f", "matroska", str(part)]
     code, dt = run_progress(args, dur, on_progress, log, abort)

@@ -9,6 +9,8 @@ import threading
 import time
 from pathlib import Path
 
+from percorsi import normale
+
 FILE = Path(__file__).resolve().parent / "registro_conversioni.csv"
 COLUMNS = ["Data e ora", "Operazione", "File di origine", "File risultante", "Esito", "Encoder", "Qualità (q)",
            "Originale (MB)", "Nuovo (MB)", "Risparmiato (MB)", "Tempo impiegato (s)", "Durata video (s)", "Note"]
@@ -26,14 +28,15 @@ def _num(x):
 def scrivi(operazione, origine, risultante, esito, orig_bytes=None, new_bytes=None, secs=None,
            encoder="", q="", durata=None, note="", quando=None):
     saved = (orig_bytes - new_bytes) if orig_bytes and new_bytes else None
-    row = [time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(quando or time.time())), operazione, str(origine),
-           str(risultante or ""), esito, encoder, q, _mb(orig_bytes), _mb(new_bytes), _mb(saved), _num(secs),
+    row = [time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(quando or time.time())), operazione, normale(origine),
+           normale(risultante or ""), esito, encoder, q, _mb(orig_bytes), _mb(new_bytes), _mb(saved), _num(secs),
            _num(durata), note]
     with _lock:
         new = not FILE.exists()
         for attempt in range(10):  # Excel puo' tenere il file aperto: si riprova per qualche secondo
             try:
-                with open(FILE, "a", newline="", encoding="utf-8-sig" if new else "utf-8") as f:
+                with open(FILE, "a", newline="", encoding="utf-8-sig" if new else "utf-8",
+                          errors="backslashreplace") as f:
                     w = csv.writer(f, delimiter=";")
                     if new:
                         w.writerow(COLUMNS)

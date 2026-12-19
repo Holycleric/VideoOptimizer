@@ -21,12 +21,13 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-VERSION = "1.2"
+VERSION = "1.2.1"
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import settings  # noqa: E402  (config.json personale, creato da config.example.json)
 import i18n  # noqa: E402
 from i18n import tr, tx  # noqa: E402
+from percorsi import messaggio  # noqa: E402
 
 STATE = ROOT / "stato"
 STATE.mkdir(exist_ok=True)
@@ -85,7 +86,9 @@ def same_path(a, b):
 
 def start_job(name, args):
     out = open(STATE / f"{name}.out", "w", encoding="utf-8")
-    p = subprocess.Popen([PY, "-u", *args], cwd=ROOT, stdout=out, stderr=subprocess.STDOUT,
+    # uscita in UTF-8: un nome con caratteri fuori dall'alfabeto di Windows non deve fermare il processo
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8:backslashreplace"}
+    p = subprocess.Popen([PY, "-u", *args], cwd=ROOT, stdout=out, stderr=subprocess.STDOUT, env=env,
                          creationflags=NOWIN | subprocess.CREATE_NEW_PROCESS_GROUP)
     (STATE / f"{name}.pid").write_text(str(p.pid))
     return p.pid
@@ -108,7 +111,7 @@ def kill_job(name):
     if st:  # resta in italiano nel file di stato; tx() lo traduce quando si mostra
         st.update(state="interrotto", current=None, currents=[],
                   message="Interrotto dall'utente. Riavviando riprende dai file non completati.")
-        p.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+        p.write_text(json.dumps(st), encoding="utf-8")
 
 
 def tail(p, n=12):
@@ -614,7 +617,8 @@ class FileTable(ttk.Frame):
 
     def update_rows(self, rows):
         """rows: lista di (iid, valori, tag), tutte; filtri e ordinamento si applicano qui."""
-        self.all_rows = rows
+        # Tk altera i caratteri Unicode non validi: l'identificativo della riga deve restare uguale a se stesso
+        self.all_rows = [(iid.encode("utf-8", "backslashreplace").decode("utf-8"), vals, tag) for iid, vals, tag in rows]
         self._render()
 
     def _render(self):
@@ -1802,13 +1806,13 @@ class App(tk.Tk):
     # --- esiti delle operazioni in thread: tutto resta nella scheda Converti
     def after_analysis(self, an, err):
         if err:
-            messagebox.showerror(tr("Analisi"), tr("Analisi non riuscita:\n{e}", e=err))
+            messagebox.showerror(tr("Analisi"), tr("Analisi non riuscita:\n{e}", e=messaggio(err, percorso=True)))
             return
         self.nb.select(self.convert)
 
     def after_verify(self, an, err):
         if err:
-            messagebox.showerror(tr("Verifica"), tr("Verifica non riuscita:\n{e}", e=err))
+            messagebox.showerror(tr("Verifica"), tr("Verifica non riuscita:\n{e}", e=messaggio(err, percorso=True)))
             return
         self.nb.select(self.convert)
         if an.get("verify_errors"):
@@ -1817,7 +1821,7 @@ class App(tk.Tk):
 
     def after_replace(self, an, err):
         if err:
-            messagebox.showerror(tr("Sostituzione"), tr("Sostituzione interrotta:\n{e}", e=err))
+            messagebox.showerror(tr("Sostituzione"), tr("Sostituzione interrotta:\n{e}", e=messaggio(err, percorso=True)))
             return
         msg = tr("Sostituiti {n} file.", n=an.get("replaced_count", 0))
         if an.get("replace_errors"):
